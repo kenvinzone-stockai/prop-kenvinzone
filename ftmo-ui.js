@@ -4,8 +4,31 @@
   const isEn = () => (window.KZ_LANG ? window.KZ_LANG.get() === "en" : false);
   const T = (k, vars) => (window.KZ_LANG ? window.KZ_LANG.t(k, vars) : k);
 
+  /* Inject Strategy Desk link into header nav & footer on index.html and coupons.html */
+  const mainNav = document.getElementById("mainNav");
+  if (mainNav && !mainNav.querySelector('a[href="strategy.html"]')) {
+    const a = document.createElement("a");
+    a.href = "strategy.html";
+    a.setAttribute("data-i18n", "nav.strategy");
+    a.style.cssText = "color:var(--kz-cyan);font-weight:700";
+    a.textContent = "🎯 Chiến thuật";
+    const guideLink = mainNav.querySelector('a[href="guide.html"]');
+    if (guideLink) mainNav.insertBefore(a, guideLink);
+    else mainNav.appendChild(a);
+  }
+  const footerLinks = document.querySelector(".kz-footer .footer-grid > div:last-child");
+  if (footerLinks && !footerLinks.querySelector('a[href="strategy.html"]')) {
+    const fa = document.createElement("a");
+    fa.href = "strategy.html";
+    fa.setAttribute("data-i18n", "nav.strategy");
+    fa.style.color = "var(--kz-cyan)";
+    fa.textContent = "🎯 Chiến thuật";
+    footerLinks.insertBefore(fa, footerLinks.firstChild);
+  }
+
   const EXTRA_EN_UI = {
     "nav.compare": "Compare 4 Firms",
+    "nav.strategy": "🎯 Playbook",
     "rail.compare": "01 · Compare 4 Firms",
     "ticker.ftmo": "<span class=\"kz-ticker-dot\" style=\"background:var(--kz-violet)\"></span><strong>FTMO FUTURES:</strong> Code <span class=\"mono\" style=\"color:var(--kz-violet)\">FTMO26</span> up to 30% OFF ($0 Activation • 90/10 Split • US & Global)",
     "hero.title": "Complete Futures Prop Firm Guide <br /><span class=\"grad-cyan\">Bulenox</span> · <span class=\"grad-gold\">Earn2Trade</span> · <span style=\"color:var(--kz-green)\">Topstep</span> · <span style=\"color:var(--kz-violet)\">FTMO Futures</span>",
