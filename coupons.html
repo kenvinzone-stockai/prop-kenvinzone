@@ -19,27 +19,16 @@
   <style>.tag-violet{background:rgba(167,139,250,.15);color:var(--kz-violet);border:1px solid rgba(167,139,250,.35)}.clock-strip.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:720px){.clock-strip.cols-4{grid-template-columns:1fr}}</style>
 </head>
 <body class="kz-bg-grid">
-
-  <!-- Top Scroll Telemetry Progress Beam -->
-  <div class="kz-scroll-beam-track" aria-hidden="true">
-    <div class="kz-scroll-beam" id="kzScrollBeam"></div>
-  </div>
-
-  <!-- ==================== HEADER ==================== -->
+  <div class="kz-scroll-beam-track" aria-hidden="true"><div class="kz-scroll-beam" id="kzScrollBeam"></div></div>
   <header class="kz-hd">
     <div class="kz-hd-in">
       <div class="kz-brand">
         <a href="index.html" class="kz-logo">
-          <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
-            <rect width="28" height="28" rx="7" fill="#0A1426" stroke="#38D5E7" stroke-opacity="0.45"/>
-            <path d="M5 20L10.5 14.5L15 18.2L23 7.5" stroke="#38D5E7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="23" cy="7.5" r="2.2" fill="#F3BE62"/>
-          </svg>
+          <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0A1426" stroke="#38D5E7" stroke-opacity="0.45"/><path d="M5 20L10.5 14.5L15 18.2L23 7.5" stroke="#38D5E7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="7.5" r="2.2" fill="#F3BE62"/></svg>
           <span>KENVINZONE</span>
         </a>
         <span class="kz-prod-badge">COUPON HUB</span>
       </div>
-
       <nav class="kz-nav" id="mainNav">
         <a href="index.html" data-i18n="nav.back">← Dashboard Rule</a>
         <a href="index.html#so-sanh" data-i18n="nav.compare">So sánh 4 quỹ</a>
@@ -48,71 +37,35 @@
         <a href="coupons.html" class="nav-coupon active" data-i18n="nav.coupons">🔥 Mã giảm giá</a>
         <a href="https://aurora.kenvinzone.com/" data-aurora-link target="_blank" rel="noopener noreferrer">Aurora V12.2</a>
       </nav>
-
       <div class="kz-hd-r">
         <button type="button" class="kz-icon-btn mono" id="langToggle" style="font-size:12px;font-weight:800;width:42px" title="Switch Language (VI / EN)" aria-label="Switch language">EN</button>
-        <button type="button" class="kz-icon-btn" id="themeToggle" title="Chuyển giao diện Sáng / Tối" aria-label="Đổi giao diện">
-          🌓
-        </button>
+        <button type="button" class="kz-icon-btn" id="themeToggle" title="Chuyển giao diện Sáng / Tối" aria-label="Đổi giao diện">🌓</button>
         <a href="https://aurora.kenvinzone.com/" data-aurora-link target="_blank" rel="noopener noreferrer" class="kz-cta kz-cta-cyan" data-i18n="nav.ctaAurora">Xem Aurora V12.2</a>
         <button type="button" class="kz-icon-btn kz-menu-btn" id="menuToggle" aria-label="Mở menu">☰</button>
       </div>
     </div>
   </header>
-
   <main>
-    <!-- ==================== COUPONS HERO + INSTANT LIVE PRICE SIMULATOR ==================== -->
     <section class="hero kz-aurora-wrap" style="padding:34px 0 28px">
       <canvas id="kzHeroFlowCanvas" aria-hidden="true"></canvas>
       <div class="kz-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="container">
         <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:20px">
           <div>
-            <div class="hero-eyebrow" style="margin-bottom:10px">
-              <span class="hero-dot"></span>
-              <span data-i18n="cp.eyebrow">Cập nhật mã HOT nhất:</span> <span data-last-updated>30/11/2026</span>
-            </div>
-            <h1 style="margin:0;font-size:clamp(26px,3.6vw,42px)" data-i18n-html="cp.title">
-              Săn <span class="grad-gold">Mã Giảm Giá & Giá Thực Tế</span> 4 Quỹ Futures
-            </h1>
+            <div class="hero-eyebrow" style="margin-bottom:10px"><span class="hero-dot"></span><span data-i18n="cp.eyebrow">Cập nhật mã HOT nhất:</span> <span data-last-updated>30/11/2026</span></div>
+            <h1 style="margin:0;font-size:clamp(26px,3.6vw,42px)" data-i18n-html="cp.title">Săn <span class="grad-gold">Mã Giảm Giá & Giá Thực Tế</span> 4 Quỹ Futures</h1>
           </div>
-          <p style="margin:0;max-width:440px;font-size:14px;color:var(--kz-text2)" data-i18n-html="cp.sub">
-            Chuyển tab chọn quỹ bên dưới để xem ngay <strong>mã giảm sâu nhất</strong>, giá sau khi áp mã, bấm <strong>Copy 1 chạm</strong> và mở đúng Link Ref.
-          </p>
+          <p style="margin:0;max-width:440px;font-size:14px;color:var(--kz-text2)" data-i18n-html="cp.sub">Chuyển tab chọn quỹ bên dưới để xem ngay <strong>mã giảm sâu nhất</strong>, giá sau khi áp mã, bấm <strong>Copy 1 chạm</strong> và mở đúng Link Ref.</p>
         </div>
-
-        <!-- 4 Big Firm Switcher Tabs (Instant Above-the-Fold Access) -->
         <div class="firm-tabs" role="tablist" style="margin-bottom:18px">
-          <button type="button" class="firm-tab active" data-coupon-sim-tab="bulenox" style="--tab-accent:#38D5E7">
-            <span class="qf-dot" style="background:#38D5E7"></span>
-            <span>Bulenox</span>
-            <span class="tag tag-rose" style="font-size:10.5px">5BAAG · -89%</span>
-          </button>
-          <button type="button" class="firm-tab" data-coupon-sim-tab="earn2trade" style="--tab-accent:#F3BE62">
-            <span class="qf-dot" style="background:#F3BE62"></span>
-            <span>Earn2Trade</span>
-            <span class="tag tag-gold" style="font-size:10.5px">BIGBF2026 · -70%</span>
-          </button>
-          <button type="button" class="firm-tab" data-coupon-sim-tab="topstep" style="--tab-accent:#34D399">
-            <span class="qf-dot" style="background:#34D399"></span>
-            <span>Topstep</span>
-            <span class="tag tag-green" style="font-size:10.5px">KENVINZONE · -50%</span>
-          </button>
-          <button type="button" class="firm-tab" data-coupon-sim-tab="ftmo" style="--tab-accent:#A78BFA">
-            <span class="qf-dot" style="background:#A78BFA"></span>
-            <span>FTMO Futures</span>
-            <span class="tag tag-violet" style="font-size:10.5px">FTMO26 · -30%</span>
-          </button>
+          <button type="button" class="firm-tab active" data-coupon-sim-tab="bulenox" style="--tab-accent:#38D5E7"><span class="qf-dot" style="background:#38D5E7"></span><span>Bulenox</span><span class="tag tag-rose" style="font-size:10.5px">5BAAG · -89%</span></button>
+          <button type="button" class="firm-tab" data-coupon-sim-tab="earn2trade" style="--tab-accent:#F3BE62"><span class="qf-dot" style="background:#F3BE62"></span><span>Earn2Trade</span><span class="tag tag-gold" style="font-size:10.5px">BIGBF2026 · -70%</span></button>
+          <button type="button" class="firm-tab" data-coupon-sim-tab="topstep" style="--tab-accent:#34D399"><span class="qf-dot" style="background:#34D399"></span><span>Topstep</span><span class="tag tag-green" style="font-size:10.5px">KENVINZONE · -50%</span></button>
+          <button type="button" class="firm-tab" data-coupon-sim-tab="ftmo" style="--tab-accent:#A78BFA"><span class="qf-dot" style="background:#A78BFA"></span><span>FTMO Futures</span><span class="tag tag-violet" style="font-size:10.5px">FTMO26 · -30%</span></button>
         </div>
-
-        <!-- Instant Live Pricing & Coupon Simulator Container -->
-        <div id="couponLiveShowcase">
-          <!-- Populated immediately by app.js -->
-        </div>
+        <div id="couponLiveShowcase"></div>
       </div>
     </section>
-
-    <!-- ==================== ALL COUPON CARDS DIRECTORY ==================== -->
     <section class="section" style="padding-top:20px">
       <div class="container">
         <div class="section-head" style="margin-bottom:16px">
@@ -121,8 +74,6 @@
             <h2 class="section-title" data-i18n="cp.dirTitle">Danh Sách Toàn Bộ Mã Ưu Đãi & Hạn Dùng</h2>
           </div>
         </div>
-
-        <!-- Filter Pills -->
         <div class="coupon-filters" id="couponFilters">
           <button type="button" class="mode-pill active" data-filter="all" data-i18n="cp.filterAll">Tất cả các quỹ</button>
           <button type="button" class="mode-pill" data-filter="bulenox">Bulenox (5BAAG / LTRRR / UREHV)</button>
@@ -130,15 +81,9 @@
           <button type="button" class="mode-pill" data-filter="topstep">Topstep (KENVINZONE -50%)</button>
           <button type="button" class="mode-pill" data-filter="ftmo">FTMO Futures (FTMO26 -30%)</button>
         </div>
-
-        <!-- Coupons Grid -->
-        <div class="coupon-grid" id="couponsPageGrid">
-          <!-- Populated by app.js -->
-        </div>
+        <div class="coupon-grid" id="couponsPageGrid"></div>
       </div>
     </section>
-
-    <!-- ==================== SALE PATTERNS & TIPS ==================== -->
     <section class="section">
       <div class="container">
         <div class="section-head">
@@ -147,60 +92,25 @@
             <h2 class="section-title" data-i18n="cp.tipsTitle">Mẹo Mua Gói Thi Rẻ Nhất Cho Từng Quỹ</h2>
           </div>
         </div>
-
         <div class="clock-strip cols-4">
-          <div class="card">
-            <span class="tag tag-cyan" style="margin-bottom:10px">BULENOX</span>
-            <h3 style="margin:0 0 8px;font-size:16px;color:var(--kz-strong)" data-i18n="cp.tipBxTitle">Không bao giờ mua giá gốc!</h3>
-            <p style="margin:0;font-size:13.5px;color:var(--kz-text2)" data-i18n="cp.tipBxDesc">
-              Bulenox hầu như lúc nào cũng có mã giảm 75% – 89% (như mã 5BAAG giúp gói 50K Option 1 chỉ còn $19.25/tháng). Hãy luôn áp mã trước khi thanh toán và tính trước phí kích hoạt Master ($148 cho 50K).
-            </p>
-          </div>
-          <div class="card">
-            <span class="tag tag-gold" style="margin-bottom:10px">EARN2TRADE</span>
-            <h3 style="margin:0 0 8px;font-size:16px;color:var(--kz-strong)" data-i18n="cp.tipE2tTitle">Tận dụng Reset miễn phí khi Rebill</h3>
-            <p style="margin:0;font-size:13.5px;color:var(--kz-text2)" data-i18n="cp.tipE2tDesc">
-              Mã Black Week BIGBF2026 giảm tới 70% trong 2 tháng + giảm giá Reset ($65–$85). Nếu chẳng may dính Hard DLL gần cuối chu kỳ tháng, hãy chờ ngày Rebill để nhận 1 Reset miễn phí.
-            </p>
-          </div>
-          <div class="card">
-            <span class="tag tag-green" style="margin-bottom:10px">TOPSTEP</span>
-            <h3 style="margin:0 0 8px;font-size:16px;color:var(--kz-strong)" data-i18n="cp.tipTsTitle">Cân nhắc gói No Activation Fee + RTA</h3>
-            <p style="margin:0;font-size:13.5px;color:var(--kz-text2)" data-i18n="cp.tipTsDesc">
-              Kết hợp mã KENVINZONE (-50% lần đầu) với gói 50K NAF + RTA: giá giảm từ $95 → $85 → chỉ còn $42.50, miễn luôn $149 phí kích hoạt và được X2 Trần Rút!
-            </p>
-          </div>
-          <div class="card">
-            <span class="tag tag-violet" style="margin-bottom:10px">FTMO FUTURES · US / QUỐC TẾ</span>
-            <h3 style="margin:0 0 8px;font-size:16px;color:var(--kz-strong)" data-i18n="cp.tipFtmoTitle">$0 Activation + Đừng quên mã FTMO26 (-30%)</h3>
-            <p style="margin:0;font-size:13.5px;color:var(--kz-text2)" data-i18n="cp.tipFtmoDesc">
-              Gói $50K Growth ($84) & Pro ($98) giảm sâu nhất (-30%) với mã FTMO26, tự hủy thuê bao khi pass & không mất phí kích hoạt. Lưu ý: Chưa mở cư trú tại VN — phù hợp trader ở Mỹ & Quốc tế.
-            </p>
-          </div>
+          <div class="card"><span class="tag tag-cyan" style="margin-bottom:10px">BULENOX</span><h3 style="margin:0 0 8px;font-size:16px;color:var(--kz-strong)" data-i18n="cp.tipBxTitle">Không bao giờ mua giá gốc!</h3><p style="margin:0;font-size:13.5px;color:var(--kz-text2)" data-i18n="cp.tipBxDesc">Bulenox hầu như lúc nào cũng có mã giảm 75% – 89% (như mã 5BAAG giúp gói 50K Option 1 chỉ còn $19.25/tháng). Hãy luôn áp mã trước khi thanh toán và tính trước phí kích hoạt Master ($148 cho 50K).</p></div>
+          <div class="card"><span class="tag tag-gold" style="margin-bottom:10px">EARN2TRADE</span><h3 style="margin:0 0 8px;font-size:16px;color:var(--kz-strong)" data-i18n="cp.tipE2tTitle">Tận dụng Reset miễn phí khi Rebill</h3><p style="margin:0;font-size:13.5px;color:var(--kz-text2)" data-i18n="cp.tipE2tDesc">Mã Black Week BIGBF2026 giảm tới 70% trong 2 tháng + giảm giá Reset ($65–$85). Nếu chẳng may dính Hard DLL gần cuối chu kỳ tháng, hãy chờ ngày Rebill để nhận 1 Reset miễn phí.</p></div>
+          <div class="card"><span class="tag tag-green" style="margin-bottom:10px">TOPSTEP</span><h3 style="margin:0 0 8px;font-size:16px;color:var(--kz-strong)" data-i18n="cp.tipTsTitle">Cân nhắc gói No Activation Fee + RTA</h3><p style="margin:0;font-size:13.5px;color:var(--kz-text2)" data-i18n="cp.tipTsDesc">Kết hợp mã KENVINZONE (-50% lần đầu) với gói 50K NAF + RTA: giá giảm từ $95 → $85 → chỉ còn $42.50, miễn luôn $149 phí kích hoạt và được X2 Trần Rút!</p></div>
+          <div class="card"><span class="tag tag-violet" style="margin-bottom:10px">FTMO FUTURES · US / QUỐC TẾ</span><h3 style="margin:0 0 8px;font-size:16px;color:var(--kz-strong)" data-i18n="cp.tipFtmoTitle">$0 Activation + Đừng quên mã FTMO26 (-30%)</h3><p style="margin:0;font-size:13.5px;color:var(--kz-text2)" data-i18n="cp.tipFtmoDesc">Gói $50K Growth ($84) & Pro ($98) giảm sâu nhất (-30%) với mã FTMO26, tự hủy thuê bao khi pass & không mất phí kích hoạt. Lưu ý: Chưa mở cư trú tại VN — phù hợp trader ở Mỹ & Quốc tế.</p></div>
         </div>
       </div>
     </section>
-
-    <!-- ==================== EXCLUSIVE PERK + AURORA FUNNEL ==================== -->
     <section class="section">
       <div class="container">
         <div class="aurora-banner">
           <div class="aurora-grid">
             <div>
               <span class="tag tag-gold" style="margin-bottom:10px" data-i18n="cp.perkBadge">ĐẶC QUYỀN CỘNG ĐỒNG KENVINZONE</span>
-              <h2 style="margin:0 0 12px;font-size:clamp(22px,3vw,32px);font-weight:800;color:#fff" data-i18n-html="cp.perkTitle">
-                Đăng Ký Quỹ Qua Link Ref & Kết Hợp <span class="grad-cyan">Aurora Standard V12.2</span>
-              </h2>
-              <p style="margin:0 0 18px;color:#b8c9df;font-size:14.5px" data-i18n="cp.perkDesc">
-                Giảm tối đa chi phí đầu vào nhờ Coupon, đồng thời tối ưu tỷ lệ pass quỹ bằng hệ thống nhận diện xu hướng, điểm Entry – F-SL – TP cố định ngay trên TradingView.
-              </p>
+              <h2 style="margin:0 0 12px;font-size:clamp(22px,3vw,32px);font-weight:800;color:#fff" data-i18n-html="cp.perkTitle">Đăng Ký Quỹ Qua Link Ref & Kết Hợp <span class="grad-cyan">Aurora Standard V12.2</span></h2>
+              <p style="margin:0 0 18px;color:#b8c9df;font-size:14.5px" data-i18n="cp.perkDesc">Giảm tối đa chi phí đầu vào nhờ Coupon, đồng thời tối ưu tỷ lệ pass quỹ bằng hệ thống nhận diện xu hướng, điểm Entry – F-SL – TP cố định ngay trên TradingView.</p>
               <div style="display:flex;flex-wrap:wrap;gap:12px">
-                <a href="https://aurora.kenvinzone.com/" data-aurora-link target="_blank" rel="noopener noreferrer" class="kz-cta kz-cta-cyan" data-i18n="cp.perkCta1">
-                  Xem chi tiết Aurora V12.2 →
-                </a>
-                <a href="https://t.me/kenvinzone" data-telegram-link target="_blank" rel="noopener noreferrer" class="kz-cta kz-cta-gold" data-i18n="cp.perkCta2">
-                  Nhắn Telegram nhận hỗ trợ
-                </a>
+                <a href="https://aurora.kenvinzone.com/" data-aurora-link target="_blank" rel="noopener noreferrer" class="kz-cta kz-cta-cyan" data-i18n="cp.perkCta1">Xem chi tiết Aurora V12.2 →</a>
+                <a href="https://t.me/kenvinzone" data-telegram-link target="_blank" rel="noopener noreferrer" class="kz-cta kz-cta-gold" data-i18n="cp.perkCta2">Nhắn Telegram nhận hỗ trợ</a>
               </div>
             </div>
             <div class="aurora-mock">
@@ -216,14 +126,10 @@
       </div>
     </section>
   </main>
-
-  <!-- ==================== FOOTER ==================== -->
   <footer class="kz-footer">
     <div class="container">
       <div class="footer-grid">
-        <div data-i18n-html="ft.couponMain">
-          <strong style="color:var(--kz-strong)">KENVINZONE COUPON HUB</strong> · Cập nhật mã giảm giá Bulenox, Earn2Trade, Topstep & FTMO Futures.
-        </div>
+        <div data-i18n-html="ft.couponMain"><strong style="color:var(--kz-strong)">KENVINZONE COUPON HUB</strong> · Cập nhật mã giảm giá Bulenox, Earn2Trade, Topstep & FTMO Futures.</div>
         <div style="display:flex;gap:16px;flex-wrap:wrap">
           <a href="index.html" data-i18n="ft.back">← Quay lại Dashboard Rule</a>
           <a href="guide.html" data-i18n="nav.guide">📘 Nhập môn 101</a>
@@ -232,12 +138,13 @@
       </div>
     </div>
   </footer>
-
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="data.js" defer></script>
+  <script src="ftmo-data.js" defer></script>
   <script src="lang.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="ftmo-ui.js" defer></script>
   <script src="motion.js" defer></script>
 </body>
 </html>
