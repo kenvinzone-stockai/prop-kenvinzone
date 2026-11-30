@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chiến Thuật Đi Lệnh Thực Chiến: FTMO 10K · The5ers 100K Summer · Earn2Trade 100K TCP — KENVINZONE PROP HUB</title>
+  <meta name="description" content="Trạm điều khiển chiến thuật đi lệnh và máy tính khối lượng tự động chống vi phạm rule cho 3 tài khoản thi quỹ: FTMO $10K 2 vòng, The5ers $100K Summer Plan và Earn2Trade $100K TCP." />
+  <link rel="canonical" href="https://prop.kenvinzone.com/strategy.html" />
+  <meta name="theme-color" content="#070F1D" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%23080E1B'/%3E%3Cpath d='M4 21L10 15L15 19L24 7' stroke='%2338D5E7' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .tag-violet{background:rgba(167,139,250,.15);color:var(--kz-violet);border:1px solid rgba(167,139,250,.35)}
+    .st-grid-2{display:grid;grid-template-columns:1.05fr 0.95fr;gap:20px;align-items:start}
+    .st-kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+    .st-hero-size{padding:18px;border-radius:14px;background:linear-gradient(135deg,rgba(56,213,231,.11),rgba(167,139,250,.09));border:1px solid rgba(56,213,231,.32);text-align:center}
+    .st-hero-size-val{font-size:clamp(28px,4vw,40px);font-weight:800;color:var(--kz-strong);line-height:1.1;margin:4px 0}
+    .st-preset-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .st-preset-btn{padding:5px 11px;border-radius:8px;border:1px solid var(--kz-line2);background:var(--kz-surface2);color:var(--kz-text2);font-size:12px;font-weight:700;cursor:pointer;transition:.16s}
+    .st-preset-btn:hover{border-color:var(--kz-cyan);color:var(--kz-strong)}
+    .st-guard-box{margin-top:12px;padding:12px 14px;border-radius:11px;background:var(--kz-surface2);border:1px solid var(--kz-line2);font-size:13px;color:var(--kz-text2);display:grid;gap:8px}
+    .st-check-list{display:grid;gap:10px;margin-top:14px}
+    .st-check-item{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:12px;background:var(--kz-surface2);border:1px solid var(--kz-line);font-size:13.5px;color:var(--kz-text2);cursor:pointer;transition:.18s}
+    .st-check-item:hover{border-color:var(--kz-cyan)}
+    .st-check-item.is-checked{border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.07);color:var(--kz-strong)}
+    .st-check-item input{margin-top:3px;width:17px;height:17px;accent-color:var(--kz-green);flex-shrink:0}
+    .st-rules-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
+    .st-roadmap-grid{display:grid;gap:12px;margin-top:12px}
+    @media(max-width:920px){.st-grid-2{grid-template-columns:1fr}.st-rules-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.st-rules-strip,.st-kpi-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body class="kz-bg-grid">
+  <header class="kz-hd">
+    <div class="kz-hd-in">
+      <div class="kz-brand">
+        <a href="index.html" class="kz-logo">
+          <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0A1426" stroke="#38D5E7" stroke-opacity="0.45"/><path d="M5 20L10.5 14.5L15 18.2L23 7.5" stroke="#38D5E7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="7.5" r="2.2" fill="#F3BE62"/></svg>
+          <span>KENVINZONE</span>
+        </a>
+        <span class="kz-prod-badge">STRATEGY DESK</span>
+      </div>
+      <nav class="kz-nav" id="mainNav">
+        <a href="index.html">← Dashboard Rule</a>
+        <a href="strategy.html" class="active" style="color:var(--kz-cyan);font-weight:700">🎯 Chiến thuật đi lệnh</a>
+        <a href="guide.html">📘 Nhập môn 101</a>
+        <a href="coupons.html" class="nav-coupon">🔥 Mã giảm giá</a>
+        <a href="https://aurora.kenvinzone.com/" target="_blank" rel="noopener noreferrer">Aurora V12.2</a>
+      </nav>
+      <div class="kz-hd-r">
+        <button type="button" class="kz-icon-btn mono" id="langToggle" style="font-size:12px;font-weight:800;width:42px" title="Switch Language (VI / EN)" aria-label="Switch language">EN</button>
+        <button type="button" class="kz-icon-btn" id="themeToggle" title="Chuyển giao diện Sáng / Tối" aria-label="Đổi giao diện">🌓</button>
+        <a href="coupons.html" class="kz-cta kz-cta-gold">Săn Coupon HOT</a>
+        <button type="button" class="kz-icon-btn kz-menu-btn" id="menuToggle" aria-label="Mở menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO & 3-ACCOUNT SWITCHER -->
+    <section class="hero kz-aurora-wrap" style="padding:36px 0 24px">
+      <div class="kz-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="container">
+        <div class="hero-eyebrow" style="margin-bottom:10px">
+          <span class="hero-dot"></span>
+          <span>EXECUTION PLAYBOOK · TRẠM TÍNH LỆNH CHỐNG VI PHẠM RULE</span>
+        </div>
+        <h1 style="margin:0 0 10px;font-size:clamp(26px,3.8vw,42px);line-height:1.15">
+          Chiến Thuật Đi Lệnh Tối Ưu Cho <span class="grad-cyan">3 Tài Khoản Đang Thi</span>
+        </h1>
+        <p style="margin:0 0 22px;max-width:740px;font-size:15px;color:var(--kz-text2)">
+          Chuyển đổi nhanh giữa <strong>FTMO $10K (2 vòng)</strong>, <strong>The5ers $100K (Summer Plan)</strong> và <strong>Earn2Trade $100K TCP</strong> để tính chính xác Lot / Hợp đồng, tự động kích hoạt chế độ phòng thủ khi Drawdown và khóa trần lãi ngày chống vỡ Consistency Rule.
+        </p>
+
+        <div class="firm-tabs" role="tablist">
+          <button type="button" class="firm-tab active" data-strat-acc="ftmo10k" style="--tab-accent:#A78BFA">
+            <span class="qf-dot" style="background:#A78BFA"></span>
+            <span>1. FTMO $10K (2 Vòng)</span>
+            <span class="tag tag-violet" style="font-size:10.5px">10% / 5% Static</span>
+          </button>
+          <button type="button" class="firm-tab" data-strat-acc="the5ers100k" style="--tab-accent:#38D5E7">
+            <span class="qf-dot" style="background:#38D5E7"></span>
+            <span>2. The5ers $100K (Summer Plan)</span>
+            <span class="tag tag-cyan" style="font-size:10.5px">Daily 3% · Cons 50%</span>
+          </button>
+          <button type="button" class="firm-tab" data-strat-acc="e2t100k" style="--tab-accent:#F3BE62">
+            <span class="qf-dot" style="background:#F3BE62"></span>
+            <span>3. Earn2Trade $100K TCP</span>
+            <span class="tag tag-gold" style="font-size:10.5px">EOD $3.5K · Cons 30%</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN EXECUTION COMMAND CENTER -->
+    <section class="section" style="padding-top:10px">
+      <div class="container">
+        <div class="card">
+          <div class="firm-header-box" style="margin-bottom:16px">
+            <div>
+              <span id="stAccBadge" class="tag tag-violet" style="margin-bottom:8px">CFD / FOREX</span>
+              <h2 id="stAccTitle" style="margin:0;font-size:24px;font-weight:800;color:var(--kz-strong)">FTMO $10K (2-Step Challenge)</h2>
+            </div>
+            <span id="stModeBadge" class="tag tag-green">🟢 CHẾ ĐỘ TIÊU CHUẨN</span>
+          </div>
+
+          <!-- 6 Core Rule Tiles -->
+          <div class="st-rules-strip">
+            <div class="meta-tile"><div class="meta-tile-label">Mục tiêu lãi (Target)</div><div id="stRuleTarget" class="meta-tile-val mono" style="color:var(--kz-green)">$1,000</div></div>
+            <div class="meta-tile"><div class="meta-tile-label">Hard Daily Loss Limit</div><div id="stRuleDaily" class="meta-tile-val mono" style="color:var(--kz-rose)">$500</div></div>
+            <div class="meta-tile"><div class="meta-tile-label">Max Drawdown</div><div id="stRuleMax" class="meta-tile-val mono">$1,000</div></div>
+            <div class="meta-tile"><div class="meta-tile-label">Consistency / Min Days</div><div id="stRuleCons" class="meta-tile-val" style="color:var(--kz-gold)">Min 4 ngày</div></div>
+            <div class="meta-tile"><div class="meta-tile-label">Luật Tin Tức (News)</div><div id="stRuleNews" class="meta-tile-val" style="font-size:12.5px">...</div></div>
+            <div class="meta-tile"><div class="meta-tile-label">Giờ Reset / Đóng Lệnh</div><div id="stRuleClock" class="meta-tile-val" style="font-size:12.5px">...</div></div>
+          </div>
+
+          <!-- Live Calculator Grid -->
+          <div class="st-grid-2">
+            <!-- Left: Inputs -->
+            <div class="meta-tile" style="padding:18px">
+              <div class="section-kicker" style="color:var(--kz-cyan);margin-bottom:4px">🎛️ NHẬP THÔNG SỐ PHIÊN GIAO DỊCH</div>
+              <p id="stModeAdvice" style="margin:0 0 14px;font-size:13px;color:var(--kz-text2)"></p>
+
+              <div class="field" style="margin-bottom:12px">
+                <label for="stInstrument">Sản phẩm giao dịch</label>
+                <select id="stInstrument" class="mono"></select>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="stRiskPct">Risk chuẩn / lệnh (%)</label>
+                  <input type="number" id="stRiskPct" value="0.5" min="0.05" max="2" step="0.05" class="mono" />
+                  <div class="st-preset-row">
+                    <button type="button" class="st-preset-btn" id="presetSafe">An toàn</button>
+                    <button type="button" class="st-preset-btn" id="presetStd">Chuẩn</button>
+                    <button type="button" class="st-preset-btn" id="presetAgg">Tối đa</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="stRr">Tỷ lệ R:R kỳ vọng (1 : X)</label>
+                  <input type="number" id="stRr" value="2" min="0.5" max="10" step="0.5" class="mono" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="stSl" id="stSlLabel">Khoảng Stop Loss</label>
+                  <input type="number" id="stSl" value="4" min="0.1" step="0.5" class="mono" />
+                </div>
+                <div class="field">
+                  <label for="stTodayPnl">P&amp;L hôm nay ($, nhập số âm nếu lỗ)</label>
+                  <input type="number" id="stTodayPnl" value="0" step="50" class="mono" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="stCurPnl">Tổng P&amp;L hiện tại của tài khoản ($, âm nếu đang Drawdown)</label>
+                <input type="number" id="stCurPnl" value="0" step="100" class="mono" />
+              </div>
+            </div>
+
+            <!-- Right: Outputs & Guardrails -->
+            <div>
+              <div class="st-hero-size">
+                <div class="mono" style="font-size:11.5px;font-weight:700;color:var(--kz-cyan);letter-spacing:.06em">KHỐI LƯỢNG ĐI LỆNH TỐI ƯU</div>
+                <div id="stOutSize" class="st-hero-size-val mono">0.12 Lots</div>
+                <div id="stOutSizeSub" style="font-size:12.5px;color:var(--kz-muted)">...</div>
+              </div>
+
+              <div class="st-kpi-grid">
+                <div class="meta-tile">
+                  <div class="meta-tile-label">Risk thực tế / lệnh</div>
+                  <div id="stOutRisk" class="meta-tile-val mono" style="color:var(--kz-rose)">$50 (0.5%)</div>
+                </div>
+                <div class="meta-tile">
+                  <div class="meta-tile-label">Lãi mục tiêu / lệnh</div>
+                  <div id="stOutReward" class="meta-tile-val mono" style="color:var(--kz-green)">+$100 (2R)</div>
+                </div>
+                <div class="meta-tile">
+                  <div class="meta-tile-label">Đường băng chịu lỗ (Runway)</div>
+                  <div id="stOutRunway" class="meta-tile-val mono" style="color:var(--kz-cyan)">20 lệnh SL</div>
+                </div>
+                <div class="meta-tile">
+                  <div class="meta-tile-label">Cần thêm để Pass vòng</div>
+                  <div id="stOutWins" class="meta-tile-val mono" style="color:var(--kz-gold)">10 lệnh thắng</div>
+                </div>
+              </div>
+
+              <div class="st-guard-box">
+                <div id="stGuardDaily">...</div>
+                <div style="height:1px;background:var(--kz-line)"></div>
+                <div id="stGuardCap">...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Roadmap + Pre-Trade Checklist -->
+          <div class="st-grid-2" style="margin-top:24px">
+            <div>
+              <div class="section-kicker" style="color:var(--kz-gold)">🗺️ LỘ TRÌNH ĐI LỆNH 4 BƯỚC CHỐNG CHÁY</div>
+              <div id="stRoadmap" class="st-roadmap-grid"></div>
+            </div>
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+                <div class="section-kicker" style="color:var(--kz-green);margin:0">🛡️ CHECKLIST 5 GIÂY TRƯỚC KHI BẤM LỆNH</div>
+                <span id="stReadyBadge" class="tag tag-gold">⏳ ĐÃ KIỂM TRA 0/4</span>
+              </div>
+              <div id="stChecklist" class="st-check-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIDE-BY-SIDE MATRIX FOR TRADING ALL 3 SIMULTANEOUSLY -->
+    <section class="section" style="padding-top:10px">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">⚔️ Bảng Điều Phối 3 Tài Khoản Song Song</div>
+            <h2 class="section-title">So Sánh Nhanh Kỷ Luật Đi Lệnh (Tránh Nhầm Rule Khi Đánh Cùng Ngày!)</h2>
+            <p class="section-sub">Khi bạn giao dịch cả CFD (FTMO / The5ers) lẫn Futures (Earn2Trade) trong cùng 1 tuần, hãy nhìn bảng này trước phiên Mỹ để không bao giờ phạm luật chéo.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="prop-table">
+            <thead>
+              <tr>
+                <th style="width:19%">Thông số đi lệnh</th>
+                <th style="width:27%;color:var(--kz-violet)">FTMO $10K (2 Vòng)</th>
+                <th style="width:27%;color:var(--kz-cyan)">The5ers $100K (Summer)</th>
+                <th style="width:27%;color:var(--kz-gold)">Earn2Trade $100K TCP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-label">Thị trường &amp; Nền tảng</td><td>CFD / Forex (MT5, cTrader, DXtrade)</td><td>CFD / Forex (MT5)</td><td>CME Futures (NinjaTrader, Tradovate, ATAS)</td></tr>
+              <tr><td class="col-label">Target / Max Loss</td><td class="mono">$1,000 (10%) / $1,000 Static<br/><span style="font-size:12px;color:var(--kz-muted)">Vòng 2: $500 (5%)</span></td><td class="mono">$10,000 (10%) / $6,000 Static (6%)</td><td class="mono">$6,000 (6%) / $3,500 EOD Trailing</td></tr>
+              <tr><td class="col-label">Risk tối ưu / lệnh</td><td class="mono" style="color:var(--kz-green);font-weight:700">0.5% ($50) • Tối đa 0.75% ($75)</td><td class="mono" style="color:var(--kz-green);font-weight:700">0.35%–0.4% ($350–$400) • Max 0.5%</td><td class="mono" style="color:var(--kz-green);font-weight:700">$300–$375 (7–10 MNQ / 6–8 MES / 7–9 MGC)</td></tr>
+              <tr><td class="col-label">Chặn lỗ ngày cá nhân</td><td class="mono" style="color:var(--kz-gold)">-$200/ngày (Hard DLL: -$500)</td><td class="mono" style="color:var(--kz-gold)">-$1,200/ngày (Hard DLL: -$3,000)</td><td class="mono" style="color:var(--kz-gold)">Cài Auto-Lock -$900 (Hard DLL: -$2,200)</td></tr>
+              <tr><td class="col-label">Khóa lãi ngày (Consistency)</td><td>Không bắt buộc (Khuyên khóa +$450)</td><td style="color:var(--kz-rose);font-weight:700">Khóa +$3,500 (Trần 50% = $5,000)</td><td style="color:var(--kz-rose);font-weight:700">Cài Auto-Lock +$1,600 (Trần 30% = $1,800)</td></tr>
+              <tr><td class="col-label">Kỷ luật Tin đỏ (CPI/NFP)</td><td>Eval: Được đánh • Funded: <strong>CẤM ±2 phút</strong></td><td><strong style="color:var(--kz-rose)">CẤM TUYỆT ĐỐI ±2 phút</strong> (cả Eval &amp; Funded)</td><td>Được đánh, nhưng hạ 50% size tránh trượt DLL</td></tr>
+              <tr><td class="col-label">Giờ đóng lệnh / Qua đêm</td><td>Được giữ qua đêm (Normal cấm cuối tuần)</td><td>Được giữ qua đêm &amp; cuối tuần (cẩn thận gap)</td><td><strong style="color:var(--kz-rose)">BẮT BUỘC PHẲNG trước 3:50 PM CT</strong> (đóng 3:40 PM CT)</td></tr>
+              <tr><td class="col-label">Copy Trade</td><td>Được copy TK của chính bạn</td><td>Được copy TK của chính bạn</td><td><strong style="color:var(--kz-rose)">CẤM TUYỆT ĐỐI Trade Copier!</strong></td></tr>
+              <tr><td class="col-label">Ngưỡng cắt đôi Risk (-50%)</td><td class="mono">Khi âm -$400 → hạ còn $25/lệnh</td><td class="mono">Khi âm -$2,500 → hạ còn $200/lệnh</td><td class="mono">Khi âm -$1,400 → hạ còn $175/lệnh</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kz-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="color:var(--kz-strong)">KENVINZONE STRATEGY DESK</strong> · Công cụ tính khối lượng &amp; kiểm soát kỷ luật đi lệnh cho 3 tài khoản Prop đang thi.
+        </div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          <a href="index.html">← Dashboard Rule</a>
+          <a href="guide.html">📘 Nhập môn 101</a>
+          <a href="coupons.html" style="color:var(--kz-gold)">🔥 Mã giảm giá</a>
+          <a href="https://aurora.kenvinzone.com/" target="_blank" rel="noopener noreferrer" style="color:var(--kz-cyan)">Aurora V12.2</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js" defer></script>
+  <script src="lang.js" defer></script>
+  <script src="strategy.js" defer></script>
+</body>
+</html>
