@@ -731,7 +731,8 @@
 
     const rules = {
       bulenox_40: { name: "Bulenox Master (40%)", limit: 0.4 },
-      e2t_30: { name: "Earn2Trade Vòng thi (30%)", limit: 0.3 },
+      e2t_30: { name: "Earn2Trade Vòng thi TCP/GAU (30%)", limit: 0.3 },
+      e2t_40: { name: "Earn2Trade Access (40%)", limit: 0.4 },
       topstep_55: { name: "Topstep Combine (55%)", limit: 0.55 },
       topstep_40: { name: "Topstep XFA Consistency (40%)", limit: 0.4 }
     };

@@ -85,8 +85,8 @@
     "hero.panelBadge": "Top 3 Futures Firms",
     "hero.qfBulenoxSub": "Option 1 (Trailing) & Option 2 (EOD) • 100% first $10K",
     "hero.qfBulenoxPill": "Up to 89% OFF",
-    "hero.qfE2tSub": "TCP (scales to $400K) & Gauntlet Mini • Ladder retired",
-    "hero.qfE2tPill": "Nov '26 Rules",
+    "hero.qfE2tSub": "TCP · Gauntlet Mini · NEW ACCESS (1-time 60d · $0 activation)",
+    "hero.qfE2tPill": "NEW: Access",
     "hero.qfTopstepSub": "Combine from $49 • $0 Activation Path • Up to 5 XFAs",
     "hero.qfTopstepPill": "90/10 Split",
     "hero.ddTitle": "LIVE DRAWDOWN VISUALIZER",
@@ -116,6 +116,7 @@
     "calc.consOpt2": "Topstep XFA Consistency Path — 40% Limit",
     "calc.consOpt3": "Bulenox Master Account Payout — 40% Limit",
     "calc.consOpt4": "Earn2Trade Evaluation (TCP / Gauntlet) — 30% Limit",
+    "calc.consOpt7": "Earn2Trade Access (One-Time 60-Day) — 40% Limit",
     "calc.bestDay": "Best Single Day Profit ($)",
     "calc.totalProfit": "Total Net Profit ($)",
     "calc.costKicker": "True Cost to Funded Calculator",
@@ -264,31 +265,35 @@
     "gd.s2bKicker": "02B · Deciding Between Account Tracks",
     "gd.s2bTitle": "Deep Account-Type Comparison: Earn2Trade (TCP vs GAU) & Bulenox",
     "gd.s2bSub": "With deep promo codes active, traders often debate TCP100 vs GAU100 at Earn2Trade, or Qualification vs Momentum vs Fast-Track at Bulenox. Here is how their withdrawal caps, scaling, and payout consistency rules actually compare.",
-    "gd.e2tVsTitle": "TCP100 vs Gauntlet Mini 100K (GAU100): Which Is Better at 70% OFF?",
-    "gd.e2tVsBtn": "View BIGBF2026 Deals →",
+    "gd.e2tVsTitle": "TCP100 vs Gauntlet Mini 100K vs ACCESS 100K (NEW): Which Track Fits You?",
+    "gd.e2tVsBtn": "View Earn2Trade Pricing & Deals →",
     "gd.vsMetric": "Key Decision Factor",
+    "gd.vsAccess": "🔥 Access 100K (NEW)",
     "gd.vsTcp": "Trader Career Path® (TCP100) ★",
     "gd.vsGau": "Gauntlet Mini™ 100K (GAU100)",
-    "gd.eRow1": "Month 1 Price w/ BIGBF2026 (-70%)",
-    "gd.eRow1Tcp": "<strong style=\"color:var(--kz-gold)\">$105.00</strong> <span style=\"color:var(--kz-muted);font-size:12px\">($350 retail • Month 2 -60%)</span>",
-    "gd.eRow1Gau": "<strong style=\"color:var(--kz-cyan)\">$94.50</strong> <span style=\"color:var(--kz-muted);font-size:12px\">($315 retail • Month 2 -60%)</span>",
+    "gd.eRow1": "Billing & Price",
+    "gd.eRow1Acc": "<strong style=\"color:var(--kz-green)\">$265 (One-Time / 60 days)</strong> <span style=\"color:var(--kz-muted);font-size:12px\">(No monthly rebill • $100 Reset)</span>",
+    "gd.eRow1Tcp": "<strong style=\"color:var(--kz-gold)\">$105.00</strong> <span style=\"color:var(--kz-muted);font-size:12px\">($350/mo retail • BIGBF2026 -70%)</span>",
+    "gd.eRow1Gau": "<strong style=\"color:var(--kz-cyan)\">$94.50</strong> <span style=\"color:var(--kz-muted);font-size:12px\">($315/mo retail • BIGBF2026 -70%)</span>",
     "gd.eRow2": "Eval Specs (Target / EOD / DLL / Cts)",
-    "gd.eRow2Same": "Identical: $6,000 / $3,500 EOD / $2,200 Hard DLL / 8 Minis",
-    "gd.eRow3": "LiveSim Max Withdrawal Cap",
-    "gd.eRow3Tcp": "<strong class=\"mono\" style=\"color:var(--kz-green)\">Up to $6,000</strong> on LiveSim (EOD Drawdown) before moving to Live",
-    "gd.eRow3Gau": "<strong class=\"mono\" style=\"color:var(--kz-rose)\">Capped at $5,000</strong> (flat cap across all GAU 50K–200K) before Live",
+    "gd.eRow2Acc": "$6,000 / $3,000 EOD / <strong style=\"color:var(--kz-green)\">NO DAILY LOSS LIMIT</strong> / 8 Minis",
+    "gd.eRow2Same": "$6,000 / $3,500 EOD / $2,200 Hard DLL / 8 Minis",
+    "gd.eRow3": "Activation Fee & Eval Consistency",
+    "gd.eRow3Acc": "<strong class=\"mono\" style=\"color:var(--kz-green)\">$0 Activation</strong> • <strong>40%</strong> Consistency (≥3 winning days, removed when Funded)",
+    "gd.eRow3Tcp": "<strong>$139</strong> (deducted 1st payout) • <strong>30%</strong> Consistency • LiveSim cap <strong class=\"mono\" style=\"color:var(--kz-green)\">$6,000</strong>",
+    "gd.eRow3Gau": "<strong>$139</strong> (deducted 1st payout) • <strong>30%</strong> Consistency • LiveSim cap <strong class=\"mono\" style=\"color:var(--kz-rose)\">$5,000</strong>",
     "gd.eRow4": "Capital Scaling Ladder",
+    "gd.eRow4Acc": "<strong>Fixed size ($25K–$150K)</strong> • EOD floor locks permanently at Start + $100",
     "gd.eRow4Tcp": "<strong style=\"color:var(--kz-green)\">Auto-Scaling Plan:</strong> $100K → $150K → $200K → <strong>$400,000</strong> with no re-eval",
     "gd.eRow4Gau": "<strong>Fixed at $100K permanently</strong> — no upward scaling ladder",
-    "gd.eRow5": "Drawdown After LiveSim → Live",
-    "gd.eRow5Both": "Switches from EOD to Intraday Trailing on Live (TCP100's $6,000 cap lets you withdraw $1,000 more on safer EOD!)",
-    "gd.eRow5Gau": "Switches to Intraday Trailing earlier at the $5,000 withdrawal mark",
-    "gd.eRow6": "Free Reset on Monthly Rebill",
+    "gd.eRow6": "Reset Policy & Activity Rule",
+    "gd.eRow6Acc": "$100 Reset grants a fresh 60-day term • Min <strong>1 trade/week</strong> required",
     "gd.eRow6Tcp": "<strong style=\"color:var(--kz-green)\">1 Free Reset included</strong> on every monthly rebill",
     "gd.eRow6Gau": "Standard / promo reset fee applies",
-    "gd.eRow7": "Payout Rule & 80/20 Split Threshold",
+    "gd.eRow7": "Payout Rule & Profit Split",
+    "gd.eRow7Acc": "5 winning days ≥$200/day • 50% of request paid out (50% stays in account) • <strong style=\"color:var(--kz-green)\">90/10 split</strong>",
     "gd.eRow7Same": "5 winning days ≥$200/day • Withdraw ≥$3,000 for 80/20 (below $3K = 50/50)",
-    "gd.e2tVerdict": "<strong>💡 Earn2Trade Verdict:</strong> For only <strong>$10.50 more</strong> in Month 1 ($105 vs $94.50), <strong>TCP100 beats GAU100 across the board</strong> (+$1,000 higher LiveSim EOD withdrawal cap, auto-scaling to $400K, and Free Reset on rebill). You can hold up to <strong>3 LiveSim accounts</strong> (or 2 LiveSim + 1 Live — each TCP100 nets up to ~$4,661 at 80/20 after $139 activation), but note that <strong>Earn2Trade strictly prohibits Trade Copiers</strong> (trade each account manually). Only pick <strong>Gauntlet Mini</strong> for direct <strong>GAU150</strong> or <strong>GAU200</strong> entry.",
+    "gd.e2tVerdict": "<strong>💡 Earn2Trade 3-Track Verdict:</strong> Pick <strong>🔥 Access (NEW)</strong> for a <strong>one-time 60-day fee</strong> (no monthly rebill), <strong>NO Daily Loss Limit</strong>, <strong>$0 activation fee</strong>, and a looser 40% consistency rule. Pick <strong>TCP100</strong> for deep monthly promo discounts, <strong>auto-scaling up to $400K</strong>, and Free Reset on rebill. Pick <strong>Gauntlet Mini</strong> only for direct <strong>GAU150 / GAU200</strong> entry. Note: <strong>Trade Copiers are strictly banned</strong> across all 3 tracks.",
     "gd.bxVsBadge": "BULENOX · 3 ACCOUNT TRACKS",
     "gd.bxVsTitle": "Qualification vs Momentum vs Fast-Track: Payout & Consistency Breakdown",
     "gd.bxVsBtn": "View 5BAAG Deals (-89%) →",
@@ -814,52 +819,59 @@
     e2.profitSplit = "Tiered 50/50 (below threshold) → 80/20 (at/above threshold) • $400K tier fixed 60/40";
     e2.affiliateInfo = "Official Partner/Affiliate program with tracking links & seasonal Black Week codes.";
     e2.summaryCompare = {
-      drawdown: "EOD Trailing Drawdown",
-      dll: "Hard Breach (instant fail, includes unrealized loss)",
-      consistency: "30% (Eval only • Removed when Funded)",
-      activationFee: "$139 LiveSim (deducted from 1st payout!)",
-      profitSplit: "50/50 → 80/20 (60/40 at $400K)",
-      minDays: "No minimum days (30% rule → ≥4 days)",
+      drawdown: "EOD Trailing (Access locks floor at Start+$100)",
+      dll: "TCP/GAU: Hard Breach • Access: NO DLL",
+      consistency: "TCP/GAU: 30% • Access: 40% (Removed when Funded)",
+      activationFee: "TCP/GAU: $139 (deducted 1st payout) • Access: $0",
+      profitSplit: "TCP/GAU: 50/50→80/20 • Access: 90/10 (50% gross)",
+      minDays: "No minimum days (30%→≥4d • Access 40%→≥3d)",
       closeTime: "3:50 PM CT",
       news: "Allowed",
       maxFunded: "3 LiveSim (or 2 LiveSim + 1 Live) • Scales to $400K"
     };
     e2.traps = [
-      { title: "Trap #1: Daily Loss Limit (DLL) is a HARD BREACH!", detail: "Unlike Bulenox Option 2 (soft pause), Earn2Trade DLL includes open unrealized losses + commissions. Touching DLL for even 1 second fails the account immediately." },
-      { title: "Big Nov 2, 2026 Update: Progression Ladder Retired!", detail: "New subscriptions from Nov 2, 2026 onward use system-enforced FIXED contract caps (TCP25: 2 Minis, 50K: 4, 100K: 8, 150K: 12, 200K: 15, 400K: 20) — no more accidental ladder violations!" },
-      { title: "Trap #2: New 5 Profitable Days Payout Rule", detail: "Each withdrawal on LiveSim/Live requires 5 new qualifying profitable days (non-consecutive): TCP25 ≥$100/day, 50K ≥$150/day, 100K ≥$200/day." },
-      { title: "Trap #3: 50/50 vs 80/20 Withdrawal Thresholds", detail: "Withdrawing below your tier's threshold (TCP25: $1,500 • TCP50: $2,250 • TCP100: $3,000 • TCP200: $5,000) only pays a 50/50 split. Wait until you hit the threshold for 80/20!" }
+      { title: "Trap #1: Daily Loss Limit (DLL) on TCP/GAU is a HARD BREACH! (Access has NO DLL)", detail: "On TCP & Gauntlet Mini, DLL includes open unrealized losses + commissions — touching DLL fails the account immediately. Prefer no DLL? Choose the new Access track." },
+      { title: "Major Update: NEW Earn2Trade Access (One-Time 60-Day · $0 Activation) & Ladder Retired!", detail: "Earn2Trade launched Access ($25K–$150K): one-time payment for 60 days (no monthly rebill), NO Daily Loss Limit, $0 activation fee, 40% consistency (≥3 days), and 90/10 split. Requires ≥1 trade/week. All tracks also use fixed system-enforced contract caps (Progression Ladder retired Nov 2, 2026)." },
+      { title: "Trap #2: New 5 Profitable Days Payout Rule (All Tracks)", detail: "Each withdrawal on LiveSim/Live requires 5 new qualifying profitable days (non-consecutive): 25K ≥$100/day, 50K ≥$150/day, 100K ≥$200/day, 150K ≥$250/day." },
+      { title: "Trap #3: Profit Split Mechanics (TCP/GAU vs Access)", detail: "On TCP/GAU, withdrawing below your tier's threshold pays 50/50 (hit threshold for 80/20). On Access LiveSim, 50% of your requested amount is paid out at a 90/10 split (min $250 gross / $500 request) while 50% remains in your account." }
     ];
     e2.payoutDetails = [
-      "$139 LiveSim activation fee is NOT paid upfront — it is deducted from your first profit withdrawal.",
-      "Weekly payout processing (submit by Friday 2:00 PM CT, paid via Rise & international rails).",
-      "Requires 5 new qualifying profitable days per withdrawal cycle (Nov 2, 2026 update).",
-      "Moving from LiveSim to Live brokerage incurs standard monthly CME exchange data fees."
+      "Access LiveSim: $0 activation fee • 90/10 split on 50% of requested profit (50% stays in account).",
+      "TCP/GAU LiveSim: $139 activation fee is NOT paid upfront — deducted from your first profit withdrawal.",
+      "Weekly payout processing on Wednesdays (submit by Friday 2:00 PM CT).",
+      "Requires 5 new qualifying profitable days per withdrawal cycle across all tracks."
     ];
     e2.earn2tradePricingMatrix.coupons = [
-      { id: "none", label: "Retail Price (No Code)", code: "", note: "Showing standard list prices on Earn2Trade." },
-      { id: "BIGBF2026", label: "🔥 Apply BIGBF2026 (Black Week up to 70%)", code: "BIGBF2026", note: "Valid thru Nov 29, 2026: 70% OFF M1 + 60% OFF M2 (TCP100 & GAU100) • 60% OFF 2 mos (GAU150) • 50% OFF 2 mos (TCP25, TCP50, GAU50, GAU200) + discounted resets thru Jan 31, 2027!" }
+      { id: "none", label: "Retail Price (No Code)", code: "", note: "Showing standard list prices on Earn2Trade (Access is a one-time 60-day fee)." },
+      { id: "BIGBF2026", label: "🔥 Apply BIGBF2026 (Black Week up to 70%)", code: "BIGBF2026", note: "Applies to TCP & Gauntlet Mini: 70% OFF M1 + 60% OFF M2 (TCP100 & GAU100) • 60% OFF 2 mos (GAU150) • 50% OFF 2 mos (TCP25, TCP50, GAU50, GAU200). Access uses its own flat one-time pricing." }
     ];
-    e2.earn2tradePricingMatrix.tracks[0].label = "Trader Career Path® (TCP — Scales to $400K)";
-    e2.earn2tradePricingMatrix.tracks[0].subtitle = "Up to 5 concurrent accounts • Free Reset on Rebill • Progression Ladder retired Nov 2, 2026.";
-    e2.earn2tradePricingMatrix.tracks[1].label = "The Gauntlet Mini™ (GAU — Fixed Size Funded)";
-    e2.earn2tradePricingMatrix.tracks[1].subtitle = "Go straight to $50K–$200K funded • No minimum trading days • News trading allowed.";
+    e2.earn2tradePricingMatrix.tracks[0].label = "🔥 Earn2Trade Access (NEW — One-Time · 60 Days · No DLL)";
+    e2.earn2tradePricingMatrix.tracks[0].subtitle = "No monthly rebill • NO Daily Loss Limit • $0 LiveSim activation • 40% Consistency (≥3 days) • 90/10 split.";
+    e2.earn2tradePricingMatrix.tracks[1].label = "Trader Career Path® (TCP — Scales to $400K)";
+    e2.earn2tradePricingMatrix.tracks[1].subtitle = "Up to 5 concurrent accounts • Free Reset on Rebill • Progression Ladder retired Nov 2, 2026.";
+    e2.earn2tradePricingMatrix.tracks[2].label = "The Gauntlet Mini™ (GAU — Fixed Size Funded)";
+    e2.earn2tradePricingMatrix.tracks[2].subtitle = "Go straight to $50K–$200K funded • No minimum trading days • News trading allowed.";
     e2.earn2tradePricingMatrix.tracks.forEach((tr) => {
       tr.plans.forEach((p) => {
-        p.unit = "/mo";
-        p.dealBadge = (p.dealBadge || "").replace("tháng", "mos").replace("T1", "M1").replace("T2", "M2");
-        p.resetNote = (p.resetNote || "").replace("Tặng Reset khi Rebill", "Free Reset on Rebill").replace("Reset chuẩn", "Standard Reset");
+        p.unit = (p.unit || "").replace("/tháng", "/mo").replace("/60 ngày (1 lần)", "/60d (one-time)");
+        p.dll = (p.dll || "").replace("Không có DLL", "No DLL");
+        p.dealBadge = (p.dealBadge || "").replace("tháng", "mos").replace("T1", "M1").replace("T2", "M2").replace("MỚI · $0 kích hoạt", "NEW · $0 Activation").replace("MỚI · Không DLL", "NEW · No DLL");
+        p.resetNote = (p.resetNote || "").replace("Tặng Reset khi Rebill", "Free Reset on Rebill").replace("Reset chuẩn", "Standard Reset").replace("60 ngày mới", "fresh 60 days");
       });
     });
-    e2.modes[0].label = "Trader Career Path® (TCP) — Scales to $200K / $400K";
-    e2.modes[0].note = "Pass once, withdraw profits, and automatically upgrade to larger funded tiers. Includes 1 Free Reset per monthly rebill.";
-    e2.modes[1].label = "The Gauntlet Mini™ (GAU) — Fixed-Size Funded Account";
-    e2.modes[1].note = "Go directly into a fixed-size funded account ($50K–$200K) without TCP tier scaling. Same EOD Drawdown & 30% eval consistency rules.";
+    e2.modes[0].label = "🔥 Earn2Trade Access (NEW) — One-Time 60-Day · No DLL · $0 Activation";
+    e2.modes[0].note = "Newest evaluation track: single upfront payment for 60 calendar days (no monthly subscription), NO Daily Loss Limit, 40% eval consistency (≥3 days, removed when funded), $0 LiveSim activation, and 90/10 split on 50% gross withdrawal. Requires ≥1 trade/week.";
+    e2.modes[1].label = "Trader Career Path® (TCP) — Scales to $200K / $400K";
+    e2.modes[1].note = "Pass once, withdraw profits, and automatically upgrade to larger funded tiers. Includes 1 Free Reset per monthly rebill.";
+    e2.modes[2].label = "The Gauntlet Mini™ (GAU) — Fixed-Size Funded Account";
+    e2.modes[2].note = "Go directly into a fixed-size funded account ($50K–$200K) without TCP tier scaling. Same EOD Drawdown & 30% eval consistency rules.";
     e2.modes.forEach((m) => {
       m.plans.forEach((p) => {
-        p.listPrice = p.listPrice.replace("/tháng", "/mo");
+        p.listPrice = p.listPrice.replace("/tháng", "/mo").replace("1 lần/60d", "one-time/60d");
+        p.dll = (p.dll || "").replace("Không có DLL", "No DLL");
         p.activation = p.activation.replace("trừ rút đầu", "deducted 1st payout");
         p.minProfitDay = p.minProfitDay.replace("/ngày", "/day");
+        p.split80Threshold = (p.split80Threshold || "").replace("50% rút gộp", "50% gross");
       });
     });
     e2.tcpScaling = [

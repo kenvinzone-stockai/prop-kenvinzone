@@ -265,9 +265,9 @@ window.KZ_PROP_DATA = {
     earn2trade: {
       id: "earn2trade",
       name: "Earn2Trade",
-      tagline: "Lộ trình tăng vốn đến $400K • Bỏ Progression Ladder từ T11/2026 • Tặng Reset khi gia hạn",
+      tagline: "3 dòng tài khoản: TCP (Scale $400K) • Gauntlet Mini • ACCESS MỚI (Trả 1 lần 60 ngày · Không DLL · $0 kích hoạt)",
       accent: "#F3BE62",
-      badgeText: "CẬP NHẬT LUẬT MỚI 02/11/2026",
+      badgeText: "MỚI: DÒNG ACCESS + LUẬT T11/2026",
       founded: "2016 (Mỹ — Uy tín lâu năm)",
       platforms: ["Rithmic", "dxFeed", "NinjaTrader", "Tradovate", "TradingView", "BlackArrow", "ATAS", "Jigsaw", "Sierra Chart", "MotiveWave"],
       markets: "CME, CBOT, NYMEX, COMEX (Cấm Bitcoin & Ether Futures)",
@@ -277,45 +277,56 @@ window.KZ_PROP_DATA = {
       newsTrading: "Cho phép giao dịch tin tức ở cả vòng thi và tài khoản cấp vốn",
       copyTrading: "CẤM dùng phần mềm Copy Trade (Trade Copier) giữa các tài khoản (cả vòng thi lẫn LiveSim) và cấm Hedge chéo",
       maxAccounts: "Tối đa 5 TK thi song song • Tối đa 3 TK Funded (3 LiveSim hoặc 2 LiveSim + 1 Live) • TCP scale $400K",
-      resetFee: "Miễn phí 1 lần Reset mỗi chu kỳ gia hạn tháng (Rebill) • Reset giữa tháng tính phí tiêu chuẩn",
-      profitSplit: "Bậc thang 50/50 (dưới ngưỡng) → 80/20 (đạt/vượt ngưỡng) • Bậc $400K cố định 60/40",
-      consistencyRule: "30% ở vòng thi (1 ngày không vượt quá 30% tổng target) • GỠ BỎ hoàn toàn khi lên Funded",
+      resetFee: "TCP/GAU: Tặng 1 Reset khi Rebill tháng • Access: Reset $100 (cấp mới trọn 60 ngày)",
+      profitSplit: "TCP/GAU: 50/50 → 80/20 (60/40 ở $400K) • Access: 90/10 trên 50% lợi nhuận rút gộp",
+      consistencyRule: "TCP/GAU: 30% vòng thi • Access: 40% vòng thi (≥3 ngày lãi) • GỠ BỎ khi lên Funded",
       affiliateInfo: "Có chương trình Affiliate/Partner chính thức với hoa hồng hấp dẫn & tracking link tự áp khuyến mãi.",
       summaryCompare: {
-        drawdown: "EOD Trailing (tính cuối ngày)",
-        dll: "Hard Breach (chạm là rớt ngay, tính cả lỗ ảo)",
-        consistency: "30% (chỉ vòng thi • Bỏ khi Funded)",
-        activationFee: "$139 (LiveSim — trừ vào lần rút đầu tiên!)",
-        profitSplit: "50/50 → 80/20 (60/40 ở mốc $400K)",
-        minDays: "Không yêu cầu tối thiểu (nhưng 30% rule → cần ≥4 ngày)",
+        drawdown: "EOD Trailing (Access khóa sàn ở Start+$100)",
+        dll: "TCP/GAU: Hard Breach • Access: KHÔNG CÓ DLL",
+        consistency: "TCP/GAU: 30% • Access: 40% (Bỏ khi Funded)",
+        activationFee: "TCP/GAU: $139 (trừ rút đầu) • Access: $0",
+        profitSplit: "TCP/GAU: 50/50→80/20 • Access: 90/10 (50% rút)",
+        minDays: "Không yêu cầu tối thiểu (30%→≥4 ngày • Access 40%→≥3 ngày)",
         closeTime: "3:50 PM CT",
         news: "Cho phép",
         maxFunded: "3 LiveSim (hoặc 2 LiveSim + 1 Live) • Scale $400K"
       },
       traps: [
         {
-          title: "Bẫy #1: Daily Loss Limit (DLL) là HARD BREACH!",
-          detail: "Khác với Bulenox Option 2 (chỉ khóa ngày), tại Earn2Trade, DLL tính theo cả lỗ thực + lỗ ảo (unrealized) + phí hoa hồng. Chạm DLL dù chỉ 1 tích tắc là RỚT TÀI KHOẢN NGAY LẬP TỨC."
+          title: "Bẫy #1: Daily Loss Limit (DLL) ở TCP/GAU là HARD BREACH! (Access KHÔNG có DLL)",
+          detail: "Tại TCP & Gauntlet Mini, DLL tính theo cả lỗ thực + lỗ ảo (unrealized) + phí hoa hồng — chạm 1 tích tắc là RỚT NGAY. Nếu bạn hay bị quét DLL trong ngày, hãy cân nhắc dòng ACCESS mới (không có Daily Loss Limit, chỉ tính EOD Drawdown)."
         },
         {
-          title: "Cập nhật lớn 02/11/2026: Đã bỏ Progression Ladder!",
-          detail: "Với các gói mua từ 02/11/2026 trở đi, Earn2Trade đã bỏ hoàn toàn bảng Progression Ladder cũ dễ vi phạm. Thay vào đó là giới hạn hợp đồng CỐ ĐỊNH do hệ thống tự chặn (TCP25: 2 Minis, 50K: 4 Minis, 100K: 8 Minis, 150K: 12 Minis, 200K: 15 Minis, 400K: 20 Minis)."
+          title: "Cập nhật lớn: Ra mắt dòng ACCESS (Trả 1 lần 60 ngày · $0 kích hoạt) & Bỏ Ladder!",
+          detail: "Earn2Trade vừa bổ sung dòng ACCESS (25K–150K): đóng phí 1 lần duy nhất cho 60 ngày (không gia hạn tháng), Không DLL, $0 phí kích hoạt, Consistency 40% (cần ≥3 ngày lãi) và chia 90/10. Lưu ý Access cần đặt tối thiểu 1 lệnh/tuần để tránh bị khóa do không hoạt động. Ngoài ra từ 02/11/2026, tất cả gói TCP/GAU/Access đều dùng giới hạn HĐ cố định tự chặn ở mức hệ thống (bỏ hoàn toàn Progression Ladder)."
         },
         {
-          title: "Bẫy #2: Luật 5 ngày có lãi mới (Post-Nov 2, 2026)",
-          detail: "Mỗi lần muốn rút tiền trên LiveSim/Live, bạn phải tích lũy đủ 5 ngày giao dịch có lãi ròng tối thiểu (không cần liên tiếp): TCP25 ≥ $100/ngày, 50K ≥ $150/ngày, 100K ≥ $200/ngày. Ngày đã dùng cho lần rút trước không được tính lại."
+          title: "Bẫy #2: Luật 5 ngày có lãi mới (áp dụng cho cả TCP, GAU & Access)",
+          detail: "Mỗi lần muốn rút tiền trên LiveSim/Live, bạn phải tích lũy đủ 5 ngày giao dịch có lãi ròng tối thiểu (không cần liên tiếp): 25K ≥ $100/ngày, 50K ≥ $150/ngày, 100K ≥ $200/ngày, 150K ≥ $250/ngày. Ngày đã dùng cho lần rút trước không được tính lại."
         },
         {
-          title: "Bẫy #3: Ngưỡng chia lợi nhuận 50/50 vs 80/20",
-          detail: "Nếu bạn rút số tiền THẤP HƠN ngưỡng quy định của gói (TCP25: $1,500 • TCP50: $2,250 • TCP100: $3,000 • TCP200: $5,000), bạn chỉ được chia 50/50! Hãy gom đủ từ ngưỡng trở lên để hưởng tỷ lệ 80/20."
+          title: "Bẫy #3: Cơ chế chia lợi nhuận khác nhau giữa TCP/GAU và Access",
+          detail: "Ở TCP/GAU, rút dưới ngưỡng (TCP25: $1,500 • 50K: $2,250 • 100K: $3,000) chỉ chia 50/50 (từ ngưỡng trở lên chia 80/20). Ở Access LiveSim, khi gửi yêu cầu rút, 50% số tiền yêu cầu sẽ rút ra (tối thiểu $250 gross / yêu cầu $500) và bạn nhận 90% phần rút đó (90/10), còn 50% giữ lại trong tài khoản."
         }
       ],
       earn2tradePricingMatrix: {
         coupons: [
-          { id: "none", label: "Giá gốc (Chưa mã)", code: "", note: "Hiển thị giá niêm yết gốc trên trang đăng ký Earn2Trade." },
-          { id: "BIGBF2026", label: "🔥 Áp mã BIGBF2026 (Black Week tới 70%)", code: "BIGBF2026", note: "Hạn đến 29/11/2026: Giảm 70% tháng 1 + 60% tháng 2 (TCP100 & GAU100) • 60% × 2 tháng (GAU150) • 50% × 2 tháng (TCP25, TCP50, GAU50, GAU200). Kèm giảm giá Reset đến 31/01/2027!" }
+          { id: "none", label: "Giá gốc (Chưa mã)", code: "", note: "Hiển thị giá niêm yết gốc trên trang đăng ký Earn2Trade (Access là phí trả 1 lần 60 ngày)." },
+          { id: "BIGBF2026", label: "🔥 Áp mã BIGBF2026 (Black Week tới 70%)", code: "BIGBF2026", note: "Áp dụng cho TCP & Gauntlet Mini: Giảm 70% tháng 1 + 60% tháng 2 (TCP100 & GAU100) • 60% × 2 tháng (GAU150) • 50% × 2 tháng (TCP25, TCP50, GAU50, GAU200). Gói Access áp dụng giá 1 lần niêm yết riêng." }
         ],
         tracks: [
+          {
+            id: "access",
+            label: "🔥 Earn2Trade Access (MỚI — Trả 1 lần · 60 ngày · Không DLL)",
+            subtitle: "Không gia hạn tháng • KHÔNG Daily Loss Limit • $0 phí kích hoạt LiveSim • Consistency 40% (≥3 ngày) • Chia 90/10.",
+            plans: [
+              { size: "ACCESS 25K ($25K)", price: 109, unit: "/60 ngày (1 lần)", target: "$1,500", drawdown: "$1,000 (EOD)", dll: "Không có DLL", contracts: "2 Minis", resetNote: "Reset: $100 (60 ngày mới)", discounts: {}, dealBadge: "MỚI · $0 kích hoạt" },
+              { size: "ACCESS 50K ($50K)", price: 165, unit: "/60 ngày (1 lần)", target: "$3,000", drawdown: "$2,000 (EOD)", dll: "Không có DLL", contracts: "4 Minis", resetNote: "Reset: $100 (60 ngày mới)", popular: true, discounts: {}, dealBadge: "MỚI · Không DLL" },
+              { size: "ACCESS 100K ($100K)", price: 265, unit: "/60 ngày (1 lần)", target: "$6,000", drawdown: "$3,000 (EOD)", dll: "Không có DLL", contracts: "8 Minis", resetNote: "Reset: $100 (60 ngày mới)", discounts: {}, dealBadge: "MỚI · $0 kích hoạt" },
+              { size: "ACCESS 150K ($150K)", price: 369, unit: "/60 ngày (1 lần)", target: "$9,000", drawdown: "$4,500 (EOD)", dll: "Không có DLL", contracts: "12 Minis", resetNote: "Reset: $100 (60 ngày mới)", discounts: {}, dealBadge: "MỚI · Không DLL" }
+            ]
+          },
           {
             id: "tcp",
             label: "Trader Career Path® (TCP — Scale tới $400K)",
@@ -340,6 +351,17 @@ window.KZ_PROP_DATA = {
         ]
       },
       modes: [
+        {
+          id: "access",
+          label: "🔥 Earn2Trade Access (MỚI) — Trả 1 lần 60 ngày · Không DLL · $0 Kích hoạt",
+          note: "Dòng thi mới nhất: đóng phí 1 lần cho 60 ngày (không trừ tiền hàng tháng), KHÔNG có Daily Loss Limit, Consistency 40% (cần ≥3 ngày lãi, gỡ bỏ khi Funded), $0 phí kích hoạt LiveSim, rút tiền chia 90/10 trên 50% số tiền yêu cầu (50% giữ lại trong TK). Yêu cầu tối thiểu 1 lệnh/tuần.",
+          plans: [
+            { size: "Access 25K", listPrice: "$109 (1 lần/60d)", target: "$1,500", drawdown: "$1,000 (EOD)", dll: "Không có DLL", contracts: "2 Minis (20 Micros)", activation: "$0", minProfitDay: "$100/ngày", split80Threshold: "90/10 (50% rút gộp)" },
+            { size: "Access 50K", listPrice: "$165 (1 lần/60d)", target: "$3,000", drawdown: "$2,000 (EOD)", dll: "Không có DLL", contracts: "4 Minis (40 Micros)", activation: "$0", minProfitDay: "$150/ngày", split80Threshold: "90/10 (50% rút gộp)" },
+            { size: "Access 100K", listPrice: "$265 (1 lần/60d)", target: "$6,000", drawdown: "$3,000 (EOD)", dll: "Không có DLL", contracts: "8 Minis (80 Micros)", activation: "$0", minProfitDay: "$200/ngày", split80Threshold: "90/10 (50% rút gộp)" },
+            { size: "Access 150K", listPrice: "$369 (1 lần/60d)", target: "$9,000", drawdown: "$4,500 (EOD)", dll: "Không có DLL", contracts: "12 Minis (120 Micros)", activation: "$0", minProfitDay: "$250/ngày", split80Threshold: "90/10 (50% rút gộp)" }
+          ]
+        },
         {
           id: "tcp",
           label: "Trader Career Path® (TCP) — Lộ trình Scale lên $200K / $400K",
