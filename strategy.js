@@ -206,11 +206,214 @@
         "Alarm set to flatten all positions & cancel orders by 3:40 PM CT (10 min buffer before 3:50 PM CT cutoff).",
         "Factored in commissions (~$4.50/Mini, ~$1.30/Micro) so realized net day stays safely under $1,800."
       ]
+    },
+
+    e2t_acc100k: {
+      id: "e2t_acc100k",
+      market: "futures",
+      accent: "#34D399",
+      tagClass: "tag-green",
+      name: "Earn2Trade Access $100K (Trả 1 lần · 60 ngày)",
+      shortName: "E2T Access $100K",
+      badge: "CME FUTURES · KHÔNG DLL · CONSISTENCY 40% VÒNG THI · $0 KÍCH HOẠT",
+      badgeEn: "CME FUTURES · NO DLL · 40% EVAL CONSISTENCY · $0 ACTIVATION",
+      balance: 100000,
+      target: 6000,
+      targetStep2: 0,
+      dailyLimit: 0,
+      maxLoss: 3000,
+      ddType: "EOD Trailing $3,000 (LiveSim khóa sàn ở $100,100)",
+      ddTypeEn: "$3,000 EOD Trailing (LiveSim locks floor at $100,100)",
+      consistency: 0.4,
+      consistencyLabel: "CÓ tính 40% ở vòng thi (1 ngày ≤ $2,400 → ≥ 3 ngày) • GỠ BỎ khi Funded",
+      consistencyLabelEn: "40% Eval only (Max day ≤ $2,400 → ≥ 3 days) • REMOVED when Funded",
+      newsRule: "Cho phép đánh tin tức bình thường • Tận dụng lợi thế KHÔNG bị Hard Daily Loss Limit!",
+      newsRuleEn: "News allowed • Benefit from NO Hard Daily Loss Limit (only EOD Drawdown applies)!",
+      resetClock: "Đóng phẳng lệnh trước 3:50 PM CT (03:50 sáng VN Hè / 04:50 Đông) • Tối thiểu 1 lệnh/tuần",
+      resetClockEn: "Flat by 3:50 PM CT (03:50 AM ICT Summer / 04:50 Winter) • Min 1 trade/week",
+      defaultRiskPct: 0.35,
+      safeRiskPct: 0.25,
+      stdRiskPct: 0.35,
+      aggRiskPct: 0.45,
+      personalDailyPct: 0.9,
+      dailyProfitCap: 2400,
+      recommendedProfitCap: 2000,
+      defenseTriggerLoss: -1200,
+      finishTriggerProfit: 4500,
+      maxMinis: 8,
+      maxMicros: 80,
+      instruments: [
+        { id: "MNQ", label: "MNQ — Micro Nasdaq-100 ($2/pt • $0.50/tick)", ptVal: 2, defaultSl: 20, micro: null },
+        { id: "NQ", label: "NQ — E-mini Nasdaq-100 ($20/pt • $5/tick)", ptVal: 20, defaultSl: 15, micro: "MNQ" },
+        { id: "MES", label: "MES — Micro S&P 500 ($5/pt • $1.25/tick)", ptVal: 5, defaultSl: 10, micro: null },
+        { id: "ES", label: "ES — E-mini S&P 500 ($50/pt • $12.50/tick)", ptVal: 50, defaultSl: 7, micro: "MES" },
+        { id: "MGC", label: "MGC — Micro Gold ($10/pt • $1/tick)", ptVal: 10, defaultSl: 4, micro: null },
+        { id: "GC", label: "GC — Gold Futures ($100/pt • $10/tick)", ptVal: 100, defaultSl: 3.5, micro: "MGC" },
+        { id: "MCL", label: "MCL — Micro Crude Oil ($100/pt • $1/tick)", ptVal: 100, defaultSl: 0.35, micro: null }
+      ],
+      roadmap: [
+        { step: "Công thức vàng 3 ngày pass Access 100K: 3 × +$2,000 = +$6,000", detail: "Access CÓ tính Consistency 40% ở vòng thi (trần 1 ngày = $2,400). Hãy cài Auto-Lock chốt lời cứng ở +$2,000/ngày (33.3% target) — chỉ cần 3 phiên thắng đẹp là đỗ gọn trong hạn 60 ngày mà không bị đẩy target!" },
+        { step: "Không có Hard DLL nhưng BẮT BUỘC cài Self-DLL -$900/ngày", detail: "EOD Drawdown của Access 100K là $3,000 (chặt hơn $500 so với TCP100) và lỗ mở intraday vẫn tính vào sàn $3,000. Cài Self-DLL -$900/ngày giúp bạn luôn giữ được ≥3 ngày sai liên tiếp mà vẫn còn nguyên vốn." },
+        { step: "Đi Micros linh hoạt (7–10 MNQ hoặc 8–10 MGC / lệnh)", detail: "Mức risk $300–$350/lệnh (0.3%–0.35%) giúp bạn có tới 8–10 viên đạn trước sàn $3,000. Ưu tiên setup 2R–3R của Aurora / BabyBump: 2 lệnh thắng 3R là chạm mốc khóa lãi +$2,000 nghỉ luôn!" },
+        { step: "Lên Access LiveSim® ($0 kích hoạt): Khóa sàn $100,100 & Rút 90/10", detail: "Khi lên LiveSim, Consistency 40% được GỠ BỎ hoàn toàn. Tích 5 ngày lãi ≥$200/ngày và giữ chu kỳ dương ròng → gửi rút (50% yêu cầu được rút ra chia 90/10, 50% ở lại TK làm đệm). Floor tự khóa ở $100,100." }
+      ],
+      roadmapEn: [
+        { step: "Golden 3-Day Pass Formula: 3 × +$2,000 = +$6,000", detail: "Access enforces 40% Consistency in Eval ($2,400 max single day). Hard-lock daily profit at +$2,000 (33.3%) — 3 clean sessions pass within your 60-day window without expanding the target." },
+        { step: "No Hard DLL, Still Enforce Personal Self-DLL -$900/day", detail: "Access 100K EOD Drawdown is $3,000 (intraday open losses still count toward the $3,000 floor). A -$900 personal lock preserves a 3+ bad-day buffer." },
+        { step: "Scale with Micros (7–10 MNQ or 8–10 MGC / trade)", detail: "Risking $300–$350/trade (0.3%–0.35%) gives 8–10 SLs of runway. Two clean 3R Aurora/BabyBump trades hit the +$2,000 daily lock." },
+        { step: "Access LiveSim® ($0 Activation): Lock $100,100 Floor & 90/10 Split", detail: "40% Consistency disappears once funded. Log 5 winning days ≥$200/day, request payout (50% paid out at 90/10 split, 50% stays in account), and lock your floor at $100,100." }
+      ],
+      rulesChecklist: [
+        "Đã cài Auto-Lock nền tảng: Self-DLL -$900/ngày (bảo vệ EOD $3,000) & Khóa lãi +$2,000/ngày (chống vỡ Consistency 40% = $2,400).",
+        "Đã đặt tối thiểu 1 lệnh trong tuần này để tránh bị khóa tài khoản Access do không hoạt động (Inactivity Rule).",
+        "Đóng phẳng mọi lệnh trước 3:40 PM CT (03:40 sáng VN Hè / 04:40 Đông) và KHÔNG dùng Trade Copier.",
+        "Nhớ: Lỗ ảo (unrealized) trong phiên nếu chạm sàn EOD $3,000 vẫn làm rớt tài khoản ngay — luôn đặt Hard SL!"
+      ],
+      rulesChecklistEn: [
+        "Platform Auto-Locks armed: Self-DLL -$900/day (protects $3,000 EOD) & Profit Lock +$2,000/day (under $2,400 40% cap).",
+        "Placed at least 1 trade this trading week to satisfy the Access weekly activity rule.",
+        "Flattening all positions by 3:40 PM CT and executing manually (zero Trade Copiers).",
+        "Remember: Intraday unrealized drawdown touching the $3,000 EOD floor still fails immediately — always use hard SL!"
+      ]
+    },
+
+    e2t_acc50k: {
+      id: "e2t_acc50k",
+      market: "futures",
+      accent: "#34D399",
+      tagClass: "tag-green",
+      name: "Earn2Trade Access $50K (Tỷ lệ EOD/Target đẹp nhất)",
+      shortName: "E2T Access $50K",
+      badge: "CME FUTURES · $165 (60 NGÀY) · KHÔNG DLL · CONSISTENCY 40%",
+      badgeEn: "CME FUTURES · $165 (60 DAYS) · NO DLL · 40% CONSISTENCY",
+      balance: 50000,
+      target: 3000,
+      targetStep2: 0,
+      dailyLimit: 0,
+      maxLoss: 2000,
+      ddType: "EOD Trailing $2,000 (Tỷ lệ 1 : 1.5 đẹp nhất • LiveSim khóa ở $50,100)",
+      ddTypeEn: "$2,000 EOD Trailing (Best 1:1.5 ratio • LiveSim locks at $50,100)",
+      consistency: 0.4,
+      consistencyLabel: "CÓ tính 40% ở vòng thi (1 ngày ≤ $1,200 → ≥ 3 ngày) • GỠ BỎ khi Funded",
+      consistencyLabelEn: "40% Eval only (Max day ≤ $1,200 → ≥ 3 days) • REMOVED when Funded",
+      newsRule: "Cho phép đánh tin tức • Không có Hard Daily Loss Limit giúp dễ thở khi đánh Gold / Nasdaq",
+      newsRuleEn: "News allowed • No Hard DLL gives breathing room on Gold & Nasdaq volatility",
+      resetClock: "Đóng phẳng lệnh trước 3:50 PM CT (03:50 sáng VN Hè / 04:50 Đông) • Tối thiểu 1 lệnh/tuần",
+      resetClockEn: "Flat by 3:50 PM CT (03:50 AM ICT Summer / 04:50 Winter) • Min 1 trade/week",
+      defaultRiskPct: 0.4,
+      safeRiskPct: 0.3,
+      stdRiskPct: 0.4,
+      aggRiskPct: 0.5,
+      personalDailyPct: 1.2,
+      dailyProfitCap: 1200,
+      recommendedProfitCap: 1000,
+      defenseTriggerLoss: -800,
+      finishTriggerProfit: 2250,
+      maxMinis: 4,
+      maxMicros: 40,
+      instruments: [
+        { id: "MNQ", label: "MNQ — Micro Nasdaq-100 ($2/pt • $0.50/tick)", ptVal: 2, defaultSl: 20, micro: null },
+        { id: "MES", label: "MES — Micro S&P 500 ($5/pt • $1.25/tick)", ptVal: 5, defaultSl: 10, micro: null },
+        { id: "MGC", label: "MGC — Micro Gold ($10/pt • $1/tick)", ptVal: 10, defaultSl: 4, micro: null },
+        { id: "NQ", label: "NQ — E-mini Nasdaq-100 ($20/pt • $5/tick)", ptVal: 20, defaultSl: 10, micro: "MNQ" },
+        { id: "ES", label: "ES — E-mini S&P 500 ($50/pt • $12.50/tick)", ptVal: 50, defaultSl: 5, micro: "MES" },
+        { id: "MCL", label: "MCL — Micro Crude Oil ($100/pt • $1/tick)", ptVal: 100, defaultSl: 0.3, micro: null }
+      ],
+      roadmap: [
+        { step: "Vì sao Access $50K là gói 'ngon' nhất dòng Access?", detail: "Target $3,000 nhưng EOD Drawdown tới $2,000 (tỷ lệ chỉ 1.5x, thoáng hơn 100K là 2.0x!), phí 1 lần chỉ $165 cho 60 ngày và $0 kích hoạt. Rất lý tưởng để rải 2–3 tài khoản độc lập." },
+        { step: "Công thức 3 ngày pass mượt: 3 × +$1,000 = +$3,000", detail: "Consistency 40% vòng thi khóa trần ngày ở $1,200. Cài Auto-Lock lãi ngày ở +$1,000 (33.3% target) → chỉ cần 3 ngày đánh đẹp (mỗi ngày 2–3 lệnh 2R risk $200) là pass sạch sẽ!" },
+        { step: "Quản trị rủi ro chuẩn: $200/lệnh (5 MNQ SL 20pt hoặc 5 MGC SL 4pt)", detail: "Với EOD $2,000, risk $200/lệnh cho bạn trọn vẹn 10 lệnh SL liên tiếp. Cài Self-DLL cá nhân -$600/ngày (tối đa 3 SL/ngày) và tự hạ về $100/lệnh nếu tổng âm chạm -$800." },
+        { step: "Lên LiveSim® ($0 kích hoạt): 5 ngày lãi ≥ $150 → Rút 90/10", detail: "Hết Consistency 40%! Chỉ cần 5 ngày có lãi ròng ≥$150/ngày để mở cổng rút tiền hàng tuần (thứ Tư). 50% số tiền yêu cầu được rút ra chia 90/10, 50% giữ lại trong tài khoản." }
+      ],
+      roadmapEn: [
+        { step: "Why Access $50K Is the Sweet Spot", detail: "$3,000 target vs $2,000 EOD Drawdown (a generous 1.5x ratio vs 2.0x on 100K!), $165 one-time for 60 days, and $0 activation fee." },
+        { step: "Clean 3-Day Pass Formula: 3 × +$1,000 = +$3,000", detail: "40% Eval Consistency caps any single day at $1,200. Set Auto-Lock at +$1,000/day (33.3%) — three solid sessions pass effortlessly." },
+        { step: "Optimal Sizing: $200/trade (5 MNQ w/ 20pt SL or 5 MGC w/ 4pt SL)", detail: "Gives a full 10-loss runway inside $2,000 EOD. Enforce Self-DLL at -$600/day (max 3 SLs) and halve risk at -$800 total drawdown." },
+        { step: "LiveSim® ($0 Activation): 5 Winning Days ≥ $150 → 90/10 Payout", detail: "No 40% consistency once funded! Log 5 days ≥$150 net profit to request weekly Wednesday payouts (50% gross withdrawal at 90/10 split, 50% stays as cushion)." }
+      ],
+      rulesChecklist: [
+        "Đã cài Auto-Lock nền tảng: Self-DLL -$600/ngày (bảo vệ EOD $2,000) & Khóa lãi +$1,000/ngày (dưới trần 40% = $1,200).",
+        "Giữ size chuẩn 4–6 Micros (MNQ/MGC/MES) — không ham đánh 4 Minis full giới hạn hệ thống.",
+        "Đảm bảo phát sinh ≥1 lệnh/tuần và đóng phẳng trước 3:40 PM CT (không dùng Trade Copier).",
+        "Khi tổng lãi đạt +$2,250 → hạ risk về $120/lệnh để chốt gọn $750 cuối cùng!"
+      ],
+      rulesChecklistEn: [
+        "Platform Auto-Locks set: Self-DLL -$600/day ($2,000 EOD guard) & Profit Lock +$1,000/day (under $1,200 40% cap).",
+        "Sticking to 4–6 Micros (MNQ/MGC/MES) instead of maxing the 4-Mini cap.",
+        "Logged ≥1 trade this week, flattening by 3:40 PM CT, zero Trade Copiers.",
+        "Once at +$2,250 total profit, drop risk to $120/trade to lock in the final $750 safely."
+      ]
+    },
+
+    e2t_acc25k: {
+      id: "e2t_acc25k",
+      market: "futures",
+      accent: "#34D399",
+      tagClass: "tag-green",
+      name: "Earn2Trade Access $25K (Khởi đầu $109 · 60 ngày)",
+      shortName: "E2T Access $25K",
+      badge: "CME FUTURES · $109 (60 NGÀY) · KHÔNG DLL · CONSISTENCY 40%",
+      badgeEn: "CME FUTURES · $109 (60 DAYS) · NO DLL · 40% CONSISTENCY",
+      balance: 25000,
+      target: 1500,
+      targetStep2: 0,
+      dailyLimit: 0,
+      maxLoss: 1000,
+      ddType: "EOD Trailing $1,000 (LiveSim khóa sàn ở $25,100)",
+      ddTypeEn: "$1,000 EOD Trailing (LiveSim locks floor at $25,100)",
+      consistency: 0.4,
+      consistencyLabel: "CÓ tính 40% ở vòng thi (1 ngày ≤ $600 → ≥ 3 ngày) • GỠ BỎ khi Funded",
+      consistencyLabelEn: "40% Eval only (Max day ≤ $600 → ≥ 3 days) • REMOVED when Funded",
+      newsRule: "Cho phép đánh tin tức • Không có Hard Daily Loss Limit (nhưng cẩn thận biến động mạnh với EOD $1,000)",
+      newsRuleEn: "News allowed • No Hard DLL (still respect volatility inside $1,000 EOD)",
+      resetClock: "Đóng phẳng lệnh trước 3:50 PM CT (03:50 sáng VN Hè / 04:50 Đông) • Tối thiểu 1 lệnh/tuần",
+      resetClockEn: "Flat by 3:50 PM CT (03:50 AM ICT Summer / 04:50 Winter) • Min 1 trade/week",
+      defaultRiskPct: 0.4,
+      safeRiskPct: 0.3,
+      stdRiskPct: 0.4,
+      aggRiskPct: 0.5,
+      personalDailyPct: 1.2,
+      dailyProfitCap: 600,
+      recommendedProfitCap: 500,
+      defenseTriggerLoss: -400,
+      finishTriggerProfit: 1150,
+      maxMinis: 2,
+      maxMicros: 20,
+      instruments: [
+        { id: "MNQ", label: "MNQ — Micro Nasdaq-100 ($2/pt • $0.50/tick)", ptVal: 2, defaultSl: 15, micro: null },
+        { id: "MES", label: "MES — Micro S&P 500 ($5/pt • $1.25/tick)", ptVal: 5, defaultSl: 8, micro: null },
+        { id: "MGC", label: "MGC — Micro Gold ($10/pt • $1/tick)", ptVal: 10, defaultSl: 3.5, micro: null },
+        { id: "MCL", label: "MCL — Micro Crude Oil ($100/pt • $1/tick)", ptVal: 100, defaultSl: 0.25, micro: null }
+      ],
+      roadmap: [
+        { step: "Chỉ đánh Micros (2–3 MNQ / MES / MGC) — Tuyệt đối bỏ qua E-Mini", detail: "Với EOD Drawdown $1,000, đánh 1 Mini NQ ($20/pt) chỉ cần đi ngược 25 điểm là mất nửa tài khoản! Đi chuẩn 2–3 Micros với risk $75–$100/lệnh giúp bạn có 10–13 viên đạn cực kỳ thoải mái." },
+        { step: "Công thức 3 ngày pass Access 25K: 3 × +$500 = +$1,500", detail: "Consistency 40% vòng thi khóa trần ngày ở $600. Cài Auto-Lock lãi ngày ở +$500 (33.3% target) — chỉ cần 2–3 lệnh thắng 2R (+$200/lệnh) là khóa máy nghỉ!" },
+        { step: "Kỷ luật Self-DLL -$300/ngày & Phòng thủ tại -$400", detail: "Không có Hard DLL nhưng bạn tự đặt trần lỗ ngày -$300 (3 lệnh SL). Nếu tổng lỗ chạm -$400, hạ ngay về 1–2 Micros ($50/lệnh) cho tới khi hồi về dương." },
+        { step: "Lên LiveSim® ($0 kích hoạt): 5 ngày lãi ≥ $100 → Rút 90/10", detail: "Gỡ hoàn toàn Consistency 40%. Tích 5 ngày lãi ròng ≥$100/ngày (mức dễ nhất trong toàn hệ thống Earn2Trade!), rút 50% số tiền yêu cầu chia 90/10, 50% ở lại TK." }
+      ],
+      roadmapEn: [
+        { step: "Trade Micros Only (2–3 MNQ / MES / MGC) — Skip E-Minis", detail: "Inside a $1,000 EOD drawdown, 1 NQ Mini ($20/pt) loses half your account on a 25pt swing! Stick to 2–3 Micros risking $75–$100/trade for a 10–13 loss runway." },
+        { step: "3-Day Pass Formula: 3 × +$500 = +$1,500", detail: "40% Eval Consistency caps any single day at $600. Lock daily profit at +$500 (33.3%) — just 2–3 clean 2R wins finish the session." },
+        { step: "Self-DLL -$300/day & Defense Mode at -$400", detail: "Cap personal daily loss at -$300 (3 SLs). If total drawdown hits -$400, scale down to 1–2 Micros ($50/trade) until recovered." },
+        { step: "LiveSim® ($0 Activation): 5 Winning Days ≥ $100 → 90/10 Payout", detail: "40% Consistency removed! Just 5 days ≥$100 net profit unlock weekly payouts (50% gross withdrawal at 90/10 split, 50% stays in account)." }
+      ],
+      rulesChecklist: [
+        "Đã cài Auto-Lock nền tảng: Self-DLL -$300/ngày (bảo vệ EOD $1,000) & Khóa lãi +$500/ngày (chống vỡ 40% = $600).",
+        "Chỉ dùng hợp đồng Micro (MNQ, MES, MGC) với tối đa 2–3 HĐ/lệnh, tuyệt đối không bật Mini NQ/ES/GC.",
+        "Đảm bảo phát sinh ≥1 lệnh/tuần và đóng phẳng mọi vị thế trước 3:40 PM CT (không dùng Trade Copier).",
+        "Kiểm tra phí hoa hồng Micro (~$1.30/round-turn) để lãi ròng thực tế không vượt trần $600/ngày."
+      ],
+      rulesChecklistEn: [
+        "Platform Auto-Locks set: Self-DLL -$300/day ($1,000 EOD guard) & Profit Lock +$500/day (under $600 40% cap).",
+        "Trading Micros only (2–3 MNQ/MES/MGC max per entry) — zero E-Minis.",
+        "Logged ≥1 trade this week, flattening by 3:40 PM CT, zero Trade Copiers.",
+        "Factored in Micro commissions (~$1.30 RT) so net daily profit stays cleanly under $600."
+      ]
     }
   };
 
   let activeId = "ftmo10k";
-  const checkedMap = { ftmo10k: {}, the5ers100k: {}, e2t100k: {} };
+  const checkedMap = { ftmo10k: {}, the5ers100k: {}, e2t100k: {}, e2t_acc100k: {}, e2t_acc50k: {}, e2t_acc25k: {} };
 
   /* ---------- Theme & Mobile Menu Sync ---------- */
   const htmlEl = document.documentElement;
@@ -270,7 +473,10 @@
     el("stRuleTarget").textContent = acc.targetStep2
       ? `${fmtUsd(acc.target)} (S1) / ${fmtUsd(acc.targetStep2)} (S2)`
       : fmtUsd(acc.target);
-    el("stRuleDaily").textContent = fmtUsd(acc.dailyLimit);
+    el("stRuleDaily").textContent = acc.dailyLimit > 0
+      ? fmtUsd(acc.dailyLimit)
+      : (en ? "NO DAILY LOSS LIMIT" : "KHÔNG CÓ DLL (Chỉ EOD)");
+    el("stRuleDaily").style.color = acc.dailyLimit > 0 ? "var(--kz-rose)" : "var(--kz-green)";
     el("stRuleMax").textContent = fmtUsd(acc.maxLoss) + " · " + (en ? acc.ddTypeEn : acc.ddType);
     el("stRuleCons").textContent = en ? acc.consistencyLabelEn : acc.consistencyLabel;
     el("stRuleNews").textContent = en ? acc.newsRuleEn : acc.newsRule;
@@ -391,7 +597,8 @@
     // Daily Guardrails
     const personalDailyStop = acc.balance * (acc.personalDailyPct / 100);
     const remPersonalDaily = Math.max(0, personalDailyStop + todayPnl);
-    const remHardDaily = Math.max(0, acc.dailyLimit + todayPnl);
+    const hasHardDll = acc.dailyLimit > 0;
+    const remHardDaily = hasHardDll ? Math.max(0, acc.dailyLimit + todayPnl) : 0;
     const remMaxLoss = Math.max(0, acc.maxLoss + Math.min(0, curPnl));
     const ruinRunway = riskUsd > 0 ? Math.floor(remMaxLoss / riskUsd) : 0;
 
@@ -428,9 +635,13 @@
       ? (en ? "TARGET HIT! 🎉" : "ĐẠT TARGET! 🎉")
       : `${winsNeeded} ${en ? "net wins" : "lệnh thắng ròng"} (${fmtUsd(remTarget)})`;
 
+    const secondGuard = hasHardDll
+      ? `${en ? "Hard DLL left:" : "Cách Hard DLL:"} <strong class="mono" style="color:var(--kz-cyan)">${fmtUsd(remHardDaily)}</strong>`
+      : `${en ? "No Hard DLL • EOD Floor left:" : "Không Hard DLL • Cách sàn EOD:"} <strong class="mono" style="color:var(--kz-green)">${fmtUsd(remMaxLoss)}</strong>`;
+
     el("stGuardDaily").innerHTML = stopToday
-      ? `<span style="color:var(--kz-rose);font-weight:800">🛑 ${en ? "HIT PERSONAL DAILY STOP!" : "CHẠM CHẶN LỖ NGÀY CÁ NHÂN!"}</span> ${en ? "Close platform immediately. Hard DLL remaining:" : "Đóng máy ngay! Khoảng cách tới Hard DLL:"} <strong class="mono">${fmtUsd(remHardDaily)}</strong>`
-      : `${en ? "Personal Daily Stop:" : "Chặn lỗ ngày cá nhân:"} <strong class="mono" style="color:var(--kz-gold)">-${fmtUsd(personalDailyStop)}</strong> (${en ? "left:" : "còn:"} <strong class="mono">${fmtUsd(remPersonalDaily)}</strong>) • ${en ? "Hard DLL left:" : "Cách Hard DLL:"} <strong class="mono" style="color:var(--kz-cyan)">${fmtUsd(remHardDaily)}</strong>`;
+      ? `<span style="color:var(--kz-rose);font-weight:800">🛑 ${en ? "HIT PERSONAL DAILY STOP!" : "CHẠM CHẶN LỖ NGÀY CÁ NHÂN!"}</span> ${en ? "Close platform immediately." : "Đóng máy ngay!"} ${secondGuard}`
+      : `${en ? "Personal Daily Stop:" : "Chặn lỗ ngày cá nhân:"} <strong class="mono" style="color:var(--kz-gold)">-${fmtUsd(personalDailyStop)}</strong> (${en ? "left:" : "còn:"} <strong class="mono">${fmtUsd(remPersonalDaily)}</strong>) • ${secondGuard}`;
     el("stGuardCap").innerHTML = capHtml;
   }
 
