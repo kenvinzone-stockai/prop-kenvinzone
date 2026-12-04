@@ -1,33 +1,57 @@
 /* ============================================================================
    KENVINZONE PROP HUB — STRATEGY & EXECUTION PLAYBOOK ENGINE
-   Tối ưu chiến thuật đi lệnh cho 3 tài khoản thực chiến:
-   1. FTMO $10K (2-Step CFD)
-   2. The5ers $100K (Summer Plan CFD)
-   3. Earn2Trade $100K TCP (TCP100 CME Futures)
+   Tối ưu chiến thuật đi lệnh đa quỹ (grouped by firm):
+   1. FTMO CFD (2-Step Static): $10K · $25K · $50K · $100K · $200K
+   2. The5ers: $100K Summer Plan
+   3. Earn2Trade: $100K TCP · Access $100K · Access $50K · Access $25K
+   4. Bulenox Momentum Qualification ($0 Activation): $50K EOD · $100K EOD · $25K EOD · $50K Opt 1 Trailing
    ============================================================================ */
 (function () {
   const isEn = () => (window.KZ_LANG ? window.KZ_LANG.get() === "en" : false);
 
-  const ACCOUNTS = {
-    ftmo10k: {
-      id: "ftmo10k",
+  const CFD_INSTRUMENTS = [
+    { id: "XAUUSD", label: "XAUUSD (Gold — $10/pip/lot • $100/pt)", valPerUnitPerLot: 100, unitLabel: "Points ($1/oz)", defaultSl: 4 },
+    { id: "EURUSD", label: "EURUSD / GBPUSD ($10/pip/lot)", valPerUnitPerLot: 10, unitLabel: "Pips", defaultSl: 15 },
+    { id: "USDJPY", label: "USDJPY (~$6.7/pip/lot)", valPerUnitPerLot: 6.7, unitLabel: "Pips", defaultSl: 20 },
+    { id: "NAS100", label: "US100 / NAS100 ($1/pt/lot CFD)", valPerUnitPerLot: 1, unitLabel: "Points", defaultSl: 25 },
+    { id: "US30", label: "US30 ($1/pt/lot CFD)", valPerUnitPerLot: 1, unitLabel: "Points", defaultSl: 50 }
+  ];
+
+  function makeFtmoAccount(balance) {
+    const k = balance / 1000;
+    const t1 = balance * 0.10;
+    const t2 = balance * 0.05;
+    const dll = balance * 0.05;
+    const maxL = balance * 0.10;
+    const floor = balance - maxL;
+    const riskStd = balance * 0.005;
+    const riskSafe = balance * 0.0035;
+    const riskAgg = balance * 0.0075;
+    const pDll = balance * 0.02;
+    const defTrig = -balance * 0.04;
+    const finTrig = balance * 0.08;
+    const recCap = balance * 0.045;
+    const f = (n) => "$" + Number(n).toLocaleString("en-US");
+    return {
+      id: `ftmo${k}k`,
+      firm: "ftmo",
       market: "cfd",
       accent: "#A78BFA",
       tagClass: "tag-violet",
-      name: "FTMO $10K (2-Step Challenge)",
-      shortName: "FTMO $10K · 2 Vòng",
-      badge: "CFD / FOREX · 2 VÒNG · STATIC 10%",
-      badgeEn: "CFD / FOREX · 2-STEP · 10% STATIC",
-      balance: 10000,
-      target: 1000,
-      targetStep2: 500,
-      dailyLimit: 500,
-      maxLoss: 1000,
-      ddType: "Static (sàn cứng $9,000)",
-      ddTypeEn: "Static (fixed $9,000 floor)",
+      name: `FTMO $${k}K (2-Step Challenge)`,
+      shortName: `FTMO $${k}K`,
+      badge: `CFD / FOREX · 2 VÒNG · STATIC 10% (SÀN ${f(floor)})`,
+      badgeEn: `CFD / FOREX · 2-STEP · 10% STATIC (${f(floor)} FLOOR)`,
+      balance,
+      target: t1,
+      targetStep2: t2,
+      dailyLimit: dll,
+      maxLoss: maxL,
+      ddType: `Static 10% (sàn cứng ${f(floor)})`,
+      ddTypeEn: `10% Static (fixed ${f(floor)} floor)`,
       consistency: 0,
-      consistencyLabel: "Không giới hạn (min 4 ngày/vòng)",
-      consistencyLabelEn: "None (min 4 trading days/step)",
+      consistencyLabel: "Không giới hạn Consistency (min 4 ngày/vòng)",
+      consistencyLabelEn: "No Consistency rule (min 4 trading days/step)",
       newsRule: "Vòng thi: Được đánh tin • Funded Standard: CẤM ±2 phút quanh tin đỏ (trừ TK Swing 1:30)",
       newsRuleEn: "Eval: Allowed • Funded Standard: BANNED ±2 min around red news (unless Swing 1:30)",
       resetClock: "00:00 CE(S)T → 05:00 sáng VN (Hè) / 06:00 sáng VN (Đông)",
@@ -38,44 +62,47 @@
       aggRiskPct: 0.75,
       personalDailyPct: 2.0,
       dailyProfitCap: 0,
-      recommendedProfitCap: 450,
-      defenseTriggerLoss: -400,
-      finishTriggerProfit: 800,
-      instruments: [
-        { id: "XAUUSD", label: "XAUUSD (Gold — $10/pip/lot • $100/pt)", valPerUnitPerLot: 100, unitLabel: "Points ($1/oz)", defaultSl: 4 },
-        { id: "EURUSD", label: "EURUSD / GBPUSD ($10/pip/lot)", valPerUnitPerLot: 10, unitLabel: "Pips", defaultSl: 15 },
-        { id: "USDJPY", label: "USDJPY (~$6.7/pip/lot)", valPerUnitPerLot: 6.7, unitLabel: "Pips", defaultSl: 20 },
-        { id: "NAS100", label: "US100 / NAS100 ($1/pt/lot CFD)", valPerUnitPerLot: 1, unitLabel: "Points", defaultSl: 25 },
-        { id: "US30", label: "US30 ($1/pt/lot CFD)", valPerUnitPerLot: 1, unitLabel: "Points", defaultSl: 50 }
-      ],
+      recommendedProfitCap: recCap,
+      defenseTriggerLoss: defTrig,
+      finishTriggerProfit: finTrig,
+      instruments: CFD_INSTRUMENTS,
       roadmap: [
-        { step: "Giai đoạn 1: Xây đệm ($0 → +$300)", detail: "Đi chuẩn 0.5% ($50/lệnh), tìm 3 lệnh 2R (+$100/lệnh). Tuyệt đối không nâng lot sớm khi chưa có buffer." },
-        { step: "Giai đoạn 2: Tăng tốc kỷ luật (+$300 → +$800)", detail: "Giữ 0.5%–0.75% ($50–$75/lệnh), tối đa 2–3 lệnh/ngày. Chặn lỗ ngày cá nhân ở -$200 (2%), cách xa Hard Daily -$500." },
-        { step: "Giai đoạn 3: Về đích Step 1 (+$800 → +$1,000)", detail: "Hạ ngay risk về 0.25%–0.35% ($25–$35/lệnh) để tránh trượt chân phút chót. Đảm bảo đủ tối thiểu 4 ngày giao dịch." },
-        { step: "Vòng 2 Verification (Target $500 / 5%)", detail: "Chỉ cần 5 lệnh 2R ở mức risk 0.5% ($50) rải đều ≥ 4 ngày. Không cần gấp — thời gian thi là không giới hạn!" }
+        { step: `Giai đoạn 1: Xây đệm ($0 → +${f(balance * 0.03)})`, detail: `Đi chuẩn 0.5% (${f(riskStd)}/lệnh), tìm 3 lệnh 2R (+${f(riskStd * 2)}/lệnh). Tuyệt đối không nâng lot sớm khi chưa có đệm lãi.` },
+        { step: `Giai đoạn 2: Tăng tốc kỷ luật (+${f(balance * 0.03)} → +${f(finTrig)})`, detail: `Giữ 0.5%–0.75% (${f(riskStd)}–${f(riskAgg)}/lệnh), tối đa 2–3 lệnh/ngày. Chặn lỗ ngày cá nhân ở -${f(pDll)} (2%), cách xa Hard Daily -${f(dll)}.` },
+        { step: `Giai đoạn 3: Về đích Step 1 (+${f(finTrig)} → +${f(t1)})`, detail: `Hạ ngay risk về 0.25%–0.35% (${f(riskSafe)}/lệnh) để tránh trượt chân phút chót. Đảm bảo đủ tối thiểu 4 ngày giao dịch.` },
+        { step: `Vòng 2 Verification (Target ${f(t2)} / 5%)`, detail: `Chỉ cần 5 lệnh 2R ở mức risk 0.5% (${f(riskStd)}) rải đều ≥ 4 ngày. Không giới hạn thời gian thi — tuyệt đối không vội!` }
       ],
       roadmapEn: [
-        { step: "Phase 1: Build Cushion ($0 → +$300)", detail: "Risk 0.5% ($50/trade), aim for three 2R winners (+$100 each). Never scale up before building a cushion." },
-        { step: "Phase 2: Disciplined Growth (+$300 → +$800)", detail: "Keep risk at 0.5%–0.75% ($50–$75), max 2–3 trades/day. Hard personal daily stop at -$200 (2%), well inside -$500 DLL." },
-        { step: "Phase 3: Finish Line (+$800 → +$1,000)", detail: "Cut risk to 0.25%–0.35% ($25–$35) to protect gains. Verify you have at least 4 distinct trading days." },
-        { step: "Step 2 Verification ($500 / 5% Target)", detail: "Just five 2R wins at 0.5% ($50) risk spread across ≥ 4 days. Unlimited time — zero reason to rush." }
+        { step: `Phase 1: Build Cushion ($0 → +${f(balance * 0.03)})`, detail: `Risk 0.5% (${f(riskStd)}/trade), aim for three 2R winners (+${f(riskStd * 2)} each). Never size up without buffer.` },
+        { step: `Phase 2: Disciplined Growth (+${f(balance * 0.03)} → +${f(finTrig)})`, detail: `Keep risk at 0.5%–0.75% (${f(riskStd)}–${f(riskAgg)}), max 2–3 trades/day. Personal daily stop -${f(pDll)} (2%), safely inside -${f(dll)} DLL.` },
+        { step: `Phase 3: Finish Line (+${f(finTrig)} → +${f(t1)})`, detail: `Cut risk to 0.25%–0.35% (${f(riskSafe)}) to lock gains cleanly. Confirm at least 4 distinct trading days.` },
+        { step: `Step 2 Verification (${f(t2)} / 5% Target)`, detail: `Just five 2R wins at 0.5% (${f(riskStd)}) spread across ≥ 4 days. Unlimited time — zero rush.` }
       ],
       rulesChecklist: [
-        "Đã kiểm tra equity hiện tại: Lỗ ngày + SL lệnh này KHÔNG vượt quá Personal Stop -$200 (cách xa Hard DLL -$500).",
+        `Đã kiểm tra equity hiện tại: Lỗ ngày + SL lệnh này KHÔNG vượt Personal Stop -${f(pDll)} (cách xa Hard DLL -${f(dll)}).`,
         "Không ôm lệnh qua 05:00 sáng VN (00:00 CE(S)T) khi đang lỗ ảo lớn — dễ dính trượt spread + swap phá Daily Loss.",
-        "Nếu đã lên Funded Standard: Kiểm tra lịch ForexFactory — KHÔNG mở/đóng/để dính SL-TP trong khung ±2 phút quanh tin đỏ.",
+        "Nếu đã lên Funded Standard: Kiểm tra ForexFactory — KHÔNG mở/đóng/để dính SL-TP trong khung ±2 phút quanh tin đỏ.",
         "Đúng setup Aurora 1st/2nd Break hoặc vùng cấu trúc chuẩn, có SL cứng & TP 2R rõ ràng trước khi bấm lệnh."
       ],
       rulesChecklistEn: [
-        "Verified equity: Today's P&L + this trade's SL stays inside Personal Daily Stop -$200 (safe buffer from -$500 DLL).",
+        `Verified equity: Today's P&L + this trade's SL stays inside Personal Daily Stop -${f(pDll)} (well inside -${f(dll)} DLL).`,
         "Not holding large floating losses across 00:00 CE(S)T rollover where wide spreads + swaps can breach Daily Loss.",
         "If Funded Standard: Checked ForexFactory — NO opening, closing, or SL/TP fills within ±2 min of red news.",
         "Matches Aurora 1st/2nd Break or valid structure with hard SL & clear 2R target before clicking."
       ]
-    },
+    };
+  }
+
+  const ACCOUNTS = {
+    ftmo10k: makeFtmoAccount(10000),
+    ftmo25k: makeFtmoAccount(25000),
+    ftmo50k: makeFtmoAccount(50000),
+    ftmo100k: makeFtmoAccount(100000),
+    ftmo200k: makeFtmoAccount(200000),
 
     the5ers100k: {
       id: "the5ers100k",
+      firm: "the5ers",
       market: "cfd",
       accent: "#38D5E7",
       tagClass: "tag-cyan",
@@ -409,11 +436,293 @@
         "Logged ≥1 trade this week, flattening by 3:40 PM CT, zero Trade Copiers.",
         "Factored in Micro commissions (~$1.30 RT) so net daily profit stays cleanly under $600."
       ]
+    },
+
+    bx_mom50_eod: {
+      id: "bx_mom50_eod",
+      firm: "bulenox",
+      market: "futures",
+      accent: "#38D5E7",
+      tagClass: "tag-cyan",
+      name: "Bulenox Momentum $50K (Option 2 EOD · $0 Kích hoạt)",
+      shortName: "Momentum $50K · EOD ★",
+      badge: "BULENOX MOMENTUM · OPT 2 EOD · $0 KÍCH HOẠT · SOFT DLL $1,200",
+      badgeEn: "BULENOX MOMENTUM · OPT 2 EOD · $0 ACTIVATION · $1,200 SOFT DLL",
+      balance: 50000,
+      target: 3000,
+      targetStep2: 0,
+      dailyLimit: 1200,
+      maxLoss: 2000,
+      ddType: "EOD Drawdown $2,000 (chỉ cập nhật cuối ngày • Master khóa ở $50,100)",
+      ddTypeEn: "$2,000 EOD Drawdown (updates at close • Master locks at $50,100)",
+      consistency: 0,
+      consistencyLabel: "Vòng thi: Không giới hạn • Master Payout: 40% Consistency (khuyên khóa +$1,100/d)",
+      consistencyLabelEn: "Eval: None • Master Payout: 40% Consistency (recommended lock +$1,100/d)",
+      newsRule: "Cho phép đánh tin tức bình thường • ĐƯỢC phép Copy Trade nhiều tài khoản (tối đa 5 Master!)",
+      newsRuleEn: "News allowed • Copy Trading ALLOWED across up to 5 Master accounts via Rithmic!",
+      resetClock: "Đóng toàn bộ lệnh & hủy lệnh chờ trước 3:59 PM CT (03:59 sáng VN Hè / 04:59 Đông)",
+      resetClockEn: "Flat all positions & cancel orders by 3:59 PM CT (03:59 AM ICT Summer / 04:59 Winter)",
+      defaultRiskPct: 0.4,
+      safeRiskPct: 0.3,
+      stdRiskPct: 0.4,
+      aggRiskPct: 0.5,
+      personalDailyPct: 1.2,
+      dailyProfitCap: 0,
+      recommendedProfitCap: 1100,
+      defenseTriggerLoss: -800,
+      finishTriggerProfit: 2250,
+      maxMinis: 4,
+      maxMicros: 40,
+      instruments: [
+        { id: "MNQ", label: "MNQ — Micro Nasdaq-100 ($2/pt • $0.50/tick)", ptVal: 2, defaultSl: 20, micro: null },
+        { id: "MES", label: "MES — Micro S&P 500 ($5/pt • $1.25/tick)", ptVal: 5, defaultSl: 10, micro: null },
+        { id: "MGC", label: "MGC — Micro Gold ($10/pt • $1/tick)", ptVal: 10, defaultSl: 4, micro: null },
+        { id: "NQ", label: "NQ — E-mini Nasdaq-100 ($20/pt • $5/tick)", ptVal: 20, defaultSl: 10, micro: "MNQ" },
+        { id: "ES", label: "ES — E-mini S&P 500 ($50/pt • $12.50/tick)", ptVal: 50, defaultSl: 5, micro: "MES" },
+        { id: "MCL", label: "MCL — Micro Crude Oil ($100/pt • $1/tick)", ptVal: 100, defaultSl: 0.3, micro: null }
+      ],
+      roadmap: [
+        { step: "Lợi thế số 1 của Momentum Opt 2 EOD: $0 Phí kích hoạt & Soft DLL!", detail: "Áp mã 5BAAG (-30%) chỉ ~$100/tháng, đỗ lên Master $0 phí kích hoạt (tiết kiệm ngay $148 so với Qualification!). Soft DLL $1,200 chạm chỉ khóa giao dịch hết ngày, KHÔNG cháy tài khoản!" },
+        { step: "Đánh chuẩn 4–6 Micros ($150–$200/lệnh) theo EOD $2,000", detail: "Momentum Opt 2 áp dụng Scaling hợp đồng (tối đa 4 Minis). Khởi đầu chỉ cần đi 4–5 MNQ (SL 20pt = $160–$200) → có trọn vẹn 10 viên đạn trước sàn $2,000." },
+        { step: "Vòng thi không có Consistency, nhưng vẫn nên khóa lãi +$1,100/ngày", detail: "Rèn thói quen chia đều 3 ngày (3 × +$1,000 = $3,000) để khi sang Master Account (có luật 40% Consistency khi rút tiền) bạn không bị sốc tâm lý!" },
+        { step: "Lên Master: Giữ 100% cho $10K đầu tiên & Tận dụng Copy Trade 5 TK", detail: "Bulenox cho phép copy tối đa 5 TK Master cùng lúc (NinjaTrader / Quantower qua Rithmic). Vượt Safety Reserve ($2,100) là mở cổng rút $1,500/lần cho 3 lần đầu, từ lần 4 bỏ trần!" }
+      ],
+      roadmapEn: [
+        { step: "Momentum Opt 2 EOD Edge: $0 Activation & Soft-Pause DLL", detail: "With code 5BAAG (-30% ≈ $100/mo), passing incurs $0 Master activation fee! Soft DLL ($1,200) only pauses trading until next session — it does NOT blow the account." },
+        { step: "Trade 4–6 Micros ($150–$200/trade) Inside $2,000 EOD", detail: "Option 2 uses Scaling (up to 4 Minis). Starting with 4–5 MNQ (20pt SL = $160–$200) provides a 10-loss runway." },
+        { step: "No Eval Consistency, Still Lock Daily Profit at +$1,100", detail: "Build the 3-day pass rhythm (3 × +$1,000 = $3,000) so you seamlessly comply with the 40% Master Payout Consistency rule." },
+        { step: "Master Phase: Keep 100% of First $10K & Copy Up to 5 Accounts", detail: "Bulenox permits copying up to 5 Master accounts via Rithmic. Clear Safety Reserve to unlock $1,500 caps on first 3 payouts (uncapped from payout #4)." }
+      ],
+      rulesChecklist: [
+        "Đã kiểm tra đúng Scaling Plan Option 2 hiện tại (không mở vượt số hợp đồng được phép ở bậc số dư hiện tại).",
+        "Đặt Personal Stop -$600/ngày (cách xa Soft DLL -$1,200) và đóng phẳng toàn bộ lệnh trước 3:50 PM CT (hạn chót 3:59 PM CT).",
+        "Nếu đã lên Master Account: giữ ngày lãi lớn nhất ≤ 40% tổng lãi chu kỳ để đủ điều kiện rút tiền ngay.",
+        "Chỉ dùng Copy Trader giữa các tài khoản Bulenox của chính bạn (không copy chéo sang tài khoản Earn2Trade!)."
+      ],
+      rulesChecklistEn: [
+        "Verified current Option 2 Scaling tier contract limit before entering.",
+        "Personal Daily Stop -$600 (inside -$1,200 Soft DLL) and flattening all positions by 3:50 PM CT (3:59 PM CT cutoff).",
+        "If on Master Account: keeping best day ≤ 40% of payout cycle profit for smooth withdrawals.",
+        "Using Copy Trader strictly across your own Bulenox accounts (never cross-copy with Earn2Trade!)."
+      ]
+    },
+
+    bx_mom100_eod: {
+      id: "bx_mom100_eod",
+      firm: "bulenox",
+      market: "futures",
+      accent: "#38D5E7",
+      tagClass: "tag-cyan",
+      name: "Bulenox Momentum $100K (Option 2 EOD · $0 Kích hoạt)",
+      shortName: "Momentum $100K · EOD",
+      badge: "BULENOX MOMENTUM · OPT 2 EOD · $0 KÍCH HOẠT · SOFT DLL $2,500",
+      badgeEn: "BULENOX MOMENTUM · OPT 2 EOD · $0 ACTIVATION · $2,500 SOFT DLL",
+      balance: 100000,
+      target: 6000,
+      targetStep2: 0,
+      dailyLimit: 2500,
+      maxLoss: 3000,
+      ddType: "EOD Drawdown $3,000 (chỉ cập nhật cuối ngày • Master khóa ở $100,100)",
+      ddTypeEn: "$3,000 EOD Drawdown (updates at close • Master locks at $100,100)",
+      consistency: 0,
+      consistencyLabel: "Vòng thi: Không giới hạn • Master Payout: 40% Consistency (khuyên khóa +$2,000/d)",
+      consistencyLabelEn: "Eval: None • Master Payout: 40% Consistency (recommended lock +$2,000/d)",
+      newsRule: "Cho phép đánh tin tức bình thường • ĐƯỢC phép Copy Trade tối đa 5 TK Master",
+      newsRuleEn: "News allowed • Copy Trading ALLOWED across up to 5 Master accounts",
+      resetClock: "Đóng toàn bộ lệnh & hủy lệnh chờ trước 3:59 PM CT (03:59 sáng VN Hè / 04:59 Đông)",
+      resetClockEn: "Flat all positions & cancel orders by 3:59 PM CT (03:59 AM ICT Summer / 04:59 Winter)",
+      defaultRiskPct: 0.3,
+      safeRiskPct: 0.25,
+      stdRiskPct: 0.3,
+      aggRiskPct: 0.4,
+      personalDailyPct: 0.9,
+      dailyProfitCap: 0,
+      recommendedProfitCap: 2000,
+      defenseTriggerLoss: -1200,
+      finishTriggerProfit: 4500,
+      maxMinis: 8,
+      maxMicros: 80,
+      instruments: [
+        { id: "MNQ", label: "MNQ — Micro Nasdaq-100 ($2/pt • $0.50/tick)", ptVal: 2, defaultSl: 20, micro: null },
+        { id: "NQ", label: "NQ — E-mini Nasdaq-100 ($20/pt • $5/tick)", ptVal: 20, defaultSl: 15, micro: "MNQ" },
+        { id: "MES", label: "MES — Micro S&P 500 ($5/pt • $1.25/tick)", ptVal: 5, defaultSl: 10, micro: null },
+        { id: "ES", label: "ES — E-mini S&P 500 ($50/pt • $12.50/tick)", ptVal: 50, defaultSl: 7, micro: "MES" },
+        { id: "MGC", label: "MGC — Micro Gold ($10/pt • $1/tick)", ptVal: 10, defaultSl: 4, micro: null },
+        { id: "GC", label: "GC — Gold Futures ($100/pt • $10/tick)", ptVal: 100, defaultSl: 3.5, micro: "MGC" }
+      ],
+      roadmap: [
+        { step: "Tiết kiệm $248 phí kích hoạt Master nhờ gói Momentum $100K", detail: "Áp mã 5BAAG (-30%) còn ~$173.60/tháng và $0 kích hoạt khi đỗ. Chú ý EOD Drawdown là $3,000 cho Target $6,000 (tỷ lệ 1 : 2) nên phải quản trị risk chặt hơn gói $50K." },
+        { step: "Giữ Risk chuẩn 0.3% ($300/lệnh = 7–8 MNQ hoặc 7–8 MGC)", detail: "Với EOD $3,000, risk $300/lệnh cho bạn đúng 10 viên đạn liên tiếp. Cài Personal Stop -$900/ngày (chỉ bằng 36% Soft DLL $2,500) để không bao giờ bị rút máu sâu trong 1 phiên." },
+        { step: "Lộ trình 3–4 phiên pass gọn: +$1,800 đến +$2,000/ngày", detail: "Cần 10 lệnh thắng 2R (+$600/lệnh) rải đều 3–4 ngày. Khi đạt +$4,500, hạ risk về $200/lệnh để chốt $1,500 cuối an toàn." },
+        { step: "Lên Master $100K: 100% $10K đầu & Trần rút $1,750 (3 lần đầu)", detail: "Tích lũy vượt Safety Reserve ($3,100), giữ ngày lãi lớn nhất ≤ 40% tổng lãi chu kỳ. Từ lần rút thứ 4 trở đi gỡ hoàn toàn trần rút!" }
+      ],
+      roadmapEn: [
+        { step: "Save $248 Activation Fee with Momentum $100K", detail: "Code 5BAAG (-30% ≈ $173.60/mo) with $0 Master activation. Note the tighter 2:1 Target-to-EOD ratio ($6,000 / $3,000), requiring strict sizing." },
+        { step: "Stick to 0.3% Risk ($300/trade = 7–8 MNQ or 7–8 MGC)", detail: "Gives a clean 10-SL runway inside $3,000 EOD. Personal daily stop -$900 (well inside $2,500 Soft DLL)." },
+        { step: "3–4 Session Pass Plan: +$1,800 to +$2,000/day", detail: "Ten 2R wins (+$600 each) spread across 3–4 sessions. Drop risk to $200/trade once at +$4,500." },
+        { step: "Master $100K: 100% First $10K & $1,750 Cap (First 3 Payouts)", detail: "Clear Safety Reserve, keep best day ≤ 40% of cycle profits, and unlock uncapped withdrawals from payout #4." }
+      ],
+      rulesChecklist: [
+        "Kiểm tra đúng bậc Scaling Option 2 hiện tại (tối đa 8 Minis khi đủ đệm) — ưu tiên đi Micros (7–8 MNQ/MGC).",
+        "Cài Personal Stop -$900/ngày (tránh xa Soft DLL -$2,500) và đóng phẳng trước 3:50 PM CT.",
+        "Trên Master: kiểm tra tỷ trọng ngày lãi lớn nhất ≤ 40% trước khi gửi yêu cầu rút tiền.",
+        "Nếu tổng âm chạm -$1,200 → tự động cắt nửa risk xuống $150/lệnh cho tới khi hồi về dương."
+      ],
+      rulesChecklistEn: [
+        "Verified Option 2 Scaling contract tier (up to 8 Minis) — sticking to 7–8 Micros.",
+        "Personal Daily Stop -$900 (inside -$2,500 Soft DLL) and flattening before 3:50 PM CT.",
+        "On Master: verified best day ≤ 40% of payout cycle profit.",
+        "If drawdown reaches -$1,200, auto-halve risk to $150/trade until recovered."
+      ]
+    },
+
+    bx_mom25_eod: {
+      id: "bx_mom25_eod",
+      firm: "bulenox",
+      market: "futures",
+      accent: "#38D5E7",
+      tagClass: "tag-cyan",
+      name: "Bulenox Momentum $25K (Option 2 EOD · $0 Kích hoạt)",
+      shortName: "Momentum $25K · EOD",
+      badge: "BULENOX MOMENTUM · OPT 2 EOD · $0 KÍCH HOẠT · SOFT DLL $600",
+      badgeEn: "BULENOX MOMENTUM · OPT 2 EOD · $0 ACTIVATION · $600 SOFT DLL",
+      balance: 25000,
+      target: 1500,
+      targetStep2: 0,
+      dailyLimit: 600,
+      maxLoss: 1000,
+      ddType: "EOD Drawdown $1,000 (chỉ cập nhật cuối ngày • Master khóa ở $25,100)",
+      ddTypeEn: "$1,000 EOD Drawdown (updates at close • Master locks at $25,100)",
+      consistency: 0,
+      consistencyLabel: "Vòng thi: Không giới hạn • Master Payout: 40% Consistency (khuyên khóa +$550/d)",
+      consistencyLabelEn: "Eval: None • Master Payout: 40% Consistency (recommended lock +$550/d)",
+      newsRule: "Cho phép đánh tin tức • ĐƯỢC phép Copy Trade tối đa 5 TK Master",
+      newsRuleEn: "News allowed • Copy Trading ALLOWED across up to 5 Master accounts",
+      resetClock: "Đóng toàn bộ lệnh & hủy lệnh chờ trước 3:59 PM CT (03:59 sáng VN Hè / 04:59 Đông)",
+      resetClockEn: "Flat all positions & cancel orders by 3:59 PM CT (03:59 AM ICT Summer / 04:59 Winter)",
+      defaultRiskPct: 0.4,
+      safeRiskPct: 0.3,
+      stdRiskPct: 0.4,
+      aggRiskPct: 0.5,
+      personalDailyPct: 1.2,
+      dailyProfitCap: 0,
+      recommendedProfitCap: 550,
+      defenseTriggerLoss: -400,
+      finishTriggerProfit: 1150,
+      maxMinis: 2,
+      maxMicros: 20,
+      instruments: [
+        { id: "MNQ", label: "MNQ — Micro Nasdaq-100 ($2/pt • $0.50/tick)", ptVal: 2, defaultSl: 15, micro: null },
+        { id: "MES", label: "MES — Micro S&P 500 ($5/pt • $1.25/tick)", ptVal: 5, defaultSl: 8, micro: null },
+        { id: "MGC", label: "MGC — Micro Gold ($10/pt • $1/tick)", ptVal: 10, defaultSl: 3.5, micro: null },
+        { id: "MCL", label: "MCL — Micro Crude Oil ($100/pt • $1/tick)", ptVal: 100, defaultSl: 0.25, micro: null }
+      ],
+      roadmap: [
+        { step: "Chi phí siêu nhẹ (~$65.80 sau mã 5BAAG -30%) & $0 Kích hoạt", detail: "Lý tưởng để tập đánh EOD hoặc nhân bản 3–5 tài khoản copy trade cùng lúc với số vốn khởi điểm cực thấp, không lo khoản phí kích hoạt $143 khi đỗ." },
+        { step: "Chỉ đánh Micros (2–3 MNQ / MES / MGC — Risk $75–$100/lệnh)", detail: "Với EOD $1,000, risk $100/lệnh cho 10 lệnh SL liên tiếp. Soft DLL $600 tự khóa ngày nếu bạn mất kiểm soát — bảo vệ tài khoản khỏi cháy trong 1 phiên." },
+        { step: "3 phiên pass gọn: 3 × +$500 = +$1,500", detail: "Chỉ cần 2–3 lệnh thắng 2R (+$200/lệnh) mỗi phiên là khóa máy nghỉ. Khi đạt +$1,150, hạ về 1–2 Micros ($50/lệnh) chốt $350 cuối." },
+        { step: "Lên Master $25K: 100% $10K đầu & Trần rút $1,000 (3 lần đầu)", detail: "Duy trì Consistency 40% trên Master để rút mượt $1,000/lần cho 3 chu kỳ đầu tiên." }
+      ],
+      roadmapEn: [
+        { step: "Ultra-Low Entry (~$65.80 w/ 5BAAG -30%) & $0 Activation", detail: "Great for testing EOD discipline or scaling 3–5 copy-traded accounts without paying $143 Master activation." },
+        { step: "Micros Only (2–3 MNQ / MES / MGC — $75–$100 Risk/Trade)", detail: "10-SL runway inside $1,000 EOD. Soft DLL $600 pauses the day automatically if hit." },
+        { step: "3-Session Pass: 3 × +$500 = +$1,500", detail: "2–3 clean 2R wins (+$200) per session. Drop to 1–2 Micros once at +$1,150." },
+        { step: "Master $25K: 100% First $10K & $1,000 Cap (First 3 Payouts)", detail: "Maintain 40% payout consistency on Master for smooth $1,000 withdrawals." }
+      ],
+      rulesChecklist: [
+        "Chỉ dùng Micros (2–3 MNQ/MES/MGC) — không bật Mini NQ/ES/GC trên tài khoản EOD $1,000.",
+        "Đặt Personal Stop -$300/ngày (bằng 50% Soft DLL -$600) và đóng phẳng trước 3:50 PM CT.",
+        "Nếu tổng lỗ chạm -$400 → hạ về 1–2 Micros ($50/lệnh) cho đến khi hồi về dương.",
+        "Trên Master: giữ ngày lãi cao nhất ≤ 40% tổng lãi chu kỳ rút."
+      ],
+      rulesChecklistEn: [
+        "Trading Micros only (2–3 MNQ/MES/MGC) — zero E-Minis on $1,000 EOD.",
+        "Personal Daily Stop -$300 (50% of -$600 Soft DLL) and flat before 3:50 PM CT.",
+        "At -$400 drawdown, cut to 1–2 Micros ($50/trade) until back to breakeven.",
+        "On Master: best day ≤ 40% of withdrawal cycle profits."
+      ]
+    },
+
+    bx_mom50_opt1: {
+      id: "bx_mom50_opt1",
+      firm: "bulenox",
+      market: "futures",
+      accent: "#F3BE62",
+      tagClass: "tag-gold",
+      name: "Bulenox Momentum $50K (Option 1 Intraday Trailing · $0 Kích hoạt)",
+      shortName: "Momentum $50K · Opt 1",
+      badge: "BULENOX MOMENTUM · OPT 1 INTRADAY TRAILING · KHÔNG DLL · $0 KÍCH HOẠT",
+      badgeEn: "BULENOX MOMENTUM · OPT 1 INTRADAY TRAILING · NO DLL · $0 ACTIVATION",
+      balance: 50000,
+      target: 3000,
+      targetStep2: 0,
+      dailyLimit: 0,
+      maxLoss: 2000,
+      ddType: "Intraday Trailing $2,000 (KÉO THEO CẢ LÃI ẢO! • Không Scaling)",
+      ddTypeEn: "$2,000 Intraday Trailing (TRAILS UNREALIZED PROFIT! • No Scaling)",
+      consistency: 0,
+      consistencyLabel: "Vòng thi: Không giới hạn • Master Payout: 40% Consistency (khuyên khóa +$1,100/d)",
+      consistencyLabelEn: "Eval: None • Master Payout: 40% Consistency (recommended lock +$1,100/d)",
+      newsRule: "Cho phép đánh tin, nhưng cẩn thận râu giật mạnh kéo sàn Intraday Trailing lên rồi quét SL!",
+      newsRuleEn: "News allowed, but beware spikes dragging your Intraday Trailing floor upward!",
+      resetClock: "Đóng toàn bộ lệnh & hủy lệnh chờ trước 3:59 PM CT (03:59 sáng VN Hè / 04:59 Đông)",
+      resetClockEn: "Flat all positions & cancel orders by 3:59 PM CT (03:59 AM ICT Summer / 04:59 Winter)",
+      defaultRiskPct: 0.35,
+      safeRiskPct: 0.25,
+      stdRiskPct: 0.35,
+      aggRiskPct: 0.45,
+      personalDailyPct: 1.0,
+      dailyProfitCap: 0,
+      recommendedProfitCap: 1100,
+      defenseTriggerLoss: -750,
+      finishTriggerProfit: 2250,
+      maxMinis: 7,
+      maxMicros: 70,
+      instruments: [
+        { id: "MNQ", label: "MNQ — Micro Nasdaq-100 ($2/pt • $0.50/tick)", ptVal: 2, defaultSl: 15, micro: null },
+        { id: "MES", label: "MES — Micro S&P 500 ($5/pt • $1.25/tick)", ptVal: 5, defaultSl: 8, micro: null },
+        { id: "MGC", label: "MGC — Micro Gold ($10/pt • $1/tick)", ptVal: 10, defaultSl: 3.5, micro: null },
+        { id: "NQ", label: "NQ — E-mini Nasdaq-100 ($20/pt • $5/tick)", ptVal: 20, defaultSl: 10, micro: "MNQ" },
+        { id: "ES", label: "ES — E-mini S&P 500 ($50/pt • $12.50/tick)", ptVal: 50, defaultSl: 5, micro: "MES" }
+      ],
+      roadmap: [
+        { step: "Chiến thuật BẮT BUỘC cho Option 1: Chốt TP cứng, CẤM thả gồng thả rông!", detail: "Option 1 kéo sàn Drawdown theo cả LÃI ẢO (unrealized)! Nếu lệnh đang xanh +$800 mà bạn không chốt rồi giá quay về hòa vốn, bạn đã MẤT OAN $800 Drawdown! Luôn đặt TP cứng 1.5R–2R và kéo BE nhanh." },
+        { step: "Đánh Scalping dứt khoát (5–6 MNQ / MGC · Risk $150–$175/lệnh)", detail: "Áp mã 5BAAG (-45% ≈ $78.65/tháng, $0 kích hoạt, KHÔNG DLL, KHÔNG Scaling). Dùng phong cách Scalper (BabyBump / Aurora 1st Break) ăn nhanh chốt gọn +$300 đến +$350/lệnh." },
+        { step: "Tuyệt đối KHÔNG nhồi thêm lệnh khi đang có lãi ảo chưa chốt", detail: "Nhồi lệnh làm biên độ dao động equity phình to, đẩy sàn Intraday Trailing lên sát giá hiện tại và rất dễ bị râu quét cháy dù cả ngày vẫn đang xanh!" },
+        { step: "Lên Master Opt 1: Khóa sàn ở $50,100 là an toàn tuyệt đối", detail: "Khi tích lũy đủ +$2,100 lãi thực, sàn Trailing dừng vĩnh viễn ở $50,100 — từ lúc này tài khoản trở nên cực kỳ dễ thở. Nhớ giữ Consistency 40% khi rút tiền." }
+      ],
+      roadmapEn: [
+        { step: "Mandatory Option 1 Rule: Use Hard TPs — NEVER Let Winners Round-Trip!", detail: "Option 1 trails UNREALIZED profit! Letting a +$800 winner return to breakeven permanently burns $800 of drawdown. Always use hard 1.5R–2R targets." },
+        { step: "Crisp Scalping Size (5–6 MNQ / MGC · $150–$175 Risk/Trade)", detail: "Code 5BAAG (-45% ≈ $78.65/mo, $0 activation, No DLL, No Scaling). Take crisp +$300–$350 scalps and bank realized equity." },
+        { step: "Never Pyramid Heavily on Floating Profits", detail: "Adding contracts widens unrealized swings and drags your trailing floor right up behind price." },
+        { step: "Master Opt 1: Lock the $50,100 Floor First", detail: "Once realized profit clears +$2,100, the trailing floor locks permanently at $50,100. Keep best day ≤ 40% for payouts." }
+      ],
+      rulesChecklist: [
+        "Đã đặt sẵn Hard TP cố định (1.5R–2R) trước khi bấm lệnh — TUYỆT ĐỐI không để lệnh xanh mạnh quay về hòa vốn!",
+        "Đã kiểm tra sàn Intraday Trailing thực tế trên Rithmic Trader Pro (không nhìn nhầm Balance!).",
+        "Đặt Personal Stop -$500/ngày và đóng phẳng toàn bộ lệnh trước 3:50 PM CT.",
+        "Hạn chế đánh đúng giây ra tin CPI/NFP dễ tạo râu kéo sàn Trailing lên rồi sập ngược."
+      ],
+      rulesChecklistEn: [
+        "Hard 1.5R–2R TP placed immediately — NEVER let big unrealized winners round-trip to BE!",
+        "Checked live Intraday Trailing threshold inside Rithmic Trader Pro (not just closed balance).",
+        "Personal Daily Stop -$500 and flattening all positions by 3:50 PM CT.",
+        "Avoiding exact CPI/NFP spike seconds that drag the trailing floor upward before reversing."
+      ]
     }
   };
 
+  const FIRM_GROUPS = {
+    ftmo: ["ftmo10k", "ftmo25k", "ftmo50k", "ftmo100k", "ftmo200k"],
+    the5ers: ["the5ers100k"],
+    earn2trade: ["e2t_acc100k", "e2t_acc50k", "e2t_acc25k", "e2t100k"],
+    bulenox: ["bx_mom50_eod", "bx_mom100_eod", "bx_mom25_eod", "bx_mom50_opt1"]
+  };
+
+  let activeFirm = "ftmo";
   let activeId = "ftmo10k";
-  const checkedMap = { ftmo10k: {}, the5ers100k: {}, e2t100k: {}, e2t_acc100k: {}, e2t_acc50k: {}, e2t_acc25k: {} };
+  const checkedMap = {};
+  Object.keys(ACCOUNTS).forEach((k) => { checkedMap[k] = {}; });
 
   /* ---------- Theme & Mobile Menu Sync ---------- */
   const htmlEl = document.documentElement;
@@ -475,7 +784,7 @@
       : fmtUsd(acc.target);
     el("stRuleDaily").textContent = acc.dailyLimit > 0
       ? fmtUsd(acc.dailyLimit)
-      : (en ? "NO DAILY LOSS LIMIT" : "KHÔNG CÓ DLL (Chỉ EOD)");
+      : (en ? "NO DAILY LOSS LIMIT" : "KHÔNG CÓ DLL");
     el("stRuleDaily").style.color = acc.dailyLimit > 0 ? "var(--kz-rose)" : "var(--kz-green)";
     el("stRuleMax").textContent = fmtUsd(acc.maxLoss) + " · " + (en ? acc.ddTypeEn : acc.ddType);
     el("stRuleCons").textContent = en ? acc.consistencyLabelEn : acc.consistencyLabel;
@@ -645,17 +954,50 @@
     el("stGuardCap").innerHTML = capHtml;
   }
 
+  const firmTabs = document.querySelectorAll("[data-strat-firm]");
+  const subTabsWrap = el("stSubTabs");
+
+  function renderSubTabs(firmKey) {
+    if (!subTabsWrap) return;
+    const ids = FIRM_GROUPS[firmKey] || [];
+    subTabsWrap.innerHTML = ids
+      .map((id) => {
+        const a = ACCOUNTS[id];
+        return `<button type="button" class="mode-pill ${id === activeId ? "active" : ""}" data-strat-acc="${id}">${a.shortName}</button>`;
+      })
+      .join("");
+    subTabsWrap.querySelectorAll("[data-strat-acc]").forEach((btn) => {
+      btn.addEventListener("click", () => selectAccount(btn.dataset.stratAcc));
+    });
+  }
+
+  function selectFirm(firmKey) {
+    if (!FIRM_GROUPS[firmKey]) return;
+    activeFirm = firmKey;
+    firmTabs.forEach((b) => b.classList.toggle("active", b.dataset.stratFirm === firmKey));
+    const ids = FIRM_GROUPS[firmKey];
+    if (!ids.includes(activeId)) activeId = ids[0];
+    renderSubTabs(firmKey);
+    selectAccount(activeId);
+  }
+
   function selectAccount(id) {
     if (!ACCOUNTS[id]) return;
     activeId = id;
-    accTabs.forEach((b) => b.classList.toggle("active", b.dataset.stratAcc === id));
     const acc = ACCOUNTS[id];
+    if (acc.firm && acc.firm !== activeFirm) {
+      activeFirm = acc.firm;
+      firmTabs.forEach((b) => b.classList.toggle("active", b.dataset.stratFirm === activeFirm));
+      renderSubTabs(activeFirm);
+    } else if (subTabsWrap) {
+      subTabsWrap.querySelectorAll("[data-strat-acc]").forEach((b) => b.classList.toggle("active", b.dataset.stratAcc === id));
+    }
     populateAccountInputs(acc);
     renderAccountStatic(acc);
     recalc();
   }
 
-  accTabs.forEach((btn) => btn.addEventListener("click", () => selectAccount(btn.dataset.stratAcc)));
+  firmTabs.forEach((btn) => btn.addEventListener("click", () => selectFirm(btn.dataset.stratFirm)));
   ["stRiskPct", "stRr", "stCurPnl", "stTodayPnl", "stSl"].forEach((id) => {
     const node = el(id);
     if (node) node.addEventListener("input", recalc);
@@ -682,5 +1024,5 @@
     recalc();
   });
 
-  selectAccount("ftmo10k");
+  selectFirm("ftmo");
 })();
