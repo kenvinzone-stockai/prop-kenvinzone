@@ -11,7 +11,7 @@ window.KZ_PROP_DATA = {
   site: {
     brandName: "KENVINZONE",
     subBrand: "PROP HUB",
-    lastUpdated: "22/11/2026",
+    lastUpdated: "06/12/2026",
     auroraUrl: "https://aurora.kenvinzone.com/",
     mainSiteUrl: "https://kenvinzone.com/",
     telegramUrl: "https://t.me/kenvinzone", // Thay bằng link nhóm Telegram cộng đồng của bạn
@@ -45,8 +45,8 @@ window.KZ_PROP_DATA = {
       title: "Mã đa năng Bulenox (Option 1: 89% • Option 2: 75% • Fast Track: 40%)",
       description: "1 mã duy nhất áp được cho toàn bộ các dòng tài khoản Bulenox: Qualification Option 1 (89%), Option 2 EOD (75%), Fast Track (40%), Momentum Option 1 (35–61%) và Momentum Option 2 (30%).",
       appliesTo: "Option 1, Option 2, Fast Track & Momentum",
-      expires: "Đến 30/11/2026",
-      expiresDate: "2026-11-30",
+      expires: "Đến 31/12/2026",
+      expiresDate: "2026-12-31",
       note: "Khuyên dùng mã này trước tiên vì áp dụng được cho mọi loại tài khoản Bulenox với mức giảm cao nhất."
     },
     {
@@ -60,8 +60,8 @@ window.KZ_PROP_DATA = {
       title: "Chuyên gói Qualification Option 1 (Trailing Drawdown)",
       description: "Giảm trực tiếp 89% cho các gói Qualification Option 1 ($25K / 3 HĐ, $50K / 7 HĐ, $100K / 12 HĐ, $150K / 15 HĐ). Không DLL, không Scaling.",
       appliesTo: "Qualification Option 1 ($25K – $150K)",
-      expires: "Đến 30/11/2026",
-      expiresDate: "2026-11-30",
+      expires: "Đến 31/12/2026",
+      expiresDate: "2026-12-31",
       note: "Gói $50K sau khi giảm 89% chỉ còn ~$19/tháng (chưa gồm phí kích hoạt Master $148 khi đỗ)."
     },
     {
@@ -75,8 +75,8 @@ window.KZ_PROP_DATA = {
       title: "Chuyên gói Qualification Option 2 (EOD / Scaling / DLL)",
       description: "Giảm mạnh 75% cho các gói Option 2 ($25K, $50K, $100K, $150K) — Drawdown tính cuối ngày EOD cực an toàn, không bị kéo sàn theo lãi ảo.",
       appliesTo: "Qualification Option 2 ($25K – $150K)",
-      expires: "Đến 30/11/2026",
-      expiresDate: "2026-11-30",
+      expires: "Đến 31/12/2026",
+      expiresDate: "2026-12-31",
       note: "Rất hiếm khi Option 2 EOD có mức giảm sâu tới 75% — cực hời cho trader đánh theo trend."
     },
     {

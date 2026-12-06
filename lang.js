@@ -513,7 +513,7 @@
       simChooseCoupon: "Chọn mã giảm giá áp thử:",
       simChooseE2tCoupon: "Chọn mã giảm giá Black Week:",
       simChooseTsCoupon: "Chọn mã giảm giá Friendsgiving:",
-      simBxHead: "Chọn Dòng Gói & Bật Mã Giảm Giá Bulenox (Hạn 30/11/2026)",
+      simBxHead: "Chọn Dòng Gói & Bật Mã Giảm Giá Bulenox (Hạn 31/12/2026)",
       simBxTag: "⚡ BULENOX · MÃ GIẢM GIÁ & GIÁ THỰC TẾ",
       simE2tHead: "Chọn Gói TCP / Gauntlet Mini & Áp Mã BIGBF2026 (Hạn 29/11/2026)",
       simE2tTag: "🔥 EARN2TRADE · BLACK WEEK 2026 (TỚI 70%)",
@@ -636,7 +636,7 @@
       simChooseCoupon: "Test Promo Code Live:",
       simChooseE2tCoupon: "Test Black Week Promo Code:",
       simChooseTsCoupon: "Test Friendsgiving Promo Code:",
-      simBxHead: "Pick Account Track & Toggle Bulenox Promo Code (Valid thru Nov 30, 2026)",
+      simBxHead: "Pick Account Track & Toggle Bulenox Promo Code (Valid thru Dec 31, 2026)",
       simBxTag: "⚡ BULENOX · LIVE COUPON & PRICING SIMULATOR",
       simE2tHead: "Pick TCP / Gauntlet Mini & Apply BIGBF2026 (Valid thru Nov 29, 2026)",
       simE2tTag: "🔥 EARN2TRADE · BLACK WEEK 2026 (UP TO 70% OFF)",
@@ -668,8 +668,8 @@
         title: "Universal Bulenox Code (Opt 1: 89% • Opt 2: 75% • Fast-Track: 40%)",
         description: "One single code covering all Bulenox tracks: Qualification Option 1 (89% OFF), Option 2 EOD (75% OFF), Fast-Track (40% OFF), Momentum Opt 1 (35–61% OFF), and Momentum Opt 2 (30% OFF).",
         appliesTo: "Option 1, Option 2, Fast-Track & Momentum",
-        expires: "Thru Nov 30, 2026",
-        expiresDate: "2026-11-30",
+        expires: "Thru Dec 31, 2026",
+        expiresDate: "2026-12-31",
         note: "Recommended default code — unlocks the highest discount across every Bulenox plan."
       },
       {
@@ -683,8 +683,8 @@
         title: "Dedicated Qualification Option 1 (Trailing Drawdown)",
         description: "Direct 89% OFF for Qualification Option 1 ($25K / 3 cts, $50K / 7 cts, $100K / 12 cts, $150K / 15 cts). No DLL, no scaling.",
         appliesTo: "Qualification Option 1 ($25K – $150K)",
-        expires: "Thru Nov 30, 2026",
-        expiresDate: "2026-11-30",
+        expires: "Thru Dec 31, 2026",
+        expiresDate: "2026-12-31",
         note: "$50K drops to just $19.25/mo (plus one-time $148 Master activation fee upon passing)."
       },
       {
@@ -698,8 +698,8 @@
         title: "Dedicated Qualification Option 2 (EOD / Scaling / DLL)",
         description: "Massive 75% OFF on Option 2 EOD accounts ($25K–$150K) — End-of-Day drawdown does not trail unrealized open profits.",
         appliesTo: "Qualification Option 2 ($25K – $150K)",
-        expires: "Thru Nov 30, 2026",
-        expiresDate: "2026-11-30",
+        expires: "Thru Dec 31, 2026",
+        expiresDate: "2026-12-31",
         note: "Rare deep 75% discount on Option 2 EOD — ideal for swing/intraday trend traders."
       },
       {
