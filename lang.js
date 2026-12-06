@@ -375,7 +375,7 @@
     "gd.s4Title": "10 Frequently Asked Questions (FAQ) About Futures Prop Firms",
     "gd.s4Sub": "Click any question below for a concise, straight-to-the-point answer.",
     "gd.fq1": "1. Can traders in Vietnam legally trade and withdraw from Bulenox, Earn2Trade, and Topstep?",
-    "gd.fa1": "Yes. All 3 firms accept traders from Vietnam. After passing, you complete KYC with your National ID/Passport, submit a W-8BEN form (non-US resident), and withdraw profits via Wise, RiseWorks, or International Wire.",
+    "gd.fa1": "Yes. Bulenox, Earn2Trade, and Topstep all accept Vietnam residents (Note on Topstep: Vietnam was NOT part of the Nov 17, 2026 13-country ban, but is on an XFA-Only tier — eligible for Trading Combines, Express Funded Accounts, and up to $200,000 in XFA payouts, with no Live Funded Account transition). Always complete authentic KYC (no VPN) and submit W-8BEN to withdraw via Wise, RiseWorks, or Wire.",
     "gd.fq2": "2. Do I have to learn NinjaTrader or Rithmic to trade Futures prop firms?",
     "gd.fa2": "No. If you prefer browser-based TradingView charts, choose Topstep (TopstepX runs right in your browser) or Earn2Trade (supports Tradovate/TradingView). Desktop platforms like NinjaTrader, Quantower, or ATAS are only needed if you want advanced Order Flow tools.",
     "gd.fq3": "3. If I fail an evaluation, will I still be charged monthly auto-renewal?",
@@ -934,6 +934,7 @@
       maxFunded: "5 XFAs Simultaneously"
     };
     ts.traps = [
+      { title: "Vietnam Eligibility Notice (Verified Dec 2026): NOT Banned, XFA-Only Tier!", detail: "Vietnam was NOT included in Topstep's Nov 17, 2026 ban on 13 countries (such as Cambodia & Laos). Vietnam residents can trade Combines, earn Express Funded Accounts (XFA), and withdraw up to $200,000 total, but do NOT transition to Live Funded Accounts (LFA). Never use VPNs, third-party KYC, or cross-account hedging." },
       { title: "Trap #1: 'First Payout Trap' — MLL Locks to $0!", detail: "The moment you take your first XFA payout, your Maximum Loss Limit permanently locks at $0 (starting balance). Don't drain your entire cushion on payout #1." },
       { title: "Trap #2: Earliest Mandatory Flat Time (3:10 PM CT)", detail: "All positions and working orders must be flat by 3:10 PM CT (auto-flatten starts ~3:08 PM CT) — 40–49 minutes earlier than Earn2Trade and Bulenox!" },
       { title: "Trap #3: Tight Initial XFA Scaling Plan", detail: "While $50K Combine allows 5 Minis, a fresh $50K XFA (<$1,500 profit) starts capped at 1 Mini (10 Micros). Higher contract tiers unlock the next session after EOD." },

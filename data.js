@@ -459,6 +459,10 @@ window.KZ_PROP_DATA = {
       },
       traps: [
         {
+          title: "Lưu ý quan trọng cho Trader Việt Nam (Xác minh T12/2026): KHÔNG bị cấm, nhưng thuộc diện XFA-Only!",
+          detail: "Việt Nam KHÔNG nằm trong danh sách 13 nước bị Topstep cấm ngày 17/11/2026 (như Campuchia, Lào...). Trader VN vẫn được thi Combine, đỗ lên Express Funded Account (XFA) và rút tiền bình thường (trần tổng rút XFA $200,000), nhưng KHÔNG được cấp Live Funded Account (LFA — tiền thật). Lưu ý: Tuyệt đối không dùng VPN, không KYC hộ hay hedge chéo nhiều TK vì Topstep siết chống gian lận cực gắt!"
+        },
+        {
           title: "Bẫy #1: 'First Payout Trap' — Rút tiền lần đầu kéo MLL về $0!",
           detail: "Ngay khi bạn rút tiền lần đầu trên XFA, Maximum Loss Limit (MLL) sẽ khóa cứng tại mức $0 (vốn gốc). Ví dụ TK 50K lãi $3,000, bạn rút $1,500 thì phần đệm (buffer) còn lại chỉ là $1,500 — thua $1,500 là cháy ngay! Đừng rút cạn sạch buffer quá sớm."
         },
