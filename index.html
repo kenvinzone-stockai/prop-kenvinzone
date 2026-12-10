@@ -16,22 +16,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script>(function(){try{var t=localStorage.getItem('kz-theme');if(!t){var m=document.cookie.match(/(?:^|; )kz-theme=(light|dark)/);t=m&&m[1];}if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="styles.css" />
   <style>.tag-violet{background:rgba(167,139,250,.15);color:var(--kz-violet);border:1px solid rgba(167,139,250,.35)}</style>
 </head>
 <body class="kz-bg-grid">
   <div class="kz-scroll-beam-track" aria-hidden="true"><div class="kz-scroll-beam" id="kzScrollBeam"></div></div>
   <nav class="kz-chapter-rail" aria-label="Điều hướng nhanh theo mục">
-    <a href="#so-sanh" data-chapter-link="so-sanh" data-label="01 · So sánh 3 quỹ" data-i18n-label="rail.compare"></a>
-    <a href="#chi-tiet-quy" data-chapter-link="chi-tiet-quy" data-label="02 · Chi tiết Rule" data-i18n-label="rail.rules"></a>
-    <a href="#cong-cu" data-chapter-link="cong-cu" data-label="03 · Công cụ tính" data-i18n-label="rail.tools"></a>
-    <a href="#ma-giam-gia" data-chapter-link="ma-giam-gia" data-label="04 · Mã giảm giá" data-i18n-label="rail.coupons"></a>
-    <a href="#aurora" data-chapter-link="aurora" data-label="05 · Aurora V12.2" data-i18n-label="rail.aurora"></a>
+    <a href="#so-sanh" data-chapter-link="so-sanh" data-label="01 · So sánh 3 quỹ" aria-label="01 · So sánh 3 quỹ" data-i18n-label="rail.compare"></a>
+    <a href="#chi-tiet-quy" data-chapter-link="chi-tiet-quy" data-label="02 · Chi tiết Rule" aria-label="02 · Chi tiết Rule" data-i18n-label="rail.rules"></a>
+    <a href="#cong-cu" data-chapter-link="cong-cu" data-label="03 · Công cụ tính" aria-label="03 · Công cụ tính" data-i18n-label="rail.tools"></a>
+    <a href="#ma-giam-gia" data-chapter-link="ma-giam-gia" data-label="04 · Mã giảm giá" aria-label="04 · Mã giảm giá" data-i18n-label="rail.coupons"></a>
+    <a href="#aurora" data-chapter-link="aurora" data-label="05 · Aurora V12.2" aria-label="05 · Aurora V12.2" data-i18n-label="rail.aurora"></a>
   </nav>
   <header class="kz-hd">
     <div class="kz-hd-in">
       <div class="kz-brand">
-        <a href="index.html" class="kz-logo">
+        <a href="https://kenvinzone.com/" class="kz-logo" aria-label="KenvinZone — trang chủ hệ sinh thái">
           <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0A1426" stroke="#38D5E7" stroke-opacity="0.45"/><path d="M5 20L10.5 14.5L15 18.2L23 7.5" stroke="#38D5E7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="7.5" r="2.2" fill="#F3BE62"/></svg>
           <span>KENVINZONE</span>
         </a>
@@ -48,7 +49,7 @@
       </nav>
       <div class="kz-hd-r">
         <button type="button" class="kz-icon-btn mono" id="langToggle" style="font-size:12px;font-weight:800;width:42px" title="Switch Language (VI / EN)" aria-label="Switch language">EN</button>
-        <button type="button" class="kz-icon-btn" id="themeToggle" title="Chuyển giao diện Sáng / Tối" aria-label="Đổi giao diện">🌓</button>
+        <button type="button" class="kz-icon-btn" id="themeToggle" title="Chuyển giao diện Sáng / Tối" aria-label="Đổi giao diện"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
         <a href="coupons.html" class="kz-cta kz-cta-gold" data-i18n="nav.ctaCoupon">Săn Coupon HOT</a>
         <button type="button" class="kz-icon-btn kz-menu-btn" id="menuToggle" aria-label="Mở menu">☰</button>
       </div>
@@ -94,18 +95,18 @@
               <span class="tag tag-green" data-i18n="hero.panelBadge">3 Quỹ Futures Top đầu</span>
             </div>
             <div class="quick-firm-list">
-              <div class="quick-firm-item" data-jump-firm="bulenox">
-                <div><div class="qf-name"><span class="qf-dot" style="background:#38D5E7"></span>Bulenox</div><div class="qf-sub" data-i18n="hero.qfBulenoxSub">Option 1 (Trailing) & Option 2 (EOD) • 100% $10K đầu</div></div>
+              <button type="button" class="quick-firm-item" data-jump-firm="bulenox">
+                <span><span class="qf-name"><span class="qf-dot" style="background:#38D5E7"></span>Bulenox</span><span class="qf-sub" data-i18n="hero.qfBulenoxSub">Option 1 (Trailing) & Option 2 (EOD) • 100% $10K đầu</span></span>
                 <span class="qf-pill tag-cyan" data-i18n="hero.qfBulenoxPill">Sale 83–91%</span>
-              </div>
-              <div class="quick-firm-item" data-jump-firm="earn2trade">
-                <div><div class="qf-name"><span class="qf-dot" style="background:#F3BE62"></span>Earn2Trade</div><div class="qf-sub" data-i18n="hero.qfE2tSub">TCP · Gauntlet Mini · ACCESS MỚI (1 lần 60d · $0 kích hoạt)</div></div>
+              </button>
+              <button type="button" class="quick-firm-item" data-jump-firm="earn2trade">
+                <span><span class="qf-name"><span class="qf-dot" style="background:#F3BE62"></span>Earn2Trade</span><span class="qf-sub" data-i18n="hero.qfE2tSub">TCP · Gauntlet Mini · ACCESS MỚI (1 lần 60d · $0 kích hoạt)</span></span>
                 <span class="qf-pill tag-gold" data-i18n="hero.qfE2tPill">MỚI: Access</span>
-              </div>
-              <div class="quick-firm-item" data-jump-firm="topstep">
-                <div><div class="qf-name"><span class="qf-dot" style="background:#34D399"></span>Topstep</div><div class="qf-sub" data-i18n="hero.qfTopstepSub">Combine từ $49 • Có gói $0 Activation • 5 XFA</div></div>
+              </button>
+              <button type="button" class="quick-firm-item" data-jump-firm="topstep">
+                <span><span class="qf-name"><span class="qf-dot" style="background:#34D399"></span>Topstep</span><span class="qf-sub" data-i18n="hero.qfTopstepSub">Combine từ $49 • Có gói $0 Activation • 5 XFA</span></span>
                 <span class="qf-pill tag-green" data-i18n="hero.qfTopstepPill">90/10 Split</span>
-              </div>
+              </button>
             </div>
             <div class="dd-visualizer">
               <div class="dd-vis-head">
@@ -155,10 +156,10 @@
             <p class="section-sub" data-i18n="s2.sub">Chọn quỹ bên dưới để xem đầy đủ bảng thông số từng gói, chính sách rút tiền và những điểm trader hay dính lỗi nhất.</p>
           </div>
         </div>
-        <div class="firm-tabs" role="tablist">
-          <button type="button" class="firm-tab active" data-firm-tab="bulenox" style="--tab-accent:#38D5E7"><span class="qf-dot" style="background:#38D5E7"></span> Bulenox (Option 1 & 2)</button>
-          <button type="button" class="firm-tab" data-firm-tab="earn2trade" style="--tab-accent:#F3BE62"><span class="qf-dot" style="background:#F3BE62"></span> Earn2Trade (TCP · Gauntlet · Access)</button>
-          <button type="button" class="firm-tab" data-firm-tab="topstep" style="--tab-accent:#34D399"><span class="qf-dot" style="background:#34D399"></span> Topstep (Standard & NAF + XFA)</button>
+        <div class="firm-tabs" role="tablist" aria-label="Chọn quỹ">
+          <button type="button" class="firm-tab active" role="tab" aria-selected="true" data-firm-tab="bulenox" style="--tab-accent:#38D5E7"><span class="qf-dot" style="background:#38D5E7"></span> Bulenox (Option 1 & 2)</button>
+          <button type="button" class="firm-tab" role="tab" aria-selected="false" data-firm-tab="earn2trade" style="--tab-accent:#F3BE62"><span class="qf-dot" style="background:#F3BE62"></span> Earn2Trade (TCP · Gauntlet · Access)</button>
+          <button type="button" class="firm-tab" role="tab" aria-selected="false" data-firm-tab="topstep" style="--tab-accent:#34D399"><span class="qf-dot" style="background:#34D399"></span> Topstep (Standard & NAF + XFA)</button>
         </div>
         <div id="firmExplorerContent"></div>
       </div>
@@ -339,5 +340,19 @@
   <script src="lang.js" defer></script>
   <script src="app.js" defer></script>
   <script src="motion.js" defer></script>
+<!-- KZ UX: vùng chạm ≥44px trên màn cảm ứng, icon menu SVG, giảm chuyển động (UI/UX Pro Max) -->
+<style id="kz-ux">
+@media (pointer:coarse){.kz-hit::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}}
+#kzMenu,#menuBtn,#menuToggle{font-size:0!important;display:inline-flex;align-items:center;justify-content:center}
+#kzMenu::before,#menuBtn::before,#menuToggle::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E") center/contain no-repeat}
+#kzMenu[aria-expanded="true"]::before,#menuBtn[aria-expanded="true"]::before,#menuToggle[aria-expanded="true"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+<script id="kz-ux-js">
+(function(){if(!matchMedia('(pointer:coarse)').matches)return;var SEL='a,button,summary,[role=button],[role=tab]';
+function run(){var els=document.querySelectorAll(SEL);for(var i=0;i<els.length;i++){var e=els[i];if(e.classList.contains('kz-hit'))continue;var r=e.getBoundingClientRect();if(!r.width||(r.width>=44&&r.height>=44))continue;var cs=getComputedStyle(e);if(cs.display==='inline'&&e.closest('p'))continue;var a=getComputedStyle(e,'::after').content;if(a&&a!=='none'&&a!=='normal')continue;if(cs.position==='static')e.style.position='relative';e.classList.add('kz-hit');}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();addEventListener('load',function(){run();setTimeout(run,1500);});
+var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,300);}).observe(document.documentElement,{childList:true,subtree:true});})();
+</script>
 </body>
 </html>

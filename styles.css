@@ -451,6 +451,10 @@ html[data-theme="light"] .hero.kz-aurora-wrap::before {
 }
 
 .quick-firm-item {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: left;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1996,3 +2000,6 @@ html[data-theme="light"] .kz-cursor-orb {
     grid-template-columns: 1fr;
   }
 }
+
+/* quick-firm-item là <button>: giữ bố cục khối cho phần chữ bên trong */
+.quick-firm-item > span:first-child,.quick-firm-item .qf-name,.quick-firm-item .qf-sub{display:block}

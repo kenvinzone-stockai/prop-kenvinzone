@@ -702,7 +702,7 @@
     function selectFirm(firmId, scrollToExplorer) {
       currentFirmId = firmId;
       currentModeIdx = 0;
-      tabs.forEach((t) => t.classList.toggle("active", t.getAttribute("data-firm-tab") === firmId));
+      tabs.forEach((t) => { const on = t.getAttribute("data-firm-tab") === firmId; t.classList.toggle("active", on); t.setAttribute("aria-selected", String(on)); });
       renderFirmExplorer();
       if (scrollToExplorer) {
         const el = document.getElementById("chi-tiet-quy");

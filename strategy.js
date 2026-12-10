@@ -877,7 +877,8 @@
   const menuBtn = document.getElementById("menuToggle");
   const mainNav = document.getElementById("mainNav");
   if (menuBtn && mainNav) {
-    menuBtn.addEventListener("click", () => mainNav.classList.toggle("open"));
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.addEventListener("click", () => menuBtn.setAttribute("aria-expanded", String(mainNav.classList.toggle("open"))));
   }
 
   /* ---------- DOM References ---------- */
