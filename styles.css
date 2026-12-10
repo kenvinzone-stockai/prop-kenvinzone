@@ -222,7 +222,7 @@ html[data-theme="light"] .hero.kz-aurora-wrap::before {
 }
 
 .kz-prod-badge {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.06em;
   padding: 4px 9px;
@@ -495,7 +495,7 @@ html[data-theme="light"] .hero.kz-aurora-wrap::before {
 }
 
 .qf-pill {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   padding: 4px 9px;
   border-radius: 999px;
@@ -581,7 +581,7 @@ table.prop-table td {
 table.prop-table thead th {
   background: var(--kz-surface2);
   color: var(--kz-muted);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -608,7 +608,7 @@ table.prop-table tbody tr:hover {
   gap: 5px;
   padding: 3px 9px;
   border-radius: 999px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -706,7 +706,7 @@ table.prop-table tbody tr:hover {
 }
 
 .meta-tile-label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -1160,7 +1160,7 @@ html[data-theme="light"] .aurora-banner {
     height: 24px;
   }
   .kz-prod-badge {
-    font-size: 9px;
+    font-size: 12px;
     padding: 2px 6px;
   }
   .kz-hd-r {
@@ -1261,7 +1261,7 @@ html[data-theme="light"] .kz-chapter-rail {
   background: var(--kz-surface);
   border: 1px solid var(--kz-line2);
   color: var(--kz-strong);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
   opacity: 0;
@@ -1393,7 +1393,7 @@ html[data-theme="light"] .kz-chapter-rail {
   background: transparent;
   color: var(--kz-muted);
   font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   padding: 4px 8px;
   border-radius: 6px;
@@ -1600,7 +1600,7 @@ html[data-theme="light"] .bx-showcase {
 }
 
 .bx-coupon-bar-label {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -1681,7 +1681,7 @@ html[data-theme="light"] .bx-showcase {
   right: 12px;
   background: linear-gradient(135deg, #e59d24, #f3be62);
   color: #211400;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: 0.05em;
   padding: 3px 9px;
@@ -1743,7 +1743,7 @@ html[data-theme="light"] .bx-showcase {
 }
 
 .bx-save-pill {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--kz-green);
 }
@@ -1854,7 +1854,7 @@ html[data-theme="light"] .bx-showcase {
 
 .roadmap-step {
   display: inline-block;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.08em;
   color: var(--kz-cyan);
