@@ -18,6 +18,7 @@
   <script>(function(){try{var t=localStorage.getItem('kz-theme');if(!t){var m=document.cookie.match(/(?:^|; )kz-theme=(light|dark)/);t=m&&m[1];}if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="styles.css" />
   <style>.tag-violet{background:rgba(167,139,250,.15);color:var(--kz-violet);border:1px solid rgba(167,139,250,.35)}.clock-strip.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:720px){.clock-strip.cols-4{grid-template-columns:1fr}}</style>
+<style id="kz-icons">.kz-i{width:1.05em;height:1.05em;flex:none;display:inline-block;vertical-align:-.16em;margin-right:.38em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ico>.kz-i,.kz-i.solo{margin:0;width:1em;height:1em}</style>
 </head>
 <body class="kz-bg-grid">
   <div class="kz-scroll-beam-track" aria-hidden="true"><div class="kz-scroll-beam" id="kzScrollBeam"></div></div>
@@ -34,15 +35,15 @@
         <a href="index.html" data-i18n="nav.back">← Dashboard Rule</a>
         <a href="index.html#so-sanh" data-i18n="nav.compare">So sánh 3 quỹ</a>
         <a href="index.html#cong-cu" data-i18n="nav.tools">Công cụ tính</a>
-        <a href="strategy.html" style="color:var(--kz-cyan);font-weight:700">🎯 Chiến thuật</a>
-        <a href="guide.html" data-i18n="nav.guide">📘 Nhập môn 101</a>
-        <a href="coupons.html" class="nav-coupon active" data-i18n="nav.coupons">🔥 Mã giảm giá</a>
+        <a href="strategy.html" style="color:var(--kz-cyan);font-weight:700"><svg class="kz-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Chiến thuật</a>
+        <a href="guide.html"><svg class="kz-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span data-i18n="nav.guide">Nhập môn 101</span></a>
+        <a href="coupons.html" class="nav-coupon active"><svg class="kz-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-9-1 2-2 3-4 3 0-2 0-4-1-6-3 3-5 7-5 12a7 7 0 0 0 7 7z"/></svg><span data-i18n="nav.coupons">Mã giảm giá</span></a>
         
       </nav>
       <div class="kz-hd-r">
         <button type="button" class="kz-icon-btn mono" id="langToggle" style="font-size:12px;font-weight:800;width:42px" title="Switch Language (VI / EN)" aria-label="Switch language">EN</button>
         <button type="button" class="kz-icon-btn" id="themeToggle" title="Chuyển giao diện Sáng / Tối" aria-label="Đổi giao diện"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-        <a href="https://aurora.kenvinzone.com/" data-aurora-link target="_blank" rel="noopener noreferrer" class="kz-cta kz-cta-cyan" data-i18n="nav.ctaAurora">Xem Aurora V12.2</a>
+        <a href="https://aurora.kenvinzone.com/" data-aurora-link target="_blank" rel="noopener noreferrer" class="kz-cta kz-cta-cyan" data-i18n="nav.ctaAurora">Xem AURORA</a>
         <button type="button" class="kz-icon-btn kz-menu-btn" id="menuToggle" aria-label="Mở menu">☰</button>
       </div>
     </div>
@@ -105,10 +106,10 @@
           <div class="aurora-grid">
             <div>
               <span class="tag tag-gold" style="margin-bottom:10px" data-i18n="cp.perkBadge">ĐẶC QUYỀN CỘNG ĐỒNG KENVINZONE</span>
-              <h2 style="margin:0 0 12px;font-size:clamp(22px,3vw,32px);font-weight:800;color:#fff" data-i18n-html="cp.perkTitle">Đăng Ký Quỹ Qua Link Ref & Kết Hợp <span class="grad-cyan">Aurora Standard V12.2</span></h2>
+              <h2 style="margin:0 0 12px;font-size:clamp(22px,3vw,32px);font-weight:800;color:#fff" data-i18n-html="cp.perkTitle">Đăng Ký Quỹ Qua Link Ref & Kết Hợp <span class="grad-cyan">AURORA Standard</span></h2>
               <p style="margin:0 0 18px;color:#b8c9df;font-size:14.5px" data-i18n="cp.perkDesc">Giảm tối đa chi phí đầu vào nhờ Coupon, đồng thời tối ưu tỷ lệ pass quỹ bằng hệ thống nhận diện xu hướng, điểm Entry – F-SL – TP cố định ngay trên TradingView.</p>
               <div style="display:flex;flex-wrap:wrap;gap:12px">
-                <a href="https://aurora.kenvinzone.com/" data-aurora-link target="_blank" rel="noopener noreferrer" class="kz-cta kz-cta-cyan" data-i18n="cp.perkCta1">Xem chi tiết Aurora V12.2 →</a>
+                <a href="https://aurora.kenvinzone.com/" data-aurora-link target="_blank" rel="noopener noreferrer" class="kz-cta kz-cta-cyan" data-i18n="cp.perkCta1">Xem chi tiết AURORA →</a>
                 <a href="https://t.me/kenvinzone" data-telegram-link target="_blank" rel="noopener noreferrer" class="kz-cta kz-cta-gold" data-i18n="cp.perkCta2">Nhắn Telegram nhận hỗ trợ</a>
               </div>
             </div>
@@ -117,7 +118,7 @@
               <ol style="margin:0;padding-left:18px;display:grid;gap:8px;font-size:13.5px;color:#d6e4f5">
                 <li data-i18n-html="cp.check1">Đọc kỹ bảng <strong>Rule & Bẫy ngầm</strong> tại <a href="index.html" style="color:#38D5E7;text-decoration:underline">Dashboard Rule</a>.</li>
                 <li data-i18n-html="cp.check2">Sao chép mã giảm giá ở trên và đăng ký tài khoản qua <strong>Link Ref</strong>.</li>
-                <li data-i18n-html="cp.check3">Cài đặt kế hoạch quản trị vốn 1R/2R với <strong>Aurora V12.2</strong> trước khi đặt lệnh đầu tiên.</li>
+                <li data-i18n-html="cp.check3">Cài đặt kế hoạch quản trị vốn 1R/2R với <strong>AURORA</strong> trước khi đặt lệnh đầu tiên.</li>
               </ol>
             </div>
           </div>
@@ -133,7 +134,7 @@
           <a href="index.html" data-i18n="ft.back">← Quay lại Dashboard Rule</a>
           <a href="strategy.html" style="color:var(--kz-cyan)">🎯 Chiến thuật</a>
           <a href="guide.html" data-i18n="nav.guide">📘 Nhập môn 101</a>
-          <a href="https://aurora.kenvinzone.com/" data-aurora-link target="_blank" rel="noopener noreferrer" style="color:var(--kz-cyan)">Aurora V12.2</a>
+          <a href="https://aurora.kenvinzone.com/" data-aurora-link target="_blank" rel="noopener noreferrer" style="color:var(--kz-cyan)">AURORA</a>
         </div>
       </div>
     </div>
