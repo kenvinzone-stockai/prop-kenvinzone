@@ -1205,4 +1205,49 @@
     });
     updateAcc50Sim();
   }
+
+  /* ---------- Interactive Bulenox Momentum 50K Payout & Copy-Trade Simulator ---------- */
+  const bxmIn = el("bxMomProfitIn");
+  const bxmWave = el("bxMomWaveSel");
+  const bxmAccs = el("bxMomAccsSel");
+  const bxmSplit = el("bxMomSplitSel");
+  if (bxmIn && bxmWave && bxmAccs && bxmSplit) {
+    function updateBxMomSim() {
+      const profit = Math.max(0, Number(bxmIn.value) || 0);
+      const cap = Number(bxmWave.value) || 1500;
+      const accs = Number(bxmAccs.value) || 1;
+      const split = Number(bxmSplit.value) || 1;
+      const eligible = profit >= 3000;
+      const maxDraw = eligible ? Math.min(cap, Math.max(0, profit - 100)) : 0;
+      const netOne = maxDraw * split;
+      const netTotal = netOne * accs;
+      const remBal = 50000 + profit - maxDraw;
+      const bufLeft = Math.max(0, remBal - 50100);
+      const maxDay35 = Math.floor(profit * 0.35);
+
+      el("bxmOutOne").textContent = fmtUsd(maxDraw);
+      el("bxmOutTotal").textContent = "+" + fmtUsd(netTotal);
+      el("bxmOutBuf").textContent = fmtUsd(bufLeft);
+      el("bxmOutCons").textContent = "≤ " + fmtUsd(maxDay35) + "/ngày";
+
+      const vEl = el("bxmOutVerdict");
+      if (!eligible) {
+        vEl.innerHTML = `<span style="color:var(--kz-rose);font-weight:800">⛔ Chưa đạt ngưỡng $53,000!</span> Momentum 50K yêu cầu số dư đạt tối thiểu <strong>$53,000 (+$3,000 lãi)</strong> mới mở cổng duyệt rút tiền (thiếu <strong>${fmtUsd(3000 - profit)}</strong>).`;
+      } else if (bufLeft < 1200) {
+        vEl.innerHTML = `<span style="color:var(--kz-gold);font-weight:800">🟡 ĐỆM SAU RÚT HƠI MỎNG (${fmtUsd(bufLeft)}/TK)!</span> Bạn rút được ${fmtUsd(netTotal)} (${accs} TK), nhưng khuyên nên đẩy lãi lên <strong>+$3,500 đến +$4,000</strong> trước khi rút kịch trần để giữ ≥ $1,800 đệm trên sàn khóa $50,100!`;
+      } else {
+        vEl.innerHTML = `<span style="color:var(--kz-green);font-weight:800">🟢 KỊCH BẢN MỞ RỘNG CỰC ĐẸP (${accs} TK COPY TRADE)!</span> Thu về <strong>+${fmtUsd(netTotal)} net</strong> (${split === 1 ? "giữ 100% trong $10K đầu!" : "chia 90/10"}) và vẫn giữ nguyên <strong>${fmtUsd(bufLeft)} đệm/TK</strong> trên sàn $50,100. Nhớ giữ ngày lãi cao nhất <strong>≤ ${fmtUsd(maxDay35)}</strong> (35% Consistency)!`;
+      }
+    }
+
+    [bxmIn, bxmWave, bxmAccs, bxmSplit].forEach((n) => n.addEventListener("input", updateBxMomSim));
+    [bxmWave, bxmAccs, bxmSplit].forEach((n) => n.addEventListener("change", updateBxMomSim));
+    document.querySelectorAll("[data-bxm-p]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        bxmIn.value = btn.dataset.bxmP;
+        updateBxMomSim();
+      });
+    });
+    updateBxMomSim();
+  }
 })();

@@ -447,7 +447,7 @@
                   <div id="acc50OutBal" class="meta-tile-val mono">$51,500</div>
                 </div>
               </div>
-              <div id="acc50OutVerdict" class="st-guard-box" style="margin-top:12px"></div>
+              <div id="acc50OutVerdict" class="st-guard-box" style="margin-top:12px;display:block;line-height:1.55"></div>
             </div>
           </div>
 
@@ -673,9 +673,247 @@
               <tr><td class="col-label">Daily Loss Limit</td><td class="mono">$1,200 (Soft khóa ngày)</td><td class="mono">$2,500 (Soft khóa ngày)</td><td class="mono">$600 (Soft khóa ngày)</td><td style="color:var(--kz-green)">Không có DLL</td></tr>
               <tr><td class="col-label">Risk chuẩn &amp; Size Micros</td><td class="mono">$150–$200 (4–6 MNQ/MGC)</td><td class="mono">$250–$300 (7–8 MNQ/MGC)</td><td class="mono">$75–$100 (2–3 MNQ/MGC)</td><td class="mono">$150–$175 (TP cứng 1.5–2R)</td></tr>
               <tr><td class="col-label">Self-DLL &amp; Khóa lãi ngày</td><td class="mono">-$600 / +$1,100</td><td class="mono">-$900 / +$2,000</td><td class="mono">-$300 / +$550</td><td class="mono">-$500 / +$1,100</td></tr>
-              <tr><td class="col-label">Master Payout &amp; Copy</td><td colspan="4"><strong>100% cho $10K đầu</strong> (sau đó 90/10) • <strong>Master Consistency 40%</strong> • <strong>Được Copy Trade tối đa 5 TK Master</strong> (Rithmic) • Đóng phẳng trước <strong>3:59 PM CT</strong>.</td></tr>
+              <tr><td class="col-label">Master Payout &amp; Copy</td><td colspan="4"><strong>100% cho $10K đầu</strong> (sau đó 90/10) • <strong>Momentum Master Consistency 35%</strong> (Standard 40%) • <strong>Được Copy Trade tối đa 5 TK Master</strong> (Rithmic) • Đóng phẳng trước <strong>3:59 PM CT</strong>.</td></tr>
             </tbody>
           </table>
+        </div>
+
+        <!-- ==================== BULENOX MOMENTUM 50K VISUAL HANDBOOK, SIMULATOR & PAYOUT GATEWAYS ==================== -->
+        <div class="card" id="bulenox-momentum-handbook" style="margin-top:22px;border:1px solid rgba(56,213,231,.38)">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px">
+            <div>
+              <span class="tag tag-cyan" style="margin-bottom:6px">🗺️ SỔ TAY CHI TIẾT BULENOX MOMENTUM 50K (QUỸ MỞ RỘNG SAU KHI FULL E2T)</span>
+              <h3 style="margin:0;font-size:20px;font-weight:800;color:var(--kz-strong)">Hành Trình Dòng Tiền Momentum 50K: 100% Cho $10K Đầu • Trần Tăng $1.5K → $3K • Copy 5 TK Master</h3>
+            </div>
+            <span class="tag tag-green">Momentum Master: Consistency 35% · Xử lý rút Same-Day</span>
+          </div>
+
+          <!-- Visual SVG Diagram: Bulenox Momentum 50K Cashflow -->
+          <div class="table-wrap" style="background:var(--kz-surface2);border-radius:14px;padding:14px;border:1px solid var(--kz-line);margin-bottom:20px">
+            <svg viewBox="0 0 1040 270" width="100%" style="min-width:680px;height:auto;display:block" role="img" aria-label="Sơ đồ dòng tiền và trần rút Bulenox Momentum 50K">
+              <defs>
+                <linearGradient id="bx50Grad" x1="0" y1="0" x2="1040" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38D5E7"/>
+                  <stop offset="55%" stop-color="#34D399"/>
+                  <stop offset="100%" stop-color="#F3BE62"/>
+                </linearGradient>
+                <linearGradient id="bx50Area" x1="0" y1="30" x2="0" y2="230" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38D5E7" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#38D5E7" stop-opacity="0.01"/>
+                </linearGradient>
+              </defs>
+
+              <line x1="40" y1="45" x2="1005" y2="45" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4 5"/>
+              <line x1="40" y1="95" x2="1005" y2="95" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4 5"/>
+              <line x1="40" y1="145" x2="1005" y2="145" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4 5"/>
+              <line x1="40" y1="195" x2="1005" y2="195" stroke="rgba(148,163,184,0.15)" stroke-dasharray="4 5"/>
+
+              <text x="10" y="49" fill="#94A3B8" font-size="10.5" font-family="JetBrains Mono">$55.5K</text>
+              <text x="10" y="99" fill="#34D399" font-size="10.5" font-family="JetBrains Mono">$54.0K</text>
+              <text x="10" y="149" fill="#F3BE62" font-size="10.5" font-family="JetBrains Mono">$52.5K</text>
+              <text x="10" y="199" fill="#38D5E7" font-size="10.5" font-family="JetBrains Mono">$50.1K</text>
+              <text x="10" y="238" fill="#FB7185" font-size="10.5" font-family="JetBrains Mono">$48.0K</text>
+
+              <!-- Drawdown Floor -->
+              <path d="M 65 234 L 250 195 L 1005 195" fill="none" stroke="#FB7185" stroke-width="2.4" stroke-dasharray="6 4"/>
+              <rect x="278" y="183" width="248" height="22" rx="6" fill="#0B162C" stroke="#FB7185" stroke-opacity="0.75"/>
+              <text x="402" y="197.5" text-anchor="middle" fill="#FDA4AF" font-size="10.5" font-family="JetBrains Mono" font-weight="700">🔒 KHÓA SÀN $50,100 · NGƯỠNG $53K</text>
+
+              <!-- Equity Curve -->
+              <path d="M 65 200 L 245 128 L 365 98 L 400 135 L 555 86 L 595 135 L 745 78 L 790 135 L 945 68 L 990 135 L 990 195 L 65 195 Z" fill="url(#bx50Area)"/>
+              <path d="M 65 200 L 245 128 L 365 98 L 400 135 L 555 86 L 595 135 L 745 78 L 790 135 L 945 68 L 990 135" fill="none" stroke="url(#bx50Grad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <circle cx="65" cy="200" r="5" fill="#38D5E7"/>
+              <text x="65" y="220" text-anchor="middle" fill="#E2E8F0" font-size="10" font-family="JetBrains Mono" font-weight="700">MASTER $50K</text>
+
+              <!-- Wave 1 -->
+              <circle cx="365" cy="98" r="6" fill="#38D5E7"/>
+              <rect x="275" y="18" width="176" height="54" rx="8" fill="#0B162C" stroke="#38D5E7" stroke-opacity="0.85"/>
+              <text x="363" y="34" text-anchor="middle" fill="#38D5E7" font-size="10.5" font-family="JetBrains Mono" font-weight="800">💰 ĐỢT 1: TRẦN $1,500</text>
+              <text x="363" y="49" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="Be Vietnam Pro">Đạt $53.5K → Rút $1,500 (100%!)</text>
+              <text x="363" y="63" text-anchor="middle" fill="#34D399" font-size="9.5" font-family="JetBrains Mono">Còn đệm $1,900 trên $50.1K</text>
+
+              <!-- Wave 2 -->
+              <circle cx="555" cy="86" r="6" fill="#34D399"/>
+              <rect x="468" y="18" width="174" height="54" rx="8" fill="#0B162C" stroke="#34D399" stroke-opacity="0.85"/>
+              <text x="555" y="34" text-anchor="middle" fill="#34D399" font-size="10.5" font-family="JetBrains Mono" font-weight="800">💰 ĐỢT 2: TRẦN $2,000</text>
+              <text x="555" y="49" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="Be Vietnam Pro">Rút $2,000 (Giữ 100%!)</text>
+              <text x="555" y="63" text-anchor="middle" fill="#F3BE62" font-size="9.5" font-family="JetBrains Mono">Lũy kế: $3,500 / $10K (100%)</text>
+
+              <!-- Wave 3 -->
+              <circle cx="745" cy="78" r="6" fill="#F3BE62"/>
+              <rect x="658" y="18" width="174" height="54" rx="8" fill="#0B162C" stroke="#F3BE62" stroke-opacity="0.85"/>
+              <text x="745" y="34" text-anchor="middle" fill="#F3BE62" font-size="10.5" font-family="JetBrains Mono" font-weight="800">💰 ĐỢT 3: TRẦN $2,500</text>
+              <text x="745" y="49" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="Be Vietnam Pro">Rút $2,500 (Giữ 100%!)</text>
+              <text x="745" y="63" text-anchor="middle" fill="#34D399" font-size="9.5" font-family="JetBrains Mono">Lũy kế: $6,000 / $10K (100%)</text>
+
+              <!-- Wave 4+ -->
+              <circle cx="945" cy="68" r="6.5" fill="#F3BE62"/>
+              <rect x="845" y="12" width="180" height="56" rx="8" fill="#0B162C" stroke="#F3BE62" stroke-opacity="0.9"/>
+              <text x="935" y="28" text-anchor="middle" fill="#F3BE62" font-size="10.5" font-family="JetBrains Mono" font-weight="800">🚀 ĐỢT 4+: TRẦN $3,000</text>
+              <text x="935" y="44" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="Be Vietnam Pro">Rút $3,000/đợt (100%→90/10)</text>
+              <text x="935" y="59" text-anchor="middle" fill="#38D5E7" font-size="9.5" font-family="JetBrains Mono">× 5 TK Copy = $15K/đợt!</text>
+            </svg>
+          </div>
+
+          <!-- Interactive Bulenox Momentum 50K Payout & Copy-Trade Simulator -->
+          <div class="st-grid-2" style="margin-bottom:20px" id="bxMom50Sim">
+            <div style="padding:16px;border-radius:14px;background:var(--kz-surface2);border:1px solid var(--kz-line)">
+              <div class="mono" style="font-size:11px;font-weight:800;color:var(--kz-cyan);margin-bottom:8px">🧮 MÔ PHỎNG RÚT TIỀN &amp; COPY TRADE BULENOX MOMENTUM 50K</div>
+              <div class="field" style="margin-bottom:10px">
+                <label for="bxMomProfitIn">Tổng lợi nhuận trên mỗi TK Master 50K (USD)</label>
+                <input type="number" id="bxMomProfitIn" value="3500" min="1000" max="20000" step="100" class="mono" />
+                <div class="st-preset-row">
+                  <button type="button" class="st-preset-btn" data-bxm-p="2500">Chưa đạt ngưỡng $2,500</button>
+                  <button type="button" class="st-preset-btn" data-bxm-p="3500">Chuẩn Đợt 1 ($3,500) ★</button>
+                  <button type="button" class="st-preset-btn" data-bxm-p="5000">Đệm dày $5,000</button>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="bxMomWaveSel">Đợt rút tiền</label>
+                  <select id="bxMomWaveSel">
+                    <option value="1500">Đợt 1 — Trần $1,500</option>
+                    <option value="2000">Đợt 2 — Trần $2,000</option>
+                    <option value="2500">Đợt 3 — Trần $2,500</option>
+                    <option value="3000">Đợt 4+ — Trần $3,000</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="bxMomAccsSel">Số TK Copy Trade</label>
+                  <select id="bxMomAccsSel">
+                    <option value="1">1 TK Master</option>
+                    <option value="3" selected>3 TK Master (Copy)</option>
+                    <option value="5">5 TK Master (FULL MAX)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field" style="margin-top:10px">
+                <label for="bxMomSplitSel">Mốc chia lợi nhuận</label>
+                <select id="bxMomSplitSel">
+                  <option value="1">Trong $10,000 đầu tiên (Nhận 100%!)</option>
+                  <option value="0.9">Sau mốc $10,000 đầu tiên (Chia 90/10)</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="padding:16px;border-radius:14px;background:var(--kz-surface2);border:1px solid rgba(56,213,231,.35)">
+              <div class="st-kpi-grid" style="margin-top:0">
+                <div class="meta-tile">
+                  <div class="meta-tile-label">Rút tối đa / 1 TK</div>
+                  <div id="bxmOutOne" class="meta-tile-val mono" style="color:var(--kz-cyan)">$1,500</div>
+                </div>
+                <div class="meta-tile">
+                  <div class="meta-tile-label">Tổng Net (×N TK Copy)</div>
+                  <div id="bxmOutTotal" class="meta-tile-val mono" style="color:var(--kz-green)">+$4,500</div>
+                </div>
+                <div class="meta-tile">
+                  <div class="meta-tile-label">Đệm còn lại / 1 TK (trên $50.1K)</div>
+                  <div id="bxmOutBuf" class="meta-tile-val mono" style="color:var(--kz-gold)">$1,900</div>
+                </div>
+                <div class="meta-tile">
+                  <div class="meta-tile-label">Trần 1 ngày (Consistency 35%)</div>
+                  <div id="bxmOutCons" class="meta-tile-val mono" style="color:var(--kz-rose)">≤ $1,225/ngày</div>
+                </div>
+              </div>
+              <div id="bxmOutVerdict" class="st-guard-box" style="margin-top:12px;display:block;line-height:1.55"></div>
+            </div>
+          </div>
+
+          <!-- Head-to-Head Comparison: Earn2Trade 50K Access vs Bulenox Momentum 50K -->
+          <h4 style="margin:0 0 10px;font-size:15.5px;color:var(--kz-strong)">⚔️ So Sánh Quyết Định: Earn2Trade 50K Access vs Bulenox Momentum 50K (Quỹ Nào Làm Trụ Cột — Quỹ Nào Mở Rộng?)</h4>
+          <div class="table-wrap" style="margin-bottom:20px">
+            <table class="prop-table">
+              <thead>
+                <tr>
+                  <th style="width:24%">Tiêu chí so sánh</th>
+                  <th style="width:38%;color:var(--kz-green)">Earn2Trade 50K Access (Trụ cột #1)</th>
+                  <th style="width:38%;color:var(--kz-cyan)">Bulenox Momentum 50K Opt 2 (Mở rộng #2)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="col-label">Chi phí thi &amp; Kích hoạt</td><td class="mono">$165 (1 lần <strong>60 ngày</strong>) • <strong>$0 kích hoạt</strong></td><td class="mono">~$100 (mã 5BAAG -30% · <strong>30 ngày</strong>) • <strong>$0 kích hoạt</strong></td></tr>
+                <tr><td class="col-label">Daily Loss Limit</td><td><strong style="color:var(--kz-green)">KHÔNG CÓ DLL</strong> (dễ thở nhất)</td><td><strong>$1,200 Soft DLL</strong> (chạm chỉ khóa hết ngày, KHÔNG cháy)</td></tr>
+                <tr><td class="col-label">Consistency Rule</td><td>Vòng thi <strong>40%</strong> • Funded: <strong style="color:var(--kz-green)">GỠ BỎ 100%</strong></td><td>Vòng thi: <strong style="color:var(--kz-green)">Không có</strong> • Master: <strong>35%</strong> (không cháy nếu vượt)</td></tr>
+                <tr><td class="col-label">Copy Trade &amp; Số TK tối đa</td><td><strong style="color:var(--kz-rose)">CẤM Trade Copier</strong> • Max <strong>3 TK Funded</strong></td><td><strong style="color:var(--kz-green)">ĐƯỢC PHÉP COPY TRADE</strong> • Max <strong>5 TK Master</strong>!</td></tr>
+                <tr><td class="col-label">Tỷ lệ chia &amp; Trần rút / 1 TK</td><td>90/10 trên 50% rút gộp → <strong>$900 (Đợt 1–2) → $1,125 (Đợt 3+)</strong></td><td><strong style="color:var(--kz-green)">100% cho $10K đầu</strong> (sau đó 90/10) → <strong>$1.5K → $2K → $2.5K → $3K</strong></td></tr>
+                <tr><td class="col-label">Tốc độ xử lý &amp; Ngày rút</td><td>5 ngày lãi ≥$150 • Gửi Thứ 6 → trả <strong>Thứ 4</strong></td><td>Ngưỡng $53K + đủ ngày • Momentum hỗ trợ <strong>xử lý Same-Day (T2–T6)</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Complete A-Z Withdrawal Procedure & 5 Payout Gateways for Vietnam Traders -->
+          <h4 style="margin:0 0 10px;font-size:15.5px;color:var(--kz-strong)">🏦 Thủ Tục Rút Tiền A–Z &amp; Các Cổng Rút Tiền Về Việt Nam (Bulenox &amp; Earn2Trade)</h4>
+          <div class="st-kpi-grid" style="margin-top:0;margin-bottom:16px">
+            <div class="meta-tile" style="padding:15px;border-left:3px solid var(--kz-cyan)">
+              <div class="mono" style="font-size:11px;font-weight:800;color:var(--kz-cyan);margin-bottom:6px">📋 QUY TRÌNH 4 BƯỚC RÚT TIỀN BULENOX MASTER</div>
+              <ol style="margin:0;padding-left:18px;font-size:13px;color:var(--kz-text2);display:grid;gap:6px;line-height:1.5">
+                <li><strong>Sau khi pass vòng thi:</strong> Ký Master Agreement online + nộp <strong>KYC chính chủ</strong> (CCCD/Hộ chiếu + sao kê/hóa đơn địa chỉ) + ký <strong>Form thuế W-8BEN</strong> (miễn thuế 30% Mỹ cho cư dân VN). Dòng Momentum kích hoạt <strong>$0</strong>.</li>
+                <li><strong>Đạt điều kiện rút:</strong> Số dư đạt tối thiểu <strong>$53,000</strong> (gói 50K Momentum), kiểm tra <strong>ngày lãi cao nhất ≤ 35%</strong> tổng lãi chu kỳ (không vượt ngưỡng để khỏi bị hoãn duyệt).</li>
+                <li><strong>Gửi lệnh rút:</strong> Vào mục <strong>Payouts</strong> trên Bulenox Dashboard → chọn TK Master → nhập số tiền trong trần đợt ($1,500 / $2,000 / $2,500 / $3,000) → chọn cổng nhận tiền.</li>
+                <li><strong>Nhận tiền:</strong> Dòng Momentum xử lý nhanh trong ngày làm việc (T2–T6 nếu gửi trước giờ cắt); Standard Master chốt Thứ Sáu 11:59 PM CT và chuyển tiền vào Thứ Tư tuần kế tiếp.</li>
+              </ol>
+            </div>
+            <div class="meta-tile" style="padding:15px;border-left:3px solid var(--kz-green)">
+              <div class="mono" style="font-size:11px;font-weight:800;color:var(--kz-green);margin-bottom:6px">📋 QUY TRÌNH 3 BƯỚC RÚT TIỀN EARN2TRADE LIVESIM®</div>
+              <ol style="margin:0;padding-left:18px;font-size:13px;color:var(--kz-text2);display:grid;gap:6px;line-height:1.5">
+                <li><strong>Sau khi pass:</strong> Chọn tài khoản <strong>Access LiveSim® ($0 kích hoạt)</strong> hoặc <strong>TCP LiveSim® ($139 trừ rút đầu)</strong> → hoàn tất KYC + W-8BEN trên Dashboard Earn2Trade.</li>
+                <li><strong>Đạt điều kiện rút:</strong> Tích đủ <strong>5 ngày lãi ròng tối thiểu</strong> ($150/d cho 50K Access; $200/d cho 100K TCP) + tổng chu kỳ dương ròng.</li>
+                <li><strong>Gửi lệnh &amp; Nhận tiền:</strong> Gửi yêu cầu trước <strong>2:00 PM CT Thứ Sáu</strong> (khoảng 02:00 sáng Thứ 7 VN mùa Hè / 03:00 sáng mùa Đông) → duyệt &amp; thanh toán vào <strong>Thứ Tư tuần sau</strong> qua <strong>RiseWorks / Wise / Wire</strong>.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="prop-table">
+              <thead>
+                <tr>
+                  <th style="width:20%">Cổng rút tiền</th>
+                  <th style="width:16%">Hỗ trợ tại</th>
+                  <th style="width:18%">Phí &amp; Tỷ giá về VN</th>
+                  <th style="width:16%">Tốc độ nhận</th>
+                  <th style="width:30%">Đánh giá cho Trader Việt Nam</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-label">⭐ Wise (USD ACH / Wire)</td>
+                  <td><strong>Bulenox &amp; Earn2Trade</strong></td>
+                  <td class="mono" style="color:var(--kz-green)">Phí siêu thấp (~0.4–0.6%) • Tỷ giá sát Google</td>
+                  <td>1–2 ngày làm việc</td>
+                  <td><strong style="color:var(--kz-green)">KHUYÊN DÙNG #1:</strong> Lấy số Routing/Account USD trên Wise để nhận ACH (Bulenox) hoặc qua Rise (E2T), rồi rút thẳng VND về bank VN trong 5 phút!</td>
+                </tr>
+                <tr>
+                  <td class="col-label">⭐ RiseWorks (Rise)</td>
+                  <td><strong>Earn2Trade</strong> (Chính thức)</td>
+                  <td class="mono" style="color:var(--kz-green)">Miễn phí nhận từ quỹ • Rút bank VN / Crypto</td>
+                  <td>Trong ngày sau khi quỹ duyệt</td>
+                  <td>Cổng chuẩn của Earn2Trade: Tạo tài khoản RiseWorks KYC trùng tên → rút về ngân hàng VN (VND) hoặc sang USDC/USDT cực mượt.</td>
+                </tr>
+                <tr>
+                  <td class="col-label">🏦 Bank Wire (SWIFT)</td>
+                  <td><strong>Bulenox &amp; Earn2Trade</strong></td>
+                  <td class="mono">~$25–$45/lần (phí trung gian + bank nhận)</td>
+                  <td>2–5 ngày làm việc</td>
+                  <td>An toàn cho khoản rút lớn (≥$2,000–$3,000), nhận trực tiếp USD/VND tại Vietcombank, Techcombank, ACB.</td>
+                </tr>
+                <tr>
+                  <td class="col-label">🪙 Crypto (USDT / USDC)</td>
+                  <td>Bulenox <em>(tùy form)</em> &amp; E2T <em>(qua Rise)</em></td>
+                  <td class="mono">Phí mạng ~$1–$5</td>
+                  <td>Vài phút – vài giờ</td>
+                  <td>Nhanh gọn — luôn kiểm tra kỹ danh sách cổng đang bật trên form Payout mới nhất &amp; chọn đúng mạng lưới (TRC20/ERC20/Polygon).</td>
+                </tr>
+                <tr>
+                  <td class="col-label">💳 PayPal</td>
+                  <td><strong>Bulenox</strong></td>
+                  <td class="mono" style="color:var(--kz-rose)">Tỷ giá rút VND thấp (~3–4% chênh lệch)</td>
+                  <td>Nhanh (1 ngày)</td>
+                  <td>Chỉ nên dùng cho khoản nhỏ khi chưa mở kịp Wise/Rise; rút số lớn sẽ thiệt tỷ giá đáng kể.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
