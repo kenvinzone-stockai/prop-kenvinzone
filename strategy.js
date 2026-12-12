@@ -1162,4 +1162,47 @@
   });
 
   selectFirm("ftmo");
+
+  /* ---------- Interactive Live 50K Access Payout Simulator ---------- */
+  const acc50In = el("acc50ProfitIn");
+  const acc50Wave = el("acc50WaveSel");
+  if (acc50In && acc50Wave) {
+    function updateAcc50Sim() {
+      const profit = Math.max(0, Number(acc50In.value) || 0);
+      const cap = Number(acc50Wave.value) || 2000;
+      const req = profit >= 500 ? Math.min(profit, cap) : 0;
+      const gross = req * 0.5;
+      const net = gross * 0.9;
+      const remBalance = 50000 + profit - gross;
+      const lockedFloor = 50100;
+      const bufferLeft = Math.max(0, remBalance - lockedFloor);
+
+      el("acc50OutReq").textContent = fmtUsd(req);
+      el("acc50OutNet").textContent = "+" + fmtUsd(net);
+      el("acc50OutBuf").textContent = fmtUsd(bufferLeft);
+      el("acc50OutBal").textContent = fmtUsd(remBalance);
+
+      const vEl = el("acc50OutVerdict");
+      if (profit < 500) {
+        vEl.innerHTML = `<span style="color:var(--kz-rose);font-weight:800">⛔ Chưa đủ ngưỡng rút tối thiểu $500</span> — cần tối thiểu 5 ngày lãi ≥$150 (≥$750) mới mở cổng rút.`;
+      } else if (bufferLeft < 800) {
+        vEl.innerHTML = `<span style="color:var(--kz-rose);font-weight:800">🔴 CẢNH BÁO RÚT NON DỄ CHÁY!</span> Sau khi rút ${fmtUsd(gross)} gross (${fmtUsd(net)} net), sàn lập tức khóa cứng ở <strong>$50,100</strong> → đệm sống sót chỉ còn <strong>${fmtUsd(bufferLeft)}</strong> (~${Math.floor(bufferLeft / 150)} lệnh SL là cháy TK!). Khuyên cày lên <strong>$2,500</strong> rồi hãy rút!`;
+      } else if (profit > cap + 1500) {
+        const extraWaves = Math.ceil((profit - gross - 1400) / 1250);
+        vEl.innerHTML = `<span style="color:var(--kz-gold);font-weight:800">🔥 KỊCH BẢN ĂN ĐẬM (+${fmtUsd(profit)})!</span> Đợt này rút kịch trần <strong>${fmtUsd(net)} net</strong>, tài khoản vẫn còn đệm siêu khủng <strong>${fmtUsd(bufferLeft)}</strong> trên sàn $50,100! Bạn KHÔNG rút 1 cục 100% được — thay vào đó chỉ cần đánh nhẹ <strong>5 ngày ≥$150/ngày</strong> trong <strong>~${Math.max(1, extraWaves)} đợt tiếp theo</strong> để xả dần $900–$1,125 net mỗi tuần siêu an toàn!`;
+      } else {
+        vEl.innerHTML = `<span style="color:var(--kz-green);font-weight:800">🟢 ĐIỂM VÀNG TỐI ƯU!</span> Rút kịch trần <strong>${fmtUsd(net)} net</strong> về ví Thứ Tư mà vẫn giữ nguyên lớp đệm <strong>${fmtUsd(bufferLeft)}</strong> trên sàn khóa $50,100 (~${Math.floor(bufferLeft / 150)} lệnh SL liên tiếp). Chu kỳ sau chỉ cần cày thêm ${fmtUsd(gross)} là rút tiếp kịch trần!`;
+      }
+    }
+
+    acc50In.addEventListener("input", updateAcc50Sim);
+    acc50Wave.addEventListener("change", updateAcc50Sim);
+    document.querySelectorAll("[data-acc50-p]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        acc50In.value = btn.dataset.acc50P;
+        updateAcc50Sim();
+      });
+    });
+    updateAcc50Sim();
+  }
 })();

@@ -316,8 +316,207 @@
           </table>
         </div>
 
-        <div class="verdict-box">
+        <div class="verdict-box" style="margin-bottom:24px">
           <strong>🏆 Công thức "2 Nhịp Bất Tử" cho cả 2 tài khoản Live:</strong> Tận dụng tối đa việc <strong>đã gỡ Consistency Rule</strong> ở Ngày 1–2 để đánh dứt khoát xây lớp đệm khóa sàn, sau đó ở Ngày 3–5 <strong>bắt buộc hạ 60–70% khối lượng xuống Micros siêu nhỏ</strong> chỉ để lấy đủ dấu tích ngày qualifying (<strong>≥$150</strong> cho 50K Access / <strong>≥$200</strong> cho 100K TCP sau khi trừ phí hoa hồng!). Làm đúng kỷ luật này bạn sẽ <strong>rút tiền ngay trong tuần đầu tiên</strong> mà vẫn giữ nguyên lớp đệm an toàn cho các chu kỳ rút tiếp theo!
+        </div>
+
+        <!-- ==================== VISUAL BLUEPRINT & SIMULATOR: LIVE 50K ACCESS ==================== -->
+        <div class="card" id="live-50k-visual-guide" style="border:1px solid rgba(52,211,153,.35)">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px">
+            <div>
+              <span class="tag tag-green" style="margin-bottom:6px">🗺️ SƠ ĐỒ TRỰC QUAN &amp; MÔ PHỎNG RÚT TIỀN · LIVE 50K ACCESS</span>
+              <h3 style="margin:0;font-size:20px;font-weight:800;color:var(--kz-strong)">Hành Trình Dòng Tiền Live 50K Access: Từ $50,000 → Khóa Sàn $50,100 → Rút Đều $900–$1,125/Tuần</h3>
+            </div>
+            <span class="tag tag-gold">Trần rút: $2,000 (Lần 1–2) → $2,500 (Lần 3+)</span>
+          </div>
+
+          <!-- Visual SVG Journey Diagram -->
+          <div class="table-wrap" style="background:var(--kz-surface2);border-radius:14px;padding:14px;border:1px solid var(--kz-line);margin-bottom:20px">
+            <svg viewBox="0 0 1040 270" width="100%" style="min-width:680px;height:auto;display:block" role="img" aria-label="Sơ đồ dòng tiền và mục tiêu rút tiền Live 50K Access">
+              <defs>
+                <linearGradient id="acc50EqGrad" x1="0" y1="0" x2="1040" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38D5E7"/>
+                  <stop offset="45%" stop-color="#34D399"/>
+                  <stop offset="100%" stop-color="#F3BE62"/>
+                </linearGradient>
+                <linearGradient id="acc50Area" x1="0" y1="30" x2="0" y2="230" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#34D399" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#34D399" stop-opacity="0.01"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Background grid -->
+              <line x1="40" y1="45" x2="1005" y2="45" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4 5"/>
+              <line x1="40" y1="95" x2="1005" y2="95" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4 5"/>
+              <line x1="40" y1="145" x2="1005" y2="145" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4 5"/>
+              <line x1="40" y1="195" x2="1005" y2="195" stroke="rgba(148,163,184,0.15)" stroke-dasharray="4 5"/>
+
+              <!-- Y-axis price labels -->
+              <text x="10" y="49" fill="#94A3B8" font-size="10.5" font-family="JetBrains Mono">$53.5K</text>
+              <text x="10" y="99" fill="#34D399" font-size="10.5" font-family="JetBrains Mono">$52.5K</text>
+              <text x="10" y="149" fill="#F3BE62" font-size="10.5" font-family="JetBrains Mono">$51.5K</text>
+              <text x="10" y="199" fill="#38D5E7" font-size="10.5" font-family="JetBrains Mono">$50.1K</text>
+              <text x="10" y="238" fill="#FB7185" font-size="10.5" font-family="JetBrains Mono">$48.0K</text>
+
+              <!-- Drawdown Floor Line (trails from $48K -> locks permanently at $50,100) -->
+              <path d="M 65 234 L 280 195 L 1005 195" fill="none" stroke="#FB7185" stroke-width="2.4" stroke-dasharray="6 4"/>
+              <rect x="302" y="183" width="235" height="22" rx="6" fill="#0B162C" stroke="#FB7185" stroke-opacity="0.75"/>
+              <text x="419" y="196.5" text-anchor="middle" fill="#FDA4AF" font-size="10.5" font-family="JetBrains Mono" font-weight="700">🔒 KHÓA SÀN VĨNH VIỄN: $50,100</text>
+
+              <!-- Equity Curve + Area -->
+              <path d="M 65 200 L 180 148 L 280 108 L 430 90 L 465 140 L 635 90 L 670 140 L 845 78 L 885 138 L 990 78 L 990 195 L 65 195 Z" fill="url(#acc50Area)"/>
+              <path d="M 65 200 L 180 148 L 280 108 L 430 90 L 465 140 L 635 90 L 670 140 L 845 78 L 885 138 L 990 78" fill="none" stroke="url(#acc50EqGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Node 0: Start -->
+              <circle cx="65" cy="200" r="5" fill="#38D5E7"/>
+              <text x="65" y="220" text-anchor="middle" fill="#E2E8F0" font-size="10" font-family="JetBrains Mono" font-weight="700">START $50K</text>
+
+              <!-- Node 1: Day 1-2 Cushion -->
+              <circle cx="280" cy="108" r="5.5" fill="#34D399"/>
+              <rect x="172" y="54" width="184" height="44" rx="8" fill="#0B162C" stroke="#34D399" stroke-opacity="0.65"/>
+              <text x="264" y="71" text-anchor="middle" fill="#34D399" font-size="10.5" font-family="JetBrains Mono" font-weight="800">NGÀY 1–2: ĐẠT $52,100</text>
+              <text x="264" y="87" text-anchor="middle" fill="#CBD5E1" font-size="10" font-family="Be Vietnam Pro">4–5 MNQ ($150–$200) · Khóa sàn!</text>
+
+              <!-- Node 2: Payout 1 -->
+              <circle cx="430" cy="90" r="6" fill="#F3BE62"/>
+              <rect x="372" y="18" width="182" height="54" rx="8" fill="#0B162C" stroke="#F3BE62" stroke-opacity="0.8"/>
+              <text x="463" y="34" text-anchor="middle" fill="#F3BE62" font-size="10.5" font-family="JetBrains Mono" font-weight="800">💰 RÚT LẦN 1 (5 NGÀY)</text>
+              <text x="463" y="49" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="Be Vietnam Pro">YC $2,000 → Nhận $900 Net</text>
+              <text x="463" y="63" text-anchor="middle" fill="#34D399" font-size="9.5" font-family="JetBrains Mono">Còn đệm ~$1,400 trên $50.1K</text>
+
+              <!-- Node 3: Payout 2 -->
+              <circle cx="635" cy="90" r="6" fill="#F3BE62"/>
+              <rect x="572" y="18" width="176" height="54" rx="8" fill="#0B162C" stroke="#F3BE62" stroke-opacity="0.8"/>
+              <text x="660" y="34" text-anchor="middle" fill="#F3BE62" font-size="10.5" font-family="JetBrains Mono" font-weight="800">💰 RÚT LẦN 2 (5 NGÀY)</text>
+              <text x="660" y="49" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="Be Vietnam Pro">YC $2,000 → Nhận $900 Net</text>
+              <text x="660" y="63" text-anchor="middle" fill="#34D399" font-size="9.5" font-family="JetBrains Mono">Tổng về ví: $1,800 Net</text>
+
+              <!-- Node 4: Payout 3+ -->
+              <circle cx="845" cy="78" r="6.5" fill="#34D399"/>
+              <rect x="768" y="14" width="234" height="56" rx="8" fill="#0B162C" stroke="#34D399" stroke-opacity="0.85"/>
+              <text x="885" y="30" text-anchor="middle" fill="#34D399" font-size="10.5" font-family="JetBrains Mono" font-weight="800">🚀 RÚT LẦN 3+ (MỞ TRẦN $2,500)</text>
+              <text x="885" y="46" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="Be Vietnam Pro">YC $2,500 → Nhận $1,125 Net/đợt</text>
+              <text x="885" y="61" text-anchor="middle" fill="#F3BE62" font-size="9.5" font-family="JetBrains Mono">Đủ điều kiện xét duyệt lên LIVE thật!</text>
+
+              <!-- Buffer drop annotations -->
+              <text x="488" y="156" fill="#94A3B8" font-size="9.5" font-family="JetBrains Mono">-$1K gross</text>
+              <text x="692" y="156" fill="#94A3B8" font-size="9.5" font-family="JetBrains Mono">-$1K gross</text>
+              <text x="905" y="156" fill="#94A3B8" font-size="9.5" font-family="JetBrains Mono">-$1.25K gross</text>
+            </svg>
+          </div>
+
+          <!-- Interactive 50K Access Payout Simulator -->
+          <div class="st-grid-2" style="margin-bottom:20px" id="acc50PayoutSim">
+            <div style="padding:16px;border-radius:14px;background:var(--kz-surface2);border:1px solid var(--kz-line)">
+              <div class="mono" style="font-size:11px;font-weight:800;color:var(--kz-cyan);margin-bottom:8px">🧮 MÔ PHỎNG RÚT TIỀN LIVE 50K ACCESS (THỬ KỊCH BẢN "ĂN ĐẬM")</div>
+              <div class="field" style="margin-bottom:12px">
+                <label for="acc50ProfitIn">Tổng lợi nhuận hiện có trên TK 50K (USD)</label>
+                <input type="number" id="acc50ProfitIn" value="2500" min="500" max="30000" step="100" class="mono" />
+                <div class="st-preset-row">
+                  <button type="button" class="st-preset-btn" data-acc50-p="750">Rút non $750 (Nguy hiểm)</button>
+                  <button type="button" class="st-preset-btn" data-acc50-p="2500">Chuẩn đẹp $2,500 ★</button>
+                  <button type="button" class="st-preset-btn" data-acc50-p="5000">Ăn đậm $5,000</button>
+                  <button type="button" class="st-preset-btn" data-acc50-p="10000">Ăn cực đậm $10,000</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="acc50WaveSel">Đang ở đợt rút thứ mấy?</label>
+                <select id="acc50WaveSel">
+                  <option value="2000">Lần rút 1 hoặc 2 — Trần yêu cầu tối đa $2,000/lần (Net tối đa $900)</option>
+                  <option value="2500">Từ lần rút thứ 3 trở đi — Trần yêu cầu tối đa $2,500/lần (Net tối đa $1,125)</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="padding:16px;border-radius:14px;background:var(--kz-surface2);border:1px solid rgba(52,211,153,.35)">
+              <div class="st-kpi-grid" style="margin-top:0">
+                <div class="meta-tile">
+                  <div class="meta-tile-label">Yêu cầu tối đa (Cap)</div>
+                  <div id="acc50OutReq" class="meta-tile-val mono" style="color:var(--kz-cyan)">$2,000</div>
+                </div>
+                <div class="meta-tile">
+                  <div class="meta-tile-label">Tiền Net về ví (90% × 50%)</div>
+                  <div id="acc50OutNet" class="meta-tile-val mono" style="color:var(--kz-green)">+$900</div>
+                </div>
+                <div class="meta-tile">
+                  <div class="meta-tile-label">Đệm sống sót trên sàn $50,100</div>
+                  <div id="acc50OutBuf" class="meta-tile-val mono" style="color:var(--kz-gold)">$1,400</div>
+                </div>
+                <div class="meta-tile">
+                  <div class="meta-tile-label">Số dư còn lại trên TK</div>
+                  <div id="acc50OutBal" class="meta-tile-val mono">$51,500</div>
+                </div>
+              </div>
+              <div id="acc50OutVerdict" class="st-guard-box" style="margin-top:12px"></div>
+            </div>
+          </div>
+
+          <!-- Wave-by-Wave Target Table -->
+          <div class="table-wrap" style="margin-bottom:20px">
+            <table class="prop-table">
+              <thead>
+                <tr>
+                  <th style="width:16%">Đợt rút</th>
+                  <th style="width:20%">Mục tiêu số dư trước rút</th>
+                  <th style="width:18%">Yêu cầu / Gross (50%)</th>
+                  <th style="width:16%;color:var(--kz-green)">Net về ví (90%)</th>
+                  <th style="width:30%">Đệm còn lại &amp; Chiến thuật nhịp tiếp theo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-label">Đợt 1 (Tuần 1)</td>
+                  <td class="mono"><strong>$52,500</strong> (+$2,500)</td>
+                  <td class="mono">$2,000 / $1,000</td>
+                  <td class="mono" style="color:var(--kz-green);font-weight:800">+$900</td>
+                  <td>Còn <strong>$51,500</strong> → đệm <strong>$1,400</strong> trên sàn khóa $50,100 (9 lệnh SL liên tiếp!).</td>
+                </tr>
+                <tr>
+                  <td class="col-label">Đợt 2 (Tuần 2)</td>
+                  <td class="mono"><strong>$52,500</strong> (cày thêm +$1,000)</td>
+                  <td class="mono">$2,000 / $1,000</td>
+                  <td class="mono" style="color:var(--kz-green);font-weight:800">+$900</td>
+                  <td>Tổng đã thu <strong>$1,800 net</strong> (gấp 11× phí thi $165!). Vẫn giữ nguyên $1,400 đệm.</td>
+                </tr>
+                <tr>
+                  <td class="col-label">Đợt 3 (Tuần 3)</td>
+                  <td class="mono"><strong>$52,750</strong> (cày thêm +$1,250)</td>
+                  <td class="mono">$2,500 / $1,250</td>
+                  <td class="mono" style="color:var(--kz-green);font-weight:800">+$1,125</td>
+                  <td>Mở trần $2,500! Tổng thu <strong>$2,925 net</strong> → <strong>Đủ điều kiện xét duyệt lên LIVE thật!</strong></td>
+                </tr>
+                <tr>
+                  <td class="col-label">Đợt 4+ (Đều đặn)</td>
+                  <td class="mono"><strong>$52,750+</strong> (thêm +$1,250/đợt)</td>
+                  <td class="mono">$2,500 / $1,250</td>
+                  <td class="mono" style="color:var(--kz-green);font-weight:800">+$1,125/đợt</td>
+                  <td>Tiếp tục rút đều $1,125/tuần trên LiveSim hoặc chuyển Live (nhớ rút gọn lãi ảo trước khi chuyển!).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 3 Critical Q&A Cards Answering the User's Exact Questions -->
+          <div class="st-rules-strip" style="margin-bottom:0">
+            <div class="meta-tile" style="padding:16px;border-top:3px solid var(--kz-gold)">
+              <div class="mono" style="font-size:11px;font-weight:800;color:var(--kz-gold);margin-bottom:6px">❓ HỎI 1: ĂN ĐẬM 1 NGÀY CÓ BỊ GIỚI HẠN RÚT?</div>
+              <div style="font-size:13px;color:var(--kz-text2);line-height:1.55">
+                <strong>CÓ!</strong> Trên 50K Access LiveSim®, mỗi đợt chỉ được yêu cầu tối đa <strong>$2,000</strong> (Lần 1–2 → <strong>$900 net</strong>) và <strong>$2,500</strong> (Lần 3+ → <strong>$1,125 net</strong>). Nếu 1 ngày ăn đậm lên +$8,000, phần dư nằm lại trong TK làm đệm siêu dày — các tuần sau bạn chỉ cần đánh <strong>5 ngày lãi nhẹ ≥$150</strong> là rút đều $900–$1,125/tuần như "lương cứng"!
+              </div>
+            </div>
+            <div class="meta-tile" style="padding:16px;border-top:3px solid var(--kz-rose)">
+              <div class="mono" style="font-size:11px;font-weight:800;color:var(--kz-rose);margin-bottom:6px">❓ HỎI 2: RÚT 100% RỒI CHẤP NHẬN CHÁY TK ĐƯỢC KHÔNG?</div>
+              <div style="font-size:13px;color:var(--kz-text2);line-height:1.55">
+                <strong>KHÔNG ĐƯỢC!</strong> Access khóa chặt 2 tầng: (1) Trần yêu cầu mỗi lần ($2,000 / $2,500) và (2) <strong>Luật 50% Gross</strong> (50% bắt buộc ở lại trong TK). Nếu bạn tự đóng TK hoặc chuyển sang Live, <strong>lợi nhuận ảo còn dư trên LiveSim® sẽ KHÔNG được thanh toán thêm</strong>. Vì vậy đánh giữ đệm &amp; rút đều mỗi tuần luôn tối ưu nhất!
+              </div>
+            </div>
+            <div class="meta-tile" style="padding:16px;border-top:3px solid var(--kz-green)">
+              <div class="mono" style="font-size:11px;font-weight:800;color:var(--kz-green);margin-bottom:6px">❓ HỎI 3: RÚT ĐẾN KHI NÀO MỚI HẾT?</div>
+              <div style="font-size:13px;color:var(--kz-text2);line-height:1.55">
+                Khác với GAU ($5K) hay TCP100 ($6K), <strong>Access LiveSim® KHÔNG có trần tổng cứng</strong> cắt ngang tài khoản! Sau <strong>3 lần rút thành công</strong>, bạn đủ điều kiện được xét duyệt chuyển sang <strong>tài khoản Live (tiền thật)</strong>. <em>Mẹo:</em> Trước khi đồng ý chuyển Live, hãy tận dụng các chu kỳ 5 ngày nhẹ để rút gọn phần lãi ảo đã tích lũy trên LiveSim®!
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
