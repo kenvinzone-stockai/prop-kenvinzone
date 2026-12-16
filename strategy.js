@@ -1330,14 +1330,526 @@
         "System cap 12 Minis / 120 Micros — sticking to 9–10 Micros.",
         "Factored in commissions so net realized day stays safely under $2,700."
       ]
+    },
+
+    bx_mom100_live: {
+      id: "bx_mom100_live",
+      firm: "bulenox",
+      market: "futures",
+      accent: "#38D5E7",
+      tagClass: "tag-cyan",
+      name: "💰 LIVE / Master — Bulenox Momentum $100K (Rút Same-Day & Copy 5 TK)",
+      shortName: "💰 Live 100K Master ★",
+      badge: "MASTER $100K · CONSISTENCY 35% · SAFETY RESERVE $3,100 · COPY 5 TK",
+      badgeEn: "MASTER $100K · 35% CONSISTENCY · $3,100 SAFETY RESERVE · COPY 5 ACCTS",
+      balance: 100000,
+      target: 4850,
+      targetStep2: 0,
+      dailyLimit: 2500,
+      maxLoss: 3000,
+      ddType: "EOD $3,000 (Opt 2) / Intraday $3,000 (Opt 1) → Khóa sàn vĩnh viễn ở $100,100 khi vượt $103,100",
+      ddTypeEn: "$3,000 EOD (Opt 2) / Intraday (Opt 1) → Locks permanently at $100,100 once past $103,100",
+      consistency: 0.35,
+      consistencyLabel: "Momentum Master: 35% Consistency (ngày lãi lớn nhất ≤ 35% tổng lãi chu kỳ) • Tối thiểu 5 ngày lãi chuẩn",
+      consistencyLabelEn: "Momentum Master: 35% Consistency (best day ≤ 35% of cycle profit) • Min 5 qualifying winning days",
+      newsRule: "Được đánh tin tức bình thường • ĐƯỢC phép Copy Trade tối đa 5 TK Master $100K (Rithmic)",
+      newsRuleEn: "News allowed • Copy Trading ALLOWED across up to 5 Master $100K accounts (Rithmic)",
+      resetClock: "Xử lý rút Same-Day • 100% cho $10K đầu (sau đó 90/10) • Đóng phẳng trước 3:59 PM CT",
+      resetClockEn: "Same-Day payout processing • 100% of first $10K (90/10 after) • Flat by 3:59 PM CT",
+      defaultRiskPct: 0.25,
+      safeRiskPct: 0.15,
+      stdRiskPct: 0.25,
+      aggRiskPct: 0.35,
+      personalDailyPct: 0.75,
+      dailyProfitCap: 1695,
+      recommendedProfitCap: 1300,
+      defenseTriggerLoss: -1200,
+      finishTriggerProfit: 3100,
+      maxMinis: 8,
+      maxMicros: 80,
+      instruments: [
+        { id: "MNQ", label: "MNQ — Micro Nasdaq-100 ($2/pt • $0.50/tick)", ptVal: 2, defaultSl: 20, micro: null },
+        { id: "NQ", label: "NQ — E-mini Nasdaq-100 ($20/pt • $5/tick)", ptVal: 20, defaultSl: 15, micro: "MNQ" },
+        { id: "MES", label: "MES — Micro S&P 500 ($5/pt • $1.25/tick)", ptVal: 5, defaultSl: 10, micro: null },
+        { id: "ES", label: "ES — E-mini S&P 500 ($50/pt • $12.50/tick)", ptVal: 50, defaultSl: 7, micro: "MES" },
+        { id: "MGC", label: "MGC — Micro Gold ($10/pt • $1/tick)", ptVal: 10, defaultSl: 4, micro: null },
+        { id: "GC", label: "GC — Gold Futures ($100/pt • $10/tick)", ptVal: 100, defaultSl: 3.5, micro: "MGC" }
+      ],
+      roadmap: [
+        { step: "Pha 1 (Xây Safety Reserve $3,100 & Khóa sàn $100,100): Rải 3 phiên × +$1,100", detail: "Đi chuẩn 0.25% ($250/lệnh = 6–7 MNQ / MGC), khóa lãi cứng ở +$1,100 đến +$1,300/ngày để không vỡ Consistency 35% và cán mốc $103,100 an toàn." },
+        { step: "Pha 2 (Đủ 5 ngày lãi & Đạt +$4,850 để rút trọn trần $1,750)", detail: "Trần 3 lần rút đầu của Master $100K là $1,750/lần và sau rút số dư giữ ≥ $103,100. Đẩy lên +$4,850 → rút trọn $1,750 (100% trong $10K đầu!) vẫn còn nguyên đệm $3,100." },
+        { step: "Pha 3 (Từ lần rút thứ 4): GỠ TRẦN $1,750 & Lặp nhịp 90/10", detail: "Sau 3 đợt đầu ($5,250, vẫn hưởng 100%), từ lần thứ 4 gỡ trần rút! Giữ risk $250/lệnh và Self-DLL -$750/ngày." },
+        { step: "Pha 4 (Copy Trade 3–5 TK Master $100K trên Rithmic)", detail: "3 TK Master $100K × $1,750 = $5,250/đợt rút (Same-Day), 5 TK = $8,750/đợt mà không cần nhồi size." }
+      ],
+      roadmapEn: [
+        { step: "Phase 1 (Build $3,100 Safety Reserve & Lock $100,100): 3 Sessions × +$1,100", detail: "Risk 0.25% ($250/trade = 6–7 MNQ/MGC), hard-lock daily profit at +$1,100–$1,300 to stay safely under 35% Consistency." },
+        { step: "Phase 2 (5 Qualifying Days & +$4,850 for Full $1,750 Cap)", detail: "First 3 payouts cap at $1,750 while keeping $103,100 Safety Reserve intact. Reach +$4,850 to claim full $1,750 (100% of first $10K!)." },
+        { step: "Phase 3 (Payout #4+): Caps Lifted & Steady 90/10 Cashflow", detail: "Payout #4+ removes the $1,750 cap. Maintain $250/trade risk and -$750 personal daily stop." },
+        { step: "Phase 4 (Copy Trade 3–5 Master $100K Accounts on Rithmic)", detail: "3 accounts × $1,750 = $5,250/wave (Same-Day) without over-leveraging one account." }
+      ],
+      rulesChecklist: [
+        "Kiểm tra ngày lãi lớn nhất ≤ 35% tổng lãi chu kỳ (khóa cứng +$1,300/ngày).",
+        "Số dư sau rút vẫn ≥ $103,100 Safety Reserve (trần 3 lần đầu $1,750; từ lần 4 gỡ trần).",
+        "Cài Self-DLL -$750/ngày (chưa tới 30% Soft DLL -$2,500) và đóng phẳng trước 3:50 PM CT.",
+        "Nếu là Master Option 1 (Intraday Trailing): chốt TP cứng 1.5–2R cho đến khi vượt $103,100!"
+      ],
+      rulesChecklistEn: [
+        "Best single day ≤ 35% of cycle profit (hard-lock +$1,300/day).",
+        "Post-withdrawal balance stays ≥ $103,100 Safety Reserve ($1,750 cap on first 3 payouts).",
+        "Personal Daily Stop -$750 armed (inside -$2,500 Soft DLL) and flattening before 3:50 PM CT.",
+        "If Option 1 Master: strictly take hard 1.5R–2R TPs until past $103,100!"
+      ]
+    },
+
+    bx_mom50_live: {
+      id: "bx_mom50_live",
+      firm: "bulenox",
+      market: "futures",
+      accent: "#38D5E7",
+      tagClass: "tag-cyan",
+      name: "💰 LIVE / Master — Bulenox Momentum $50K (100% $10K Đầu · Copy 5 TK)",
+      shortName: "💰 Live 50K Master ★",
+      badge: "MASTER $50K · CONSISTENCY 35% · SAFETY RESERVE $2,600 · COPY 5 TK",
+      badgeEn: "MASTER $50K · 35% CONSISTENCY · $2,600 SAFETY RESERVE · COPY 5 ACCTS",
+      balance: 50000,
+      target: 4100,
+      targetStep2: 0,
+      dailyLimit: 1200,
+      maxLoss: 2000,
+      ddType: "EOD $2,000 (Opt 2) / Intraday $2,000 (Opt 1) → Khóa sàn vĩnh viễn ở $50,100 khi vượt $52,600",
+      ddTypeEn: "$2,000 EOD (Opt 2) / Intraday (Opt 1) → Locks permanently at $50,100 once past $52,600",
+      consistency: 0.35,
+      consistencyLabel: "Momentum Master: 35% Consistency (ngày lãi lớn nhất ≤ 35% tổng lãi chu kỳ) • Đạt $53K mở cổng rút",
+      consistencyLabelEn: "Momentum Master: 35% Consistency (best day ≤ 35% of cycle profit) • $53K opens payout gate",
+      newsRule: "Được đánh tin tức bình thường • ĐƯỢC phép Copy Trade tối đa 5 TK Master $50K (Rithmic)",
+      newsRuleEn: "News allowed • Copy Trading ALLOWED across up to 5 Master $50K accounts (Rithmic)",
+      resetClock: "Xử lý rút Same-Day • 100% cho $10K đầu (sau đó 90/10) • Đóng phẳng trước 3:59 PM CT",
+      resetClockEn: "Same-Day payout processing • 100% of first $10K (90/10 after) • Flat by 3:59 PM CT",
+      defaultRiskPct: 0.3,
+      safeRiskPct: 0.15,
+      stdRiskPct: 0.3,
+      aggRiskPct: 0.4,
+      personalDailyPct: 0.9,
+      dailyProfitCap: 1435,
+      recommendedProfitCap: 1100,
+      defenseTriggerLoss: -800,
+      finishTriggerProfit: 3000,
+      maxMinis: 4,
+      maxMicros: 40,
+      instruments: [
+        { id: "MNQ", label: "MNQ — Micro Nasdaq-100 ($2/pt • $0.50/tick)", ptVal: 2, defaultSl: 18, micro: null },
+        { id: "MES", label: "MES — Micro S&P 500 ($5/pt • $1.25/tick)", ptVal: 5, defaultSl: 9, micro: null },
+        { id: "MGC", label: "MGC — Micro Gold ($10/pt • $1/tick)", ptVal: 10, defaultSl: 3.5, micro: null },
+        { id: "NQ", label: "NQ — E-mini Nasdaq-100 ($20/pt • $5/tick)", ptVal: 20, defaultSl: 10, micro: "MNQ" }
+      ],
+      roadmap: [
+        { step: "Pha 1 (Vượt $52,600 khóa sàn $50,100 & Chạm $53,000 mở cổng rút): 3 phiên × +$1,000", detail: "Đi chuẩn 0.3% ($150/lệnh = 4–5 MNQ / MGC), khóa lãi +$1,000 đến +$1,100/ngày để không vỡ Consistency 35%." },
+        { step: "Pha 2 (Đẩy đệm lên +$3,500 đến +$4,100 trước khi rút Đợt 1 $1,500)", detail: "Rút Đợt 1 tối đa $1,500 (100% về túi!). Giữ lại ít nhất $1,900–$2,600 buffer trên sàn khóa $50,100 để đánh cực nhẹ đầu ở Đợt 2." },
+        { step: "Pha 3 (Lộ trình trần rút tăng dần): Đợt 1 $1.5K → Đợt 2 $2K → Đợt 3 $2.5K → Đợt 4+ $3K+", detail: "Cả 3–4 đợt đầu đều nằm gọn trong hạn mức 100% cho $10K đầu tiên, xử lý rút Same-Day cực nhanh!" },
+        { step: "Pha 4 (Copy Trade 3–5 TK Master $50K trên Rithmic)", detail: "5 TK Master $50K chạy đồng bộ: Đợt 1 = $7,500, Đợt 2 = $10,000, Đợt 3 = $12,500 — dùng Simulator bên dưới để tính chính xác từng đợt!" }
+      ],
+      roadmapEn: [
+        { step: "Phase 1 (Clear $52,600 Floor Lock & $53,000 Payout Gate): 3 Sessions × +$1,000", detail: "Risk 0.3% ($150/trade = 4–5 MNQ/MGC), lock daily profit at +$1,000–$1,100 under 35% Consistency." },
+        { step: "Phase 2 (Build to +$3,500–$4,100 Before 1st $1,500 Payout)", detail: "1st payout caps at $1,500 (100% yours!) while preserving $1,900–$2,600 cushion above $50,100." },
+        { step: "Phase 3 (Scaling Caps): Wave 1 $1.5K → Wave 2 $2K → Wave 3 $2.5K → Wave 4+ $3K+", detail: "Early waves sit inside your 100% first-$10K tier with Same-Day processing!" },
+        { step: "Phase 4 (Copy Trade 3–5 Master $50K Accounts on Rithmic)", detail: "5 synced Master $50K accounts = $7,500–$12,500 per wave — test exact numbers in the Simulator below!" }
+      ],
+      rulesChecklist: [
+        "Ngày lãi lớn nhất ≤ 35% tổng lãi chu kỳ (khóa cứng +$1,100/ngày).",
+        "Đạt tối thiểu $53,000 (+$3,000) mới mở cổng rút và giữ đệm ≥ $1,800 sau rút trên sàn $50,100.",
+        "Cài Self-DLL -$450/ngày (chưa tới 40% Soft DLL -$1,200) và đóng phẳng trước 3:50 PM CT.",
+        "Nếu là Master Option 1 (Intraday): chốt Hard TP 1.5–2R cho tới khi vượt $52,600!"
+      ],
+      rulesChecklistEn: [
+        "Best day ≤ 35% of cycle profit (hard-lock +$1,100/day).",
+        "Crossed $53,000 payout gate and keeping ≥ $1,800 post-payout buffer above $50,100.",
+        "Personal Daily Stop -$450 armed (inside -$1,200 Soft DLL) and flattening before 3:50 PM CT.",
+        "If Option 1 Master: take hard 1.5R–2R TPs until past $52,600!"
+      ]
+    },
+
+    bx_mom25_live: {
+      id: "bx_mom25_live",
+      firm: "bulenox",
+      market: "futures",
+      accent: "#38D5E7",
+      tagClass: "tag-cyan",
+      name: "💰 LIVE / Master — Bulenox Momentum $25K (Luyện Tay & Copy 5 TK)",
+      shortName: "💰 Live 25K Master",
+      badge: "MASTER $25K · CONSISTENCY 35% · SAFETY RESERVE $1,600 · COPY 5 TK",
+      badgeEn: "MASTER $25K · 35% CONSISTENCY · $1,600 SAFETY RESERVE · COPY 5 ACCTS",
+      balance: 25000,
+      target: 2600,
+      targetStep2: 0,
+      dailyLimit: 600,
+      maxLoss: 1000,
+      ddType: "EOD $1,000 (Opt 2) → Khóa sàn vĩnh viễn ở $25,100 khi vượt Safety Reserve $26,600",
+      ddTypeEn: "$1,000 EOD (Opt 2) → Locks permanently at $25,100 once past $26,600 Safety Reserve",
+      consistency: 0.35,
+      consistencyLabel: "Momentum Master: 35% Consistency (ngày lãi lớn nhất ≤ 35% tổng lãi) • Tối thiểu rút $1,000",
+      consistencyLabelEn: "Momentum Master: 35% Consistency (best day ≤ 35% total profit) • $1,000 min payout",
+      newsRule: "Được đánh tin tức • ĐƯỢC phép Copy Trade tối đa 5 TK Master $25K (Rithmic)",
+      newsRuleEn: "News allowed • Copy Trading ALLOWED across up to 5 Master $25K accounts (Rithmic)",
+      resetClock: "Xử lý rút Same-Day • 100% cho $10K đầu • Đóng phẳng trước 3:59 PM CT",
+      resetClockEn: "Same-Day payout • 100% of first $10K • Flat by 3:59 PM CT",
+      defaultRiskPct: 0.3,
+      safeRiskPct: 0.2,
+      stdRiskPct: 0.3,
+      aggRiskPct: 0.4,
+      personalDailyPct: 0.9,
+      dailyProfitCap: 910,
+      recommendedProfitCap: 700,
+      defenseTriggerLoss: -400,
+      finishTriggerProfit: 1600,
+      maxMinis: 2,
+      maxMicros: 20,
+      instruments: [
+        { id: "MNQ", label: "MNQ — Micro Nasdaq-100 ($2/pt • $0.50/tick)", ptVal: 2, defaultSl: 15, micro: null },
+        { id: "MES", label: "MES — Micro S&P 500 ($5/pt • $1.25/tick)", ptVal: 5, defaultSl: 8, micro: null },
+        { id: "MGC", label: "MGC — Micro Gold ($10/pt • $1/tick)", ptVal: 10, defaultSl: 3, micro: null }
+      ],
+      roadmap: [
+        { step: "Xây Safety Reserve $1,600 khóa sàn $25,100: 3 phiên × +$550", detail: "Đi 2–3 Micros ($75/lệnh = 0.3%), Self-DLL -$225/ngày (chưa tới 40% Soft DLL -$600). Tuyệt đối không đánh Mini trên TK $25K." },
+        { step: "Đạt +$2,600 để rút gọn $1,000 (100% về túi!) vẫn còn nguyên $1,600 đệm", detail: "Trần 3 đợt rút đầu của $25K là $1,000/lần; từ đợt 4 gỡ trần. Rút 5 TK Copy = $5,000/đợt với vốn mua siêu rẻ!" }
+      ],
+      roadmapEn: [
+        { step: "Build $1,600 Safety Reserve to Lock $25,100: 3 Sessions × +$550", detail: "Trade 2–3 Micros ($75/trade = 0.3%), Personal Stop -$225/day. Never touch Minis on a $25K account." },
+        { step: "Reach +$2,600 to Withdraw $1,000 (100% Split) with Full $1,600 Buffer", detail: "First 3 payouts cap at $1,000; uncapped from payout #4. 5 copied accounts = $5,000/wave!" }
+      ],
+      rulesChecklist: [
+        "Chỉ đánh 2–3 Micros (MNQ/MES/MGC), tuyệt đối KHÔNG đi Mini trên $25K.",
+        "Giữ ngày lãi lớn nhất ≤ 35% (khóa cứng +$700/ngày) và Self-DLL -$225/ngày.",
+        "Giữ số dư sau rút ≥ $26,600 (Safety Reserve) và đóng phẳng trước 3:50 PM CT."
+      ],
+      rulesChecklistEn: [
+        "Strictly 2–3 Micros only — never trade Minis on $25K.",
+        "Best day ≤ 35% (lock +$700/day) and Personal Stop -$225/day.",
+        "Keep post-payout balance ≥ $26,600 Safety Reserve and flatten by 3:50 PM CT."
+      ]
+    },
+
+    bx_mom100_opt1: {
+      id: "bx_mom100_opt1",
+      firm: "bulenox",
+      market: "futures",
+      accent: "#F3BE62",
+      tagClass: "tag-gold",
+      name: "Bulenox Momentum $100K (Option 1 Intraday Trailing · $0 Kích hoạt)",
+      shortName: "Momentum $100K · Opt 1",
+      badge: "BULENOX MOMENTUM $100K · OPT 1 INTRADAY · 11 MINIS · KHÔNG DLL",
+      badgeEn: "BULENOX MOMENTUM $100K · OPT 1 INTRADAY · 11 MINIS · NO DLL",
+      balance: 100000,
+      target: 6000,
+      targetStep2: 0,
+      dailyLimit: 0,
+      maxLoss: 3000,
+      ddType: "Intraday Trailing $3,000 (kéo theo lãi ảo real-time • Master khóa ở $100,100)",
+      ddTypeEn: "$3,000 Real-Time Intraday Trailing (tracks open equity highs • Master locks at $100,100)",
+      consistency: 0,
+      consistencyLabel: "Vòng thi: Không giới hạn (30 ngày lịch) • Master Payout: 35% Consistency",
+      consistencyLabelEn: "Eval: None (30 calendar days) • Master Payout: 35% Consistency",
+      newsRule: "Cho phép đánh tin • CẢNH BÁO: Quét râu tin kéo lãi ảo sẽ kéo sàn Intraday Trailing lên vĩnh viễn!",
+      newsRuleEn: "News allowed • WARNING: News spikes raising open profit permanently pull up your Intraday Trailing floor!",
+      resetClock: "Đóng toàn bộ lệnh & hủy lệnh chờ trước 3:59 PM CT",
+      resetClockEn: "Flat all positions & cancel orders by 3:59 PM CT",
+      defaultRiskPct: 0.25,
+      safeRiskPct: 0.2,
+      stdRiskPct: 0.25,
+      aggRiskPct: 0.35,
+      personalDailyPct: 0.75,
+      dailyProfitCap: 0,
+      recommendedProfitCap: 1800,
+      defenseTriggerLoss: -1000,
+      finishTriggerProfit: 4500,
+      maxMinis: 11,
+      maxMicros: 110,
+      instruments: [
+        { id: "MNQ", label: "MNQ — Micro Nasdaq-100 ($2/pt • $0.50/tick)", ptVal: 2, defaultSl: 18, micro: null },
+        { id: "NQ", label: "NQ — E-mini Nasdaq-100 ($20/pt • $5/tick)", ptVal: 20, defaultSl: 14, micro: "MNQ" },
+        { id: "MES", label: "MES — Micro S&P 500 ($5/pt • $1.25/tick)", ptVal: 5, defaultSl: 9, micro: null },
+        { id: "MGC", label: "MGC — Micro Gold ($10/pt • $1/tick)", ptVal: 10, defaultSl: 3.5, micro: null }
+      ],
+      roadmap: [
+        { step: "Kỷ luật sinh tử Option 1 ($100K): Hard TP 1.5R–2R, CẤM gồng lãi ảo quay đầu!", detail: "Intraday Trailing $3,000 kéo theo đỉnh lãi ảo real-time. Đi 0.25% ($250/lệnh = 6–7 MNQ/MGC), đặt sẵn Limit TP +$400 đến +$500 ngay khi khớp lệnh." },
+        { step: "4 phiên × +$1,500 = +$6,000 pass gọn trong 30 ngày ($0 kích hoạt Master)", detail: "Cài Self-DLL -$750/ngày, khóa lãi +$1,800/ngày. Đỗ xong chuyển sang tab '💰 Live 100K Master ★'!" }
+      ],
+      roadmapEn: [
+        { step: "Option 1 Iron Rule ($100K): Hard 1.5R–2R TPs Only — Never Round-Trip Open Profit!", detail: "Real-Time Intraday Trailing $3,000 rises with unrealized highs. Risk $250/trade with pre-attached Limit TPs (+$400–$500)." },
+        { step: "4 Sessions × +$1,500 = +$6,000 Pass ($0 Activation)", detail: "Self-DLL -$750/day, lock +$1,800/day. Once funded, switch to '💰 Live 100K Master ★'." }
+      ],
+      rulesChecklist: [
+        "ĐÃ ĐẶT SẴN Hard Limit TP (1.5R–2R) ngay khi khớp lệnh để bảo vệ sàn Intraday Trailing $3,000!",
+        "KHÔNG giữ lệnh qua tin đỏ mạnh (CPI/NFP/FOMC) để tránh bẫy quét râu lãi ảo.",
+        "Cài Self-DLL -$750/ngày và đóng phẳng trước 3:50 PM CT."
+      ],
+      rulesChecklistEn: [
+        "Hard Limit TP (1.5R–2R) pre-attached on entry to protect $3,000 Intraday Trailing!",
+        "Flat during Tier-1 news spikes to avoid unrealized wick traps.",
+        "Personal Stop -$750/day armed and flattening by 3:50 PM CT."
+      ]
+    },
+
+    e2t_acc100k_live: {
+      id: "e2t_acc100k_live",
+      firm: "earn2trade",
+      market: "futures",
+      accent: "#34D399",
+      tagClass: "tag-green",
+      name: "💰 LIVE / LiveSim® — Earn2Trade 100K Access (Khóa Sàn $100,100 & Rút 90/10)",
+      shortName: "💰 Live 100K Access ★",
+      badge: "FUNDED ACCESS $100K · GỠ CONSISTENCY 40% · KHÔNG DLL · CHIA 90/10",
+      badgeEn: "FUNDED ACCESS $100K · NO 40% RULE · NO DLL · 90/10 SPLIT",
+      balance: 100000,
+      target: 4000,
+      targetStep2: 0,
+      dailyLimit: 0,
+      maxLoss: 3000,
+      ddType: "EOD $3,000 → Khóa vĩnh viễn tại $100,100 khi đạt $103,100 hoặc khi rút lần 1",
+      ddTypeEn: "$3,000 EOD → Locks permanently at $100,100 at $103,100 or upon 1st payout",
+      consistency: 0,
+      consistencyLabel: "GỠ BỎ 40% Consistency! Chỉ cần 5 ngày lãi ròng ≥ $200/ngày mỗi chu kỳ rút",
+      consistencyLabelEn: "40% Consistency REMOVED! Only 5 winning days ≥ $200/day per payout cycle",
+      newsRule: "Được đánh tin tức • Không có Hard DLL (nhưng lỗ mở chạm sàn $97K / $100.1K vẫn rớt ngay!)",
+      newsRuleEn: "News allowed • No Hard DLL (open loss hitting $97K / $100.1K floor still breaches!)",
+      resetClock: "Gửi rút trước 2:00 PM CT Thứ Sáu → Tiền về Thứ Tư • Đóng phẳng trước 3:50 PM CT",
+      resetClockEn: "Request by Fri 2:00 PM CT → Paid Wednesday • Flat by 3:50 PM CT",
+      defaultRiskPct: 0.3,
+      safeRiskPct: 0.15,
+      stdRiskPct: 0.3,
+      aggRiskPct: 0.4,
+      personalDailyPct: 0.8,
+      dailyProfitCap: 0,
+      recommendedProfitCap: 1500,
+      defenseTriggerLoss: -1100,
+      finishTriggerProfit: 3100,
+      maxMinis: 8,
+      maxMicros: 80,
+      instruments: [
+        { id: "MNQ", label: "MNQ — Micro Nasdaq-100 ($2/pt • $0.50/tick)", ptVal: 2, defaultSl: 20, micro: null },
+        { id: "MES", label: "MES — Micro S&P 500 ($5/pt • $1.25/tick)", ptVal: 5, defaultSl: 10, micro: null },
+        { id: "MGC", label: "MGC — Micro Gold ($10/pt • $1/tick)", ptVal: 10, defaultSl: 4, micro: null },
+        { id: "NQ", label: "NQ — E-mini Nasdaq-100 ($20/pt • $5/tick)", ptVal: 20, defaultSl: 15, micro: "MNQ" },
+        { id: "GC", label: "GC — Gold Futures ($100/pt • $10/tick)", ptVal: 100, defaultSl: 3.5, micro: "MGC" }
+      ],
+      roadmap: [
+        { step: "Ngày 1–2 (Xây đệm nhanh & Khóa sàn $100,100): Đẩy lãi lên +$3,100", detail: "Hết luật 40% Consistency & không có Hard DLL! Đi chuẩn $300/lệnh (7–8 MNQ/MGC), săn 2 phiên đẹp lên +$3,100 để KHÓA VĨNH VIỄN sàn ở $100,100." },
+        { step: "Ngày 3–5 (Hạ nhỏ tích đủ 5 ngày ≥ $200): 2–3 Micros chốt +$240 nghỉ!", detail: "Khi đã khóa sàn $100,100 với đệm $3,000, hạ ngay về 2–3 Micros (risk $100–$150/lệnh), mỗi ngày ăn đúng +$230–$260 (sau phí) rồi KHÓA NỀN TẢNG." },
+        { step: "Chốt rút Lần 1 (Thứ Sáu < 2PM CT): Yêu cầu $3,000 → Nhận $1,350 Net + Còn ~$2,400 đệm!", detail: "Tại +$4,000 → gửi rút $3,000 (50% thành gross $1,500 × 90% = $1,350 net về ví Thứ Tư; 50% ở lại TK) giữ nguyên ~$2,400 buffer trên sàn khóa $100,100!" }
+      ],
+      roadmapEn: [
+        { step: "Days 1–2 (Build Cushion & Lock $100,100 Floor): Push to +$3,100", detail: "40% Consistency is GONE & No Hard DLL! Risk $300/trade across 2 clean sessions to cross $103,100 and lock the $100,100 floor." },
+        { step: "Days 3–5 (Micro-Harvest Final 3 Days ≥ $200): 2–3 Micros, Lock +$240 & Stop!", detail: "Drop to 2–3 Micros ($100–$150 risk), bank +$230–$260 net after commissions, and lock the platform." },
+        { step: "1st Withdrawal (Fri < 2PM CT): Request $3,000 → $1,350 Net + ~$2,400 Buffer Left!", detail: "At +$4,000, request $3,000 → $1,500 gross × 90% = $1,350 net paid Wednesday while keeping ~$2,400 cushion above $100,100!" }
+      ],
+      rulesChecklist: [
+        "Đang ở Ngày 3–5 gom đủ 5 ngày ≥$200? ĐÃ HẠ về 2–3 Micros và trừ đủ phí hoa hồng chưa?",
+        "Cài Auto-Lock Self-DLL -$800/ngày (bảo vệ sàn EOD $3,000).",
+        "Không rút non khi đệm sau rút còn dưới $1,800 — luôn giữ đệm ≥ $2,000 trên sàn $100,100!",
+        "Gửi rút trước 2:00 PM CT Thứ Sáu • Đóng phẳng trước 3:40 PM CT • CẤM Trade Copier."
+      ],
+      rulesChecklistEn: [
+        "If on Days 3–5 harvesting ≥$200 days: dropped to 2–3 Micros and verified net after commissions.",
+        "Platform Self-DLL -$800/day armed to protect $3,000 EOD.",
+        "Never withdraw if remaining buffer above $100,100 drops below $1,800!",
+        "Submit payout before Fri 2:00 PM CT • Flatten by 3:40 PM CT • ZERO Trade Copiers."
+      ]
+    },
+
+    e2t_acc25k_live: {
+      id: "e2t_acc25k_live",
+      firm: "earn2trade",
+      market: "futures",
+      accent: "#34D399",
+      tagClass: "tag-green",
+      name: "💰 LIVE / LiveSim® — Earn2Trade 25K Access (Khóa Sàn $25,100 & Rút 90/10)",
+      shortName: "💰 Live 25K Access",
+      badge: "FUNDED ACCESS $25K · GỠ CONSISTENCY 40% · KHÔNG DLL · CHIA 90/10",
+      badgeEn: "FUNDED ACCESS $25K · NO 40% RULE · NO DLL · 90/10 SPLIT",
+      balance: 25000,
+      target: 1400,
+      targetStep2: 0,
+      dailyLimit: 0,
+      maxLoss: 1000,
+      ddType: "EOD $1,000 → Khóa vĩnh viễn tại $25,100 khi đạt $26,100 hoặc khi rút lần 1",
+      ddTypeEn: "$1,000 EOD → Locks permanently at $25,100 at $26,100 or upon 1st payout",
+      consistency: 0,
+      consistencyLabel: "GỠ BỎ 40% Consistency! Chỉ cần 5 ngày lãi ròng ≥ $100/ngày mỗi chu kỳ rút",
+      consistencyLabelEn: "40% Consistency REMOVED! Only 5 winning days ≥ $100/day per payout cycle",
+      newsRule: "Được đánh tin tức • Không có Hard DLL (lỗ mở chạm sàn $24K/$25.1K vẫn rớt ngay!)",
+      newsRuleEn: "News allowed • No Hard DLL (open loss hitting $24K/$25.1K floor still breaches!)",
+      resetClock: "Gửi rút trước 2:00 PM CT Thứ Sáu → Tiền về Thứ Tư • Đóng phẳng trước 3:50 PM CT",
+      resetClockEn: "Request by Fri 2:00 PM CT → Paid Wednesday • Flat by 3:50 PM CT",
+      defaultRiskPct: 0.3,
+      safeRiskPct: 0.2,
+      stdRiskPct: 0.3,
+      aggRiskPct: 0.4,
+      personalDailyPct: 0.9,
+      dailyProfitCap: 0,
+      recommendedProfitCap: 500,
+      defenseTriggerLoss: -400,
+      finishTriggerProfit: 1100,
+      maxMinis: 2,
+      maxMicros: 20,
+      instruments: [
+        { id: "MNQ", label: "MNQ — Micro Nasdaq-100 ($2/pt • $0.50/tick)", ptVal: 2, defaultSl: 15, micro: null },
+        { id: "MES", label: "MES — Micro S&P 500 ($5/pt • $1.25/tick)", ptVal: 5, defaultSl: 8, micro: null },
+        { id: "MGC", label: "MGC — Micro Gold ($10/pt • $1/tick)", ptVal: 10, defaultSl: 3, micro: null }
+      ],
+      roadmap: [
+        { step: "Ngày 1–2 (Khóa sàn $25,100): Đẩy lãi lên +$1,100 bằng 2–3 Micros", detail: "Đi $75/lệnh (2–3 MNQ/MGC), Self-DLL -$225/ngày để vượt $26,100 khóa sàn $25,100." },
+        { step: "Ngày 3–5 (Hạ về 1–2 Micros gom đủ 5 ngày ≥ $100) → Rút đợt 1 $1,000 ($450 Net + $800 đệm)", detail: "Mỗi ngày chốt nhẹ +$120 (sau phí) rồi nghỉ. Đạt +$1,400 → gửi rút $1,000 ($500 gross × 90% = $450 net về ví Thứ Tư, giữ $800 đệm trên $25,100)!" }
+      ],
+      roadmapEn: [
+        { step: "Days 1–2 (Lock $25,100 Floor): Push to +$1,100 with 2–3 Micros", detail: "Risk $75/trade, Personal Stop -$225/day to cross $26,100 and lock $25,100." },
+        { step: "Days 3–5 (1–2 Micros for 5 Days ≥ $100) → 1st Payout $1,000 ($450 Net + $800 Buffer)", detail: "Bank +$120 net/day and lock platform. At +$1,400, request $1,000 ($450 net paid Wednesday) leaving $800 cushion!" }
+      ],
+      rulesChecklist: [
+        "Chỉ đánh 1–3 Micros, cài Self-DLL -$225/ngày.",
+        "Đủ 5 ngày lãi ròng ≥ $100/ngày (sau phí) và gửi rút trước 2:00 PM CT Thứ Sáu.",
+        "Đóng phẳng trước 3:40 PM CT • CẤM Trade Copier."
+      ],
+      rulesChecklistEn: [
+        "Strictly 1–3 Micros, Personal Stop -$225/day.",
+        "5 net winning days ≥ $100/day after commissions; request before Fri 2:00 PM CT.",
+        "Flatten by 3:40 PM CT • ZERO Trade Copiers."
+      ]
+    },
+
+    e2t50k_live: {
+      id: "e2t50k_live",
+      firm: "earn2trade",
+      market: "futures",
+      accent: "#F3BE62",
+      tagClass: "tag-gold",
+      name: "💰 LIVE / LiveSim® — Earn2Trade 50K TCP / GM (Ăn 80/20 & Scale $100K)",
+      shortName: "💰 Live 50K TCP/GM ★",
+      badge: "FUNDED TCP50/GM50 · GỠ CONSISTENCY 30% · DLL $1,100 · CHIA 80/20",
+      badgeEn: "FUNDED TCP50/GM50 · NO 30% RULE · $1,100 DLL · 80/20 SPLIT",
+      balance: 50000,
+      target: 3000,
+      targetStep2: 0,
+      dailyLimit: 1100,
+      maxLoss: 2000,
+      ddType: "LiveSim: EOD $2,000 (khóa $50K) • Khi lên Live thật đổi sang Intraday Trailing!",
+      ddTypeEn: "LiveSim: $2,000 EOD (locks at $50K) • True Live switches to Intraday Trailing!",
+      consistency: 0,
+      consistencyLabel: "GỠ BỎ 30% Consistency! Cần 5 ngày lãi ≥ $150/ngày • Rút tối ưu ≥ $1,500–$2,000",
+      consistencyLabelEn: "30% Consistency REMOVED! 5 days ≥ $150/day • Optimal payout ≥ $1,500–$2,000",
+      newsRule: "Được đánh tin, nhưng TCP50/GM50 có Hard DLL $1,100 (tránh trượt giá tin mạnh!)",
+      newsRuleEn: "News allowed, but respect the $1,100 Hard DLL!",
+      resetClock: "Gửi rút trước 2:00 PM CT Thứ Sáu → Tiền về Thứ Tư • Đóng phẳng trước 3:50 PM CT",
+      resetClockEn: "Request by Fri 2:00 PM CT → Paid Wednesday • Flat by 3:50 PM CT",
+      defaultRiskPct: 0.3,
+      safeRiskPct: 0.15,
+      stdRiskPct: 0.3,
+      aggRiskPct: 0.4,
+      personalDailyPct: 0.8,
+      dailyProfitCap: 0,
+      recommendedProfitCap: 900,
+      defenseTriggerLoss: -700,
+      finishTriggerProfit: 2100,
+      maxMinis: 4,
+      maxMicros: 40,
+      instruments: [
+        { id: "MNQ", label: "MNQ — Micro Nasdaq-100 ($2/pt • $0.50/tick)", ptVal: 2, defaultSl: 18, micro: null },
+        { id: "MES", label: "MES — Micro S&P 500 ($5/pt • $1.25/tick)", ptVal: 5, defaultSl: 9, micro: null },
+        { id: "MGC", label: "MGC — Micro Gold ($10/pt • $1/tick)", ptVal: 10, defaultSl: 3.5, micro: null }
+      ],
+      roadmap: [
+        { step: "Ngày 1–2 (Khóa sàn $50K): Đẩy lãi lên +$2,100 bằng 4–5 Micros ($150/lệnh)", detail: "Cài Self-DLL -$400/ngày (chưa tới 40% Hard DLL -$1,100). Hết luật 30% Consistency nên đẩy đệm rất nhanh." },
+        { step: "Ngày 3–5 (Hạ về 2 Micros gom đủ 5 ngày ≥ $150) → Rút đợt 1 giữ ≥$1,200 đệm & Scale TCP100", detail: "Khi đạt +$3,000, rút $1,800 (80/20 trừ $139 phí kích hoạt lần đầu = $1,301 net) vẫn giữ nguyên $1,200 đệm để chạy tiếp lên mốc Scale $100K!" }
+      ],
+      roadmapEn: [
+        { step: "Days 1–2 (Lock $50K Floor): Push to +$2,100 with 4–5 Micros ($150/trade)", detail: "Self-DLL -$400/day (under 40% of -$1,100 Hard DLL). No 30% Consistency!" },
+        { step: "Days 3–5 (2 Micros for 5 Days ≥ $150) → Withdraw Keeping ≥$1,200 Buffer & Scale to $100K", detail: "At +$3,000, withdraw $1,800 (80/20 minus $139 first-time fee = $1,301 net) keeping $1,200 cushion!" }
+      ],
+      rulesChecklist: [
+        "Cài Auto-Lock Self-DLL -$400/ngày (tránh xa Hard DLL -$1,100).",
+        "Đủ 5 ngày lãi ròng ≥ $150/ngày (sau phí) trước khi gửi rút Thứ Sáu < 2:00 PM CT.",
+        "Nếu đã chuyển sang Live thật: ĐẶT HARD TP chống kéo sàn Intraday Trailing & đóng phẳng trước 3:40 PM CT!"
+      ],
+      rulesChecklistEn: [
+        "Self-DLL -$400/day armed (well inside -$1,100 Hard DLL).",
+        "5 net winning days ≥ $150/day after commissions before Fri 2:00 PM CT.",
+        "If on True Live: use Hard TP to protect Intraday Trailing & flatten by 3:40 PM CT!"
+      ]
+    },
+
+    e2t50k: {
+      id: "e2t50k",
+      firm: "earn2trade",
+      market: "futures",
+      accent: "#F3BE62",
+      tagClass: "tag-gold",
+      name: "Earn2Trade $50K TCP / Gauntlet Mini (30% Consistency · DLL $1,100)",
+      shortName: "E2T $50K TCP/GM",
+      badge: "CME FUTURES · TCP50 / GM50 · CONSISTENCY 30% · HARD DLL $1,100",
+      badgeEn: "CME FUTURES · TCP50 / GM50 · 30% CONSISTENCY · $1,100 HARD DLL",
+      balance: 50000,
+      target: 3000,
+      targetStep2: 0,
+      dailyLimit: 1100,
+      maxLoss: 2000,
+      ddType: "EOD Trailing $2,000 (khóa sàn ở $50,000 khi lên LiveSim)",
+      ddTypeEn: "$2,000 EOD Trailing (locks floor at $50,000 on LiveSim)",
+      consistency: 0.3,
+      consistencyLabel: "30% ở vòng thi (1 ngày ≤ $900 → tối thiểu 4 ngày) • GỠ BỎ khi Funded",
+      consistencyLabelEn: "30% Eval only (Max day ≤ $900 → min 4 days) • REMOVED when Funded",
+      newsRule: "Cho phép đánh tin tức bình thường • Tôn trọng Hard DLL $1,100!",
+      newsRuleEn: "News allowed • Respect the $1,100 Hard Daily Loss Limit!",
+      resetClock: "Đóng phẳng lệnh & hủy lệnh chờ trước 3:50 PM CT",
+      resetClockEn: "Flat all positions & cancel orders by 3:50 PM CT",
+      defaultRiskPct: 0.3,
+      safeRiskPct: 0.2,
+      stdRiskPct: 0.3,
+      aggRiskPct: 0.4,
+      personalDailyPct: 0.8,
+      dailyProfitCap: 900,
+      recommendedProfitCap: 750,
+      defenseTriggerLoss: -700,
+      finishTriggerProfit: 2300,
+      maxMinis: 4,
+      maxMicros: 40,
+      instruments: [
+        { id: "MNQ", label: "MNQ — Micro Nasdaq-100 ($2/pt • $0.50/tick)", ptVal: 2, defaultSl: 18, micro: null },
+        { id: "MES", label: "MES — Micro S&P 500 ($5/pt • $1.25/tick)", ptVal: 5, defaultSl: 9, micro: null },
+        { id: "MGC", label: "MGC — Micro Gold ($10/pt • $1/tick)", ptVal: 10, defaultSl: 3.5, micro: null }
+      ],
+      roadmap: [
+        { step: "Công thức 4 ngày chuẩn Consistency 30%: 4 × +$750 = +$3,000", detail: "Trần cứng 30% của $3,000 là $900/ngày. Cài Auto-Lock chốt lời cứng ở +$750/ngày (25% target) để trừ hao phí & trượt giá!" },
+        { step: "Đi Micros chuẩn 0.3% ($150/lệnh = 4–5 MNQ/MGC) & Self-DLL -$400/ngày", detail: "Cho tới 13 viên đạn trong EOD $2,000 và tránh xa Hard DLL -$1,100. Đỗ xong chuyển ngay sang tab '💰 Live 50K TCP/GM ★'!" }
+      ],
+      roadmapEn: [
+        { step: "4-Day 30% Consistency Formula: 4 × +$750 = +$3,000", detail: "Hard 30% daily cap is $900. Lock daily profit at +$750 (25% target) to leave slippage/commission buffer." },
+        { step: "0.3% Risk ($150/trade = 4–5 MNQ/MGC) & Self-DLL -$400/day", detail: "Gives 13 SLs of runway inside $2,000 EOD. Once funded, switch to '💰 Live 50K TCP/GM ★'." }
+      ],
+      rulesChecklist: [
+        "Đã cài Auto-Lock: Self-DLL -$400/ngày (xa Hard DLL -$1,100) & Khóa lãi +$750/ngày (dưới trần 30% = $900).",
+        "Đóng phẳng mọi lệnh trước 3:40 PM CT và CẤM Trade Copier.",
+        "Đã trừ phí hoa hồng để lãi ròng ngày luôn dưới $900."
+      ],
+      rulesChecklistEn: [
+        "Auto-Locks armed: Self-DLL -$400/day & Profit Lock +$750/day (under $900 30% cap).",
+        "Flattening by 3:40 PM CT and executing manually (zero Trade Copiers).",
+        "Factored in commissions so net realized day stays under $900."
+      ]
     }
   };
 
   const FIRM_GROUPS = {
     ftmo: ["ftmo10k", "ftmo25k", "ftmo50k", "ftmo100k", "ftmo200k"],
     the5ers: ["the5ers100k"],
-    earn2trade: ["e2t_acc150k_live", "e2t150k_live", "e2t_acc50k_live", "e2t100k_live", "e2t_acc150k", "e2t_acc100k", "e2t_acc50k", "e2t_acc25k", "e2t150k", "e2t100k"],
-    bulenox: ["bx_mom150_live", "bx_mom150_eod", "bx_mom150_opt1", "bx_mom100_eod", "bx_mom50_eod", "bx_mom25_eod", "bx_mom50_opt1"]
+    earn2trade: [
+      "e2t_acc50k_live", "e2t_acc100k_live", "e2t_acc150k_live", "e2t_acc25k_live",
+      "e2t50k_live", "e2t100k_live", "e2t150k_live",
+      "e2t_acc150k", "e2t_acc100k", "e2t_acc50k", "e2t_acc25k",
+      "e2t150k", "e2t100k", "e2t50k"
+    ],
+    bulenox: [
+      "bx_mom150_live", "bx_mom100_live", "bx_mom50_live", "bx_mom25_live",
+      "bx_mom150_eod", "bx_mom100_eod", "bx_mom50_eod", "bx_mom25_eod",
+      "bx_mom150_opt1", "bx_mom100_opt1", "bx_mom50_opt1"
+    ]
   };
 
   let activeFirm = "ftmo";
@@ -1691,25 +2203,39 @@
     updateAcc50Sim();
   }
 
-  /* ---------- Interactive Bulenox Momentum 50K Payout & Copy-Trade Simulator ---------- */
+  /* ---------- Interactive Bulenox Momentum ($25K–$150K) Payout & Copy-Trade Simulator ---------- */
+  const bxmSize = el("bxMomSizeSel");
   const bxmIn = el("bxMomProfitIn");
   const bxmWave = el("bxMomWaveSel");
   const bxmAccs = el("bxMomAccsSel");
   const bxmSplit = el("bxMomSplitSel");
   if (bxmIn && bxmWave && bxmAccs && bxmSplit) {
+    const BXM_SPECS = {
+      25000:  { label: "$25K",  gate: 2600, reserve: 1600, caps: { 1: 1000, 2: 1000, 3: 1000, 4: 0 }, safeBuf: 1200, defProfit: 2600 },
+      50000:  { label: "$50K",  gate: 3000, reserve: 2600, caps: { 1: 1500, 2: 2000, 3: 2500, 4: 3000 }, safeBuf: 1500, defProfit: 3500 },
+      100000: { label: "$100K", gate: 4100, reserve: 3100, caps: { 1: 1750, 2: 1750, 3: 1750, 4: 0 }, safeBuf: 2500, defProfit: 4850 },
+      150000: { label: "$150K", gate: 5600, reserve: 4600, caps: { 1: 2500, 2: 2500, 3: 2500, 4: 0 }, safeBuf: 3500, defProfit: 7100 }
+    };
     function updateBxMomSim() {
+      const sz = Number(bxmSize ? bxmSize.value : 50000) || 50000;
+      const sp = BXM_SPECS[sz] || BXM_SPECS[50000];
+      const waveIdx = Number(bxmWave.value) || 1;
+      const cap = sp.caps[waveIdx] || 0;
       const profit = Math.max(0, Number(bxmIn.value) || 0);
-      const cap = Number(bxmWave.value) || 1500;
       const accs = Number(bxmAccs.value) || 1;
       const split = Number(bxmSplit.value) || 1;
-      const eligible = profit >= 3000;
-      const maxDraw = eligible ? Math.min(cap, Math.max(0, profit - 100)) : 0;
+      const floor = sz + 100;
+      const eligible = profit >= sp.gate;
+      const availAboveReserve = Math.max(0, profit - (sz === 50000 ? 100 : sp.reserve));
+      const maxDraw = eligible ? (cap > 0 ? Math.min(cap, availAboveReserve) : availAboveReserve) : 0;
       const netOne = maxDraw * split;
       const netTotal = netOne * accs;
-      const remBal = 50000 + profit - maxDraw;
-      const bufLeft = Math.max(0, remBal - 50100);
+      const remBal = sz + profit - maxDraw;
+      const bufLeft = Math.max(0, remBal - floor);
       const maxDay35 = Math.floor(profit * 0.35);
 
+      const bufLbl = el("bxmBufLbl");
+      if (bufLbl) bufLbl.textContent = `Đệm còn lại / 1 TK (trên ${fmtUsd(floor)})`;
       el("bxmOutOne").textContent = fmtUsd(maxDraw);
       el("bxmOutTotal").textContent = "+" + fmtUsd(netTotal);
       el("bxmOutBuf").textContent = fmtUsd(bufLeft);
@@ -1717,14 +2243,22 @@
 
       const vEl = el("bxmOutVerdict");
       if (!eligible) {
-        vEl.innerHTML = `<span style="color:var(--kz-rose);font-weight:800">⛔ Chưa đạt ngưỡng $53,000!</span> Momentum 50K yêu cầu số dư đạt tối thiểu <strong>$53,000 (+$3,000 lãi)</strong> mới mở cổng duyệt rút tiền (thiếu <strong>${fmtUsd(3000 - profit)}</strong>).`;
-      } else if (bufLeft < 1200) {
-        vEl.innerHTML = `<span style="color:var(--kz-gold);font-weight:800">🟡 ĐỆM SAU RÚT HƠI MỎNG (${fmtUsd(bufLeft)}/TK)!</span> Bạn rút được ${fmtUsd(netTotal)} (${accs} TK), nhưng khuyên nên đẩy lãi lên <strong>+$3,500 đến +$4,000</strong> trước khi rút kịch trần để giữ ≥ $1,800 đệm trên sàn khóa $50,100!`;
+        vEl.innerHTML = `<span style="color:var(--kz-rose);font-weight:800">⛔ Chưa đạt ngưỡng ${fmtUsd(sz + sp.gate)}!</span> Momentum ${sp.label} yêu cầu số dư đạt tối thiểu <strong>${fmtUsd(sz + sp.gate)} (+${fmtUsd(sp.gate)} lãi, gồm Safety Reserve ${fmtUsd(sp.reserve)})</strong> mới mở cổng rút (thiếu <strong>${fmtUsd(sp.gate - profit)}</strong>).`;
+      } else if (bufLeft < sp.safeBuf) {
+        vEl.innerHTML = `<span style="color:var(--kz-gold);font-weight:800">🟡 ĐỆM SAU RÚT HƠI MỎNG (${fmtUsd(bufLeft)}/TK)!</span> Bạn rút được ${fmtUsd(netTotal)} (${accs} TK), nhưng nên đẩy lãi lên <strong>+${fmtUsd(sp.defProfit)}</strong> trước khi rút để giữ ≥ ${fmtUsd(sp.safeBuf)} đệm trên sàn khóa ${fmtUsd(floor)}!`;
       } else {
-        vEl.innerHTML = `<span style="color:var(--kz-green);font-weight:800">🟢 KỊCH BẢN MỞ RỘNG CỰC ĐẸP (${accs} TK COPY TRADE)!</span> Thu về <strong>+${fmtUsd(netTotal)} net</strong> (${split === 1 ? "giữ 100% trong $10K đầu!" : "chia 90/10"}) và vẫn giữ nguyên <strong>${fmtUsd(bufLeft)} đệm/TK</strong> trên sàn $50,100. Nhớ giữ ngày lãi cao nhất <strong>≤ ${fmtUsd(maxDay35)}</strong> (35% Consistency)!`;
+        const capTxt = cap > 0 ? `trần đợt ${waveIdx}: ${fmtUsd(cap)}/TK` : `Đợt 4+ GỠ TRẦN RÚT!`;
+        vEl.innerHTML = `<span style="color:var(--kz-green);font-weight:800">🟢 KỊCH BẢN ${sp.label} CỰC ĐẸP (${accs} TK COPY TRADE · ${capTxt})!</span> Thu về <strong>+${fmtUsd(netTotal)} net</strong> (${split === 1 ? "giữ 100% trong $10K đầu!" : "chia 90/10"}) và còn nguyên <strong>${fmtUsd(bufLeft)} đệm/TK</strong> trên sàn ${fmtUsd(floor)}. Giữ ngày lãi cao nhất <strong>≤ ${fmtUsd(maxDay35)}</strong> (35% Consistency)!`;
       }
     }
 
+    if (bxmSize) {
+      bxmSize.addEventListener("change", () => {
+        const sp = BXM_SPECS[Number(bxmSize.value)] || BXM_SPECS[50000];
+        bxmIn.value = sp.defProfit;
+        updateBxMomSim();
+      });
+    }
     [bxmIn, bxmWave, bxmAccs, bxmSplit].forEach((n) => n.addEventListener("input", updateBxMomSim));
     [bxmWave, bxmAccs, bxmSplit].forEach((n) => n.addEventListener("change", updateBxMomSim));
     document.querySelectorAll("[data-bxm-p]").forEach((btn) => {

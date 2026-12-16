@@ -86,12 +86,12 @@
           <button type="button" class="firm-tab" data-strat-firm="bulenox" style="--tab-accent:#38D5E7">
             <span class="qf-dot" style="background:#38D5E7"></span>
             <span>2. Bulenox Momentum</span>
-            <span class="tag tag-cyan" style="font-size:12px">💰 Live 150K · $25K–$150K EOD/Opt1</span>
+            <span class="tag tag-cyan" style="font-size:12px">💰 Live + Eval $25K–$150K · $0 KH</span>
           </button>
           <button type="button" class="firm-tab" data-strat-firm="earn2trade" style="--tab-accent:#34D399">
             <span class="qf-dot" style="background:#34D399"></span>
             <span>3. Earn2Trade (Live + Eval)</span>
-            <span class="tag tag-green" style="font-size:12px">💰 Live 50K/100K/150K + Access</span>
+            <span class="tag tag-green" style="font-size:12px">💰 Live + Eval $25K–$150K (Full)</span>
           </button>
           <button type="button" class="firm-tab" data-strat-firm="the5ers" style="--tab-accent:#F3BE62">
             <span class="qf-dot" style="background:#F3BE62"></span>
@@ -762,24 +762,33 @@
           <!-- Interactive Bulenox Momentum 50K Payout & Copy-Trade Simulator -->
           <div class="st-grid-2" style="margin-bottom:20px" id="bxMom50Sim">
             <div style="padding:16px;border-radius:14px;background:var(--kz-surface2);border:1px solid var(--kz-line)">
-              <div class="mono" style="font-size:11px;font-weight:800;color:var(--kz-cyan);margin-bottom:8px">🧮 MÔ PHỎNG RÚT TIỀN &amp; COPY TRADE BULENOX MOMENTUM 50K</div>
+              <div class="mono" style="font-size:12px;font-weight:800;color:var(--kz-cyan);margin-bottom:8px">🧮 MÔ PHỎNG RÚT TIỀN &amp; COPY TRADE BULENOX MOMENTUM ($25K – $150K)</div>
               <div class="field" style="margin-bottom:10px">
-                <label for="bxMomProfitIn">Tổng lợi nhuận trên mỗi TK Master 50K (USD)</label>
-                <input type="number" id="bxMomProfitIn" value="3500" min="1000" max="20000" step="100" class="mono" />
+                <label for="bxMomSizeSel">Size tài khoản Master Bulenox</label>
+                <select id="bxMomSizeSel">
+                  <option value="150000">$150K Master (Reserve $4,600 · Trần $2,500)</option>
+                  <option value="100000">$100K Master (Reserve $3,100 · Trần $1,750)</option>
+                  <option value="50000" selected>$50K Master (Reserve $2,600 · Trần $1.5K→$3K)</option>
+                  <option value="25000">$25K Master (Reserve $1,600 · Trần $1,000)</option>
+                </select>
+              </div>
+              <div class="field" style="margin-bottom:10px">
+                <label for="bxMomProfitIn">Tổng lợi nhuận trên mỗi TK Master (USD)</label>
+                <input type="number" id="bxMomProfitIn" value="3500" min="1000" max="50000" step="100" class="mono" />
                 <div class="st-preset-row">
-                  <button type="button" class="st-preset-btn" data-bxm-p="2500">Chưa đạt ngưỡng $2,500</button>
-                  <button type="button" class="st-preset-btn" data-bxm-p="3500">Chuẩn Đợt 1 ($3,500) ★</button>
-                  <button type="button" class="st-preset-btn" data-bxm-p="5000">Đệm dày $5,000</button>
+                  <button type="button" class="st-preset-btn" data-bxm-p="3500">$50K Chuẩn ($3,500)</button>
+                  <button type="button" class="st-preset-btn" data-bxm-p="4850">$100K Chuẩn ($4,850)</button>
+                  <button type="button" class="st-preset-btn" data-bxm-p="7100">$150K Chuẩn ($7,100) ★</button>
                 </div>
               </div>
               <div class="form-row">
                 <div class="field">
                   <label for="bxMomWaveSel">Đợt rút tiền</label>
                   <select id="bxMomWaveSel">
-                    <option value="1500">Đợt 1 — Trần $1,500</option>
-                    <option value="2000">Đợt 2 — Trần $2,000</option>
-                    <option value="2500">Đợt 3 — Trần $2,500</option>
-                    <option value="3000">Đợt 4+ — Trần $3,000</option>
+                    <option value="1">Đợt 1 (Trần theo size)</option>
+                    <option value="2">Đợt 2 (Trần theo size)</option>
+                    <option value="3">Đợt 3 (Trần theo size)</option>
+                    <option value="4">Đợt 4+ (Gỡ trần / Max)</option>
                   </select>
                 </div>
                 <div class="field">
@@ -811,7 +820,7 @@
                   <div id="bxmOutTotal" class="meta-tile-val mono" style="color:var(--kz-green)">+$4,500</div>
                 </div>
                 <div class="meta-tile">
-                  <div class="meta-tile-label">Đệm còn lại / 1 TK (trên $50.1K)</div>
+                  <div id="bxmBufLbl" class="meta-tile-label">Đệm còn lại / 1 TK (trên $50,100)</div>
                   <div id="bxmOutBuf" class="meta-tile-val mono" style="color:var(--kz-gold)">$1,900</div>
                 </div>
                 <div class="meta-tile">
