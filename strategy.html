@@ -16,6 +16,12 @@
   <style>
     .tag-violet{background:rgba(167,139,250,.15);color:var(--kz-violet);border:1px solid rgba(167,139,250,.35)}
     .st-grid-2{display:grid;grid-template-columns:1.05fr 0.95fr;gap:20px;align-items:start}
+    .st-grid-2>*{min-width:0}
+    #e2tStrategyCompareGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #e2tStrategyCompareGrid .meta-tile{min-width:0;overflow:hidden}
+    #e2tStrategyCompareGrid .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    #e2tStrategyCompareGrid .prop-table{min-width:0;width:100%}
+    #e2tStrategyCompareGrid .prop-table th,#e2tStrategyCompareGrid .prop-table td{padding:8px 9px;font-size:12.5px;white-space:nowrap}
     .st-kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
     .st-hero-size{padding:18px;border-radius:14px;background:linear-gradient(135deg,rgba(56,213,231,.11),rgba(167,139,250,.09));border:1px solid rgba(56,213,231,.32);text-align:center}
     .st-hero-size-val{font-size:clamp(28px,4vw,40px);font-weight:800;color:var(--kz-strong);line-height:1.1;margin:4px 0}
@@ -30,6 +36,7 @@
     .st-check-item input{margin-top:3px;width:17px;height:17px;accent-color:var(--kz-green);flex-shrink:0}
     .st-rules-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
     .st-roadmap-grid{display:grid;gap:12px;margin-top:12px}
+    @media(max-width:1140px){#e2tStrategyCompareGrid{grid-template-columns:1fr}}
     @media(max-width:920px){.st-grid-2{grid-template-columns:1fr}.st-rules-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:600px){.st-rules-strip,.st-kpi-grid{grid-template-columns:1fr}}
   </style>
