@@ -1,31 +1,45 @@
 /* ============================================================================
-   EARN2TRADE ACCESS (25K · 50K · 100K · 150K LIVESIM) — UNIFIED COCKPIT ENGINE
-   - Renders 6-tile Account Spec Strip (trading size + payout rules)
-   - Dynamically plots SVG Equity & Safety Cushion Chart from live inputs
-   - Renders Strategy A vs B comparison & Wave 1–4 Flexible Roadmap
+   EARN2TRADE A–Z INTERACTIVE JOURNEY COCKPIT (25K · 50K · 100K · 150K ACCESS & 100K TCP)
+   - Account Switcher syncs all 4 lifecycle steps:
+     Step 1: Vòng Thi (Evaluation)
+     Step 2: Lên LiveSim® & Khóa Sàn (Funded Stage)
+     Step 3: Thủ Tục Rút Tiền (KYC · W-8BEN · RiseWorks · Lịch Thứ 6 -> Thứ 4)
+     Step 4: Chiến Lược Rút Tối Ưu Lần 1->4 & Bảng Tính Linh Hoạt + SVG Động
    ============================================================================ */
 (function () {
+  const stepPanel = document.getElementById("e2tStepPanel");
+  const stepCards = document.querySelectorAll("[data-az-step]");
+  const tierBtns = document.querySelectorAll("[data-e2t-tier]");
+  const plannerSection = document.getElementById("e2tStep4PlannerBox");
+
   const curBalIn = document.getElementById("e2tCurBalance");
   const daysDoneIn = document.getElementById("e2tDaysDone");
   const dailyIn = document.getElementById("e2tDailyProfit");
   const minBufIn = document.getElementById("e2tMinBuffer");
   const reqInputs = [1, 2, 3, 4].map((i) => document.getElementById("e2tReq" + i));
   const reqLabels = [1, 2, 3, 4].map((i) => document.getElementById("e2tReqLabel" + i));
-  const specStrip = document.getElementById("e2tTierSpecStrip");
   const svgWrap = document.getElementById("e2tDynamicSvgWrap");
   const compareGrid = document.getElementById("e2tStrategyCompareGrid");
   const outBox = document.getElementById("e2tPlannerOutput");
-  if (!curBalIn || !outBox || reqInputs.some((el) => !el)) return;
+
+  if (!stepPanel || !curBalIn || !outBox || reqInputs.some((el) => !el)) return;
 
   const TIERS = {
     "25k": {
+      type: "access",
       label: "25K Access",
       startBal: 25000,
       floorLock: 25100,
+      evalCost: "$109 (trả 1 lần · 60 ngày)",
+      target: "$1,500",
+      drawdown: "$1,000 EOD",
+      dll: "Không có Hard DLL (Self-DLL -$300/ngày)",
+      consistencyEval: "40% (Max ≤ $600/ngày · 3 ngày × +$500)",
+      activation: "$0 phí kích hoạt",
       minWinDay: 100,
       caps: [1000, 1000, 1250, 1250],
       riskGuide: "$75–$100/lệnh (2–3 MNQ / 2–3 MGC)",
-      dllGuide: "Không có Hard DLL · Self-DLL -$300/d",
+      rhythm2Micro: "Hạ còn 1–2 Micros (risk $35–$50) → chốt ≥$115/ngày rồi khóa máy",
       defaultBal: 25000,
       defaultDaysDone: 0,
       presets: {
@@ -35,13 +49,20 @@
       }
     },
     "50k": {
+      type: "access",
       label: "50K Access",
       startBal: 50000,
       floorLock: 50100,
+      evalCost: "$165 (trả 1 lần · 60 ngày)",
+      target: "$3,000",
+      drawdown: "$2,000 EOD",
+      dll: "Không có Hard DLL (Self-DLL -$600/ngày)",
+      consistencyEval: "40% (Max ≤ $1,200/ngày · 3 ngày × +$1,000)",
+      activation: "$0 phí kích hoạt",
       minWinDay: 150,
       caps: [2000, 2000, 2500, 2500],
       riskGuide: "$150–$200/lệnh (4–6 MNQ / 4–5 MGC)",
-      dllGuide: "Không có Hard DLL · Self-DLL -$600/d",
+      rhythm2Micro: "Hạ còn 1–2 Micros (risk $50–$75) → chốt ≥$170/ngày rồi khóa máy",
       defaultBal: 50600,
       defaultDaysDone: 2,
       presets: {
@@ -51,13 +72,20 @@
       }
     },
     "100k": {
+      type: "access",
       label: "100K Access",
       startBal: 100000,
       floorLock: 100100,
+      evalCost: "$265 (trả 1 lần · 60 ngày)",
+      target: "$6,000",
+      drawdown: "$3,000 EOD",
+      dll: "Không có Hard DLL (Self-DLL -$900/ngày)",
+      consistencyEval: "40% (Max ≤ $2,400/ngày · 3 ngày × +$2,000)",
+      activation: "$0 phí kích hoạt",
       minWinDay: 200,
       caps: [2500, 2500, 3500, 3500],
       riskGuide: "$300–$350/lệnh (7–10 MNQ / 8–10 MGC)",
-      dllGuide: "Không có Hard DLL · Self-DLL -$900/d",
+      rhythm2Micro: "Hạ còn 2–3 Micros (risk $100–$130) → chốt ≥$220/ngày rồi khóa máy",
       defaultBal: 100000,
       defaultDaysDone: 0,
       presets: {
@@ -67,13 +95,20 @@
       }
     },
     "150k": {
+      type: "access",
       label: "150K Access",
       startBal: 150000,
       floorLock: 150100,
+      evalCost: "Trả 1 lần · 60 ngày",
+      target: "$9,000",
+      drawdown: "$4,500 EOD",
+      dll: "Không có Hard DLL (Self-DLL -$1,350/ngày)",
+      consistencyEval: "40% (Max ≤ $3,600/ngày · 3 ngày × +$3,000)",
+      activation: "$0 phí kích hoạt",
       minWinDay: 250,
       caps: [3000, 3000, 4500, 4500],
       riskGuide: "$450/lệnh (10–11 MNQ / 11 MGC · max 12M)",
-      dllGuide: "Không có Hard DLL · Self-DLL -$1,350/d",
+      rhythm2Micro: "Hạ còn 3–4 Micros (risk $130–$160) → chốt ≥$270/ngày rồi khóa máy",
       defaultBal: 150000,
       defaultDaysDone: 0,
       presets: {
@@ -81,11 +116,177 @@
         balanced: { daily: 600, minBuf: 2400, reqs: [3000, 3000, 4500, 4500], label: "Tối ưu Cap $3,000 & Đệm $2,400+" },
         safe: { daily: 600, minBuf: 3900, reqs: [3000, 3000, 4500, 4500], label: "Đệm dày $3,900+" }
       }
+    },
+    "100k_tcp": {
+      type: "tcp",
+      label: "100K TCP",
+      startBal: 100000,
+      floorLock: 100100,
+      evalCost: "$350/tháng (~$175 khi sale 50%, kèm 1 Reset khi Rebill)",
+      target: "$6,000",
+      drawdown: "$3,500 EOD",
+      dll: "CẢNH BÁO: Hard DLL $2,200 (Auto-Lock -$800/ngày)",
+      consistencyEval: "30% (Max ≤ $1,800/ngày · ≥ 4 ngày thắng)",
+      activation: "$139 (trừ thẳng vào lần rút đầu tiên)",
+      minWinDay: 200,
+      caps: [3000, 3000, 3000, 3000],
+      riskGuide: "$300–$375/lệnh (7–10 MNQ / 7–9 MGC · max 8M)",
+      rhythm2Micro: "Hạ còn 3–4 Micros (risk $120–$150) → chốt ≥$250/ngày rồi khóa máy",
+      defaultBal: 100000,
+      defaultDaysDone: 0
     }
   };
 
   let activeTierKey = "50k";
+  let activeStep = 4; // Default to Step 4 (Live payout strategy) or user can click 1-4
   const fmt = (n) => "$" + Math.round(n).toLocaleString("en-US");
+
+  function renderStepContent() {
+    const t = TIERS[activeTierKey] || TIERS["50k"];
+    const isTcp = t.type === "tcp";
+
+    stepCards.forEach((btn) => {
+      const s = Number(btn.getAttribute("data-az-step"));
+      btn.classList.toggle("active", s === activeStep);
+      btn.setAttribute("aria-selected", s === activeStep ? "true" : "false");
+    });
+
+    if (plannerSection) {
+      plannerSection.style.display = activeStep === 4 && !isTcp ? "block" : "none";
+    }
+
+    if (activeStep === 1) {
+      stepPanel.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+          <div>
+            <span class="tag tag-cyan" style="margin-bottom:4px">BƯỚC 1 / 4 · VÒNG THI (${t.label.toUpperCase()})</span>
+            <h4 style="margin:0;font-size:18px;font-weight:800;color:var(--kz-strong)">Mục tiêu: Vượt vòng thi an toàn — Không chạm Drawdown &amp; Đúng Consistency</h4>
+          </div>
+          <button type="button" class="st-preset-btn" data-goto-step="2">Đã đỗ? Sang Bước 2 →</button>
+        </div>
+        <div class="st-rules-strip" style="margin-bottom:14px">
+          <div class="meta-tile"><div class="meta-tile-label">Chi phí &amp; Thời hạn</div><div class="meta-tile-val" style="font-size:13.5px">${t.evalCost}</div></div>
+          <div class="meta-tile"><div class="meta-tile-label">Target / Drawdown</div><div class="meta-tile-val mono" style="color:var(--kz-green)">${t.target} / ${t.drawdown}</div></div>
+          <div class="meta-tile"><div class="meta-tile-label">Daily Loss Limit</div><div class="meta-tile-val" style="color:${isTcp ? "var(--kz-rose)" : "var(--kz-green)"};font-size:13.5px">${t.dll}</div></div>
+          <div class="meta-tile"><div class="meta-tile-label">Consistency Vòng Thi</div><div class="meta-tile-val" style="color:var(--kz-gold);font-size:13px">${t.consistencyEval}</div></div>
+          <div class="meta-tile"><div class="meta-tile-label">Risk &amp; Size gợi ý</div><div class="meta-tile-val mono" style="color:var(--kz-cyan);font-size:13.5px">${t.riskGuide}</div></div>
+          <div class="meta-tile"><div class="meta-tile-label">Kỷ luật phiên Mỹ</div><div class="meta-tile-val" style="font-size:13px">Đóng phẳng trước 3:50 PM CT · Cấm Trade Copier</div></div>
+        </div>
+        <div class="st-guard-box" style="margin-top:0">
+          <div><strong>Cách đi lệnh tối ưu ở Bước 1:</strong> Chia đều target thành ${isTcp ? "4 phiên (+$1,500/phiên)" : "3–5 phiên đều đặn"} để không bao giờ vượt trần Consistency (${isTcp ? "30%" : "40%"}). Đạt trần lãi ngày là <strong>khóa máy nghỉ ngay</strong>.</div>
+          <div><strong>Lưu ý quan trọng:</strong> Đặt tối thiểu 1 lệnh/tuần để tránh lỗi Inactivity. Nếu muốn chạy nhiều tài khoản Earn2Trade cùng lúc, bắt buộc <strong>tách mã hoặc tách giờ vào lệnh</strong> (ví dụ TK #1 đánh MNQ, TK #2 đánh MGC).</div>
+        </div>
+      `;
+    } else if (activeStep === 2) {
+      stepPanel.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+          <div>
+            <span class="tag tag-green" style="margin-bottom:4px">BƯỚC 2 / 4 · LÊN LIVESIM® &amp; KHÓA SÀN (${t.label.toUpperCase()})</span>
+            <h4 style="margin:0;font-size:18px;font-weight:800;color:var(--kz-strong)">Mục tiêu: Gỡ Consistency → Xây đệm khóa sàn ${fmt(t.floorLock)} → Tích 5 ngày thắng</h4>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button type="button" class="st-preset-btn" data-goto-step="1">← Về Bước 1</button>
+            <button type="button" class="st-preset-btn" data-goto-step="3">Đủ 5 ngày? Sang Bước 3 →</button>
+          </div>
+        </div>
+        <div class="st-rules-strip" style="margin-bottom:14px">
+          <div class="meta-tile"><div class="meta-tile-label">Phí kích hoạt LiveSim</div><div class="meta-tile-val" style="color:var(--kz-cyan);font-size:13.5px">${t.activation}</div></div>
+          <div class="meta-tile"><div class="meta-tile-label">Consistency Rule</div><div class="meta-tile-val" style="color:var(--kz-green)">GỠ BỎ 100%</div></div>
+          <div class="meta-tile"><div class="meta-tile-label">Mức khóa sàn (Floor)</div><div class="meta-tile-val mono" style="color:var(--kz-rose)">${fmt(t.floorLock)}</div></div>
+        </div>
+        <div class="st-grid-2">
+          <div class="meta-tile" style="padding:14px;border-left:3px solid var(--kz-cyan)">
+            <div class="mono" style="font-size:11px;font-weight:800;color:var(--kz-cyan);margin-bottom:4px">NHỊP 1 · NGÀY 1–2: XÂY ĐỆM &amp; KHÓA SÀN</div>
+            <div style="font-size:13px;color:var(--kz-text2);line-height:1.55">
+              • Dùng size chuẩn: <strong>${t.riskGuide}</strong>.<br/>
+              • Vì đã <strong>gỡ Consistency</strong>, bạn có thể đánh dứt khoát 1–2 phiên đẹp để đưa số dư vượt mức rút mục tiêu (ví dụ ${isTcp ? "+$3,600" : fmt(t.startBal + t.caps[0])}) nhằm tạo lớp đệm dày trên sàn <strong>${fmt(t.floorLock)}</strong>.
+            </div>
+          </div>
+          <div class="meta-tile" style="padding:14px;border-left:3px solid var(--kz-green)">
+            <div class="mono" style="font-size:11px;font-weight:800;color:var(--kz-green);margin-bottom:4px">NHỊP 2 · NGÀY 3–5: LẤY ĐỦ 5 NGÀY THẮNG AN TOÀN</div>
+            <div style="font-size:13px;color:var(--kz-text2);line-height:1.55">
+              • Mỗi chu kỳ rút cần tối thiểu <strong>5 ngày lãi ròng ≥ ${fmt(t.minWinDay)}/ngày</strong> (sau phí commission) và tổng chu kỳ dương.<br/>
+              • <strong>Chiến thuật:</strong> ${t.rhythm2Micro} để không làm bay lớp đệm đã xây ở Nhịp 1!
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (activeStep === 3) {
+      stepPanel.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+          <div>
+            <span class="tag tag-gold" style="margin-bottom:4px">BƯỚC 3 / 4 · THỦ TỤC RÚT TIỀN &amp; KYC (${t.label.toUpperCase()})</span>
+            <h4 style="margin:0;font-size:18px;font-weight:800;color:var(--kz-strong)">Checklist chuẩn để duyệt rút lần đầu 100% không bị trả lại hồ sơ</h4>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button type="button" class="st-preset-btn" data-goto-step="2">← Về Bước 2</button>
+            <button type="button" class="st-preset-btn" data-goto-step="4">Xem Chiến lược Lần 1–4 →</button>
+          </div>
+        </div>
+        <div class="st-grid-2">
+          <div class="meta-tile" style="padding:15px;border-left:3px solid var(--kz-gold)">
+            <div class="mono" style="font-size:11px;font-weight:800;color:var(--kz-gold);margin-bottom:6px">1. HỒ SƠ KYC &amp; FORM THUẾ W-8BEN</div>
+            <ul class="bullet-list" style="margin:0;font-size:13px;line-height:1.55">
+              <li><strong>Đồng bộ 3 đầu:</strong> Địa chỉ trên <strong>Profile Earn2Trade</strong> = <strong>Proof of Address (POA)</strong> = <strong>Line 3 trên W-8BEN</strong> (CCCD dùng xác minh danh tính, không bắt buộc trùng địa chỉ tạm trú).</li>
+              <li><strong>Điền W-8BEN cho VN:</strong> Ngày sinh &amp; ngày ký theo chuẩn Mỹ <strong>MM-DD-YYYY</strong>; Line 6a điền MST/CCCD 12 số; <strong>Part II (Line 9, 10) ĐỂ TRỐNG HOÀN TOÀN</strong> (VN–Mỹ chưa có hiệp định thuế hiệu lực).</li>
+              <li><strong>Ký tên:</strong> Nên in ra ký tay rồi scan (hoặc Print to PDF rồi ký nét tay) để tránh lỗi chứng thư số XFA.</li>
+            </ul>
+          </div>
+          <div class="meta-tile" style="padding:15px;border-left:3px solid var(--kz-green)">
+            <div class="mono" style="font-size:11px;font-weight:800;color:var(--kz-green);margin-bottom:6px">2. CỔNG RISEWORKS &amp; LỊCH NHẬN TIỀN</div>
+            <ul class="bullet-list" style="margin:0;font-size:13px;line-height:1.55">
+              <li><strong>Trùng Email &amp; Tên pháp lý:</strong> Đăng ký RiseWorks (<code>pay.riseworks.io</code>) bằng <strong>đúng Email đã đăng ký Earn2Trade</strong> và tên không dấu trùng CCCD.</li>
+              <li><strong>Lịch gửi lệnh:</strong> Gửi yêu cầu trước <strong>2:00 PM CT Thứ Sáu</strong> (~02:00 sáng T7 VN mùa Hè / 03:00 sáng mùa Đông) → duyệt và trả tiền vào <strong>Thứ Tư tuần kế tiếp</strong>.</li>
+              <li><strong>Cơ chế tiền về (${t.label}):</strong> ${isTcp ? "Rút ≥ $3,000 để hưởng <strong>80/20</strong> (Lần 1 trừ $139 activation)." : `Yêu cầu $X → rút <strong>50% Gross</strong> chia <strong>90/10</strong> (= <strong>45% của $X</strong>), giữ 50% lại TK. Ngay khi gửi lệnh rút, sàn khóa cứng ở <strong>${fmt(t.floorLock)}</strong>.`}</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    } else {
+      if (isTcp) {
+        stepPanel.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+            <div>
+              <span class="tag tag-gold" style="margin-bottom:4px">BƯỚC 4 / 4 · CHIẾN LƯỢC RÚT 100K TCP (SCALE LÊN $400K)</span>
+              <h4 style="margin:0;font-size:18px;font-weight:800;color:var(--kz-strong)">Lộ trình rút trọn $6,000 LiveSim ($4,661 net) → Nâng bậc Live $150K → $400K</h4>
+            </div>
+            <button type="button" class="st-preset-btn" data-goto-step="3">← Về Bước 3</button>
+          </div>
+          <div class="table-wrap">
+            <table class="prop-table">
+              <thead>
+                <tr><th>Đợt rút</th><th>Mục tiêu số dư</th><th>Yêu cầu rút</th><th>Tỷ lệ chia</th><th>Thực nhận về ví</th><th>Bước tiếp theo</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="col-label">Lần 1 (Tuần 1–2)</td><td class="mono">$104,500 (+$4,500)</td><td class="mono">$3,000</td><td class="mono">80/20 (-$139 phí)</td><td class="mono" style="color:var(--kz-green);font-weight:800">+$2,261 net</td><td>Còn $101,500 → giữ đệm $1,400 trên LiveSim EOD</td></tr>
+                <tr><td class="col-label">Lần 2 (Hoàn tất LiveSim)</td><td class="mono">$104,500 (+$3,000 mới)</td><td class="mono">$3,000</td><td class="mono">80/20 ($0 phí)</td><td class="mono" style="color:var(--kz-green);font-weight:800">+$2,400 net</td><td>Tổng thu <strong>$4,661 net</strong> → Tự động nâng bậc lên <strong>Live $150K</strong> (bỏ trần rút!)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="st-guard-box">
+            <div><strong>Lưu ý khi lên Live $150K:</strong> Tài khoản Live thật chuyển sang Intraday Trailing Drawdown (đến khi khóa sàn) và chịu phí data sàn CME hàng tháng — bắt buộc chốt TP cứng 1.5–2R, không gồng lỗ ảo.</div>
+          </div>
+        `;
+      } else {
+        stepPanel.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+            <div>
+              <span class="tag tag-green" style="margin-bottom:4px">BƯỚC 4 / 4 · CHIẾN LƯỢC RÚT LẦN 1 → 4 (${t.label.toUpperCase()})</span>
+              <h4 style="margin:0;font-size:18px;font-weight:800;color:var(--kz-strong)">Biểu đồ dòng tiền, So sánh Chiến lược A/B &amp; Bảng tính lộ trình linh hoạt</h4>
+            </div>
+            <button type="button" class="st-preset-btn" data-goto-step="3">← Về Bước 3</button>
+          </div>
+        `;
+      }
+    }
+
+    stepPanel.querySelectorAll("[data-goto-step]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeStep = Number(btn.getAttribute("data-goto-step")) || 1;
+        renderStepContent();
+      });
+    });
+  }
 
   function computeRoadmap(tier, startBal, initialDaysDone, daily, minBuf, reqValues) {
     let bal = Math.max(tier.startBal, startBal);
@@ -136,40 +337,10 @@
     return { rows, totalDaysAdded, totalNet, finalBal: bal, finalCushion: bal - tier.floorLock };
   }
 
-  function renderSpecStrip(tier) {
-    if (!specStrip) return;
-    specStrip.innerHTML = `
-      <div class="meta-tile">
-        <div class="meta-tile-label">Risk &amp; Size gợi ý</div>
-        <div class="meta-tile-val mono" style="color:var(--kz-cyan);font-size:13.5px">${tier.riskGuide}</div>
-      </div>
-      <div class="meta-tile">
-        <div class="meta-tile-label">Giới hạn lỗ ngày</div>
-        <div class="meta-tile-val" style="color:var(--kz-green);font-size:13.5px">${tier.dllGuide}</div>
-      </div>
-      <div class="meta-tile">
-        <div class="meta-tile-label">Sàn khóa (Floor Lock)</div>
-        <div class="meta-tile-val mono" style="color:var(--kz-rose)">${fmt(tier.floorLock)}</div>
-      </div>
-      <div class="meta-tile">
-        <div class="meta-tile-label">Ngày thắng (≥ 5 ngày)</div>
-        <div class="meta-tile-val mono" style="color:var(--kz-gold)">≥ ${fmt(tier.minWinDay)}/ngày</div>
-      </div>
-      <div class="meta-tile">
-        <div class="meta-tile-label">Max Đợt 1–2 (Net 45%)</div>
-        <div class="meta-tile-val mono">${fmt(tier.caps[0])} <span style="color:var(--kz-green)">(${fmt(tier.caps[0] * 0.45)} net)</span></div>
-      </div>
-      <div class="meta-tile">
-        <div class="meta-tile-label">Max Đợt 3+ (Net 45%)</div>
-        <div class="meta-tile-val mono">${fmt(tier.caps[2])} <span style="color:var(--kz-green)">(${fmt(tier.caps[2] * 0.45)} net)</span></div>
-      </div>
-    `;
-  }
-
   function renderDynamicSvg(tier, startBal, res) {
     if (!svgWrap) return;
     const W = 1040;
-    const H = 250;
+    const H = 240;
     const padL = 78;
     const padR = 28;
     const padT = 36;
@@ -181,8 +352,8 @@
     res.rows.forEach((r) => {
       allVals.push(r.balBefore, r.balAfter);
     });
-    const minVal = Math.min(...allVals) - (tier.startBal * 0.004);
-    const maxVal = Math.max(...allVals) + (tier.startBal * 0.012);
+    const minVal = Math.min(...allVals) - tier.startBal * 0.004;
+    const maxVal = Math.max(...allVals) + tier.startBal * 0.012;
     const span = Math.max(100, maxVal - minVal);
 
     const yOf = (v) => Math.round(padT + plotH - ((v - minVal) / span) * plotH);
@@ -266,7 +437,7 @@
   }
 
   function renderStrategyCompare(tier) {
-    if (!compareGrid) return;
+    if (!compareGrid || tier.type !== "access") return;
     const fast = computeRoadmap(tier, tier.startBal, 0, tier.presets.fast.daily, tier.presets.fast.minBuf, tier.presets.fast.reqs);
     const bal = computeRoadmap(tier, tier.startBal, 0, tier.presets.balanced.daily, tier.presets.balanced.minBuf, tier.presets.balanced.reqs);
 
@@ -316,6 +487,8 @@
 
   function update() {
     const tier = TIERS[activeTierKey] || TIERS["50k"];
+    if (tier.type !== "access") return;
+
     const startBal = Math.max(tier.startBal, Number(curBalIn.value) || tier.startBal);
     const initialDaysDone = Math.max(0, Math.min(30, Math.floor(Number(daysDoneIn.value) || 0)));
     const daily = Math.max(0, Number(dailyIn.value) || 0);
@@ -418,6 +591,7 @@
 
   function applyPreset(presetKey) {
     const tier = TIERS[activeTierKey] || TIERS["50k"];
+    if (tier.type !== "access") return;
     const p = tier.presets[presetKey] || tier.presets.balanced;
     dailyIn.value = p.daily;
     minBufIn.value = p.minBuf;
@@ -435,27 +609,35 @@
     activeTierKey = tierKey;
     const tier = TIERS[tierKey];
 
-    document.querySelectorAll("[data-e2t-tier]").forEach((btn) => {
+    tierBtns.forEach((btn) => {
       btn.classList.toggle("active", btn.getAttribute("data-e2t-tier") === tierKey);
     });
 
-    curBalIn.min = tier.startBal;
-    curBalIn.value = tier.defaultBal;
-    daysDoneIn.value = tier.defaultDaysDone;
+    if (tier.type === "access") {
+      curBalIn.min = tier.startBal;
+      curBalIn.value = tier.defaultBal;
+      daysDoneIn.value = tier.defaultDaysDone;
+      tier.caps.forEach((cap, idx) => {
+        reqInputs[idx].max = cap;
+        if (reqLabels[idx]) {
+          reqLabels[idx].textContent = `Yêu cầu rút Lần ${idx + 1} (Max ${fmt(cap)})`;
+        }
+      });
+      renderStrategyCompare(tier);
+      applyPreset("balanced");
+    }
 
-    tier.caps.forEach((cap, idx) => {
-      reqInputs[idx].max = cap;
-      if (reqLabels[idx]) {
-        reqLabels[idx].textContent = `Yêu cầu rút Lần ${idx + 1} (Max ${fmt(cap)})`;
-      }
-    });
-
-    renderSpecStrip(tier);
-    renderStrategyCompare(tier);
-    applyPreset("balanced");
+    renderStepContent();
   }
 
-  document.querySelectorAll("[data-e2t-tier]").forEach((btn) => {
+  stepCards.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeStep = Number(btn.getAttribute("data-az-step")) || 1;
+      renderStepContent();
+    });
+  });
+
+  tierBtns.forEach((btn) => {
     btn.addEventListener("click", () => selectTier(btn.getAttribute("data-e2t-tier")));
   });
 
