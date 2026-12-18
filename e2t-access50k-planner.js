@@ -1,7 +1,8 @@
 /* ============================================================================
-   EARN2TRADE ACCESS (25K · 50K · 100K · 150K LIVESIM) — PAYOUT ROADMAP PLANNER
-   Unified tier-aware engine: renders Strategy A/B comparison & flexible
-   Wave 1–4 payout roadmap for 25K, 50K, 100K, and 150K Access accounts.
+   EARN2TRADE ACCESS (25K · 50K · 100K · 150K LIVESIM) — UNIFIED COCKPIT ENGINE
+   - Renders 6-tile Account Spec Strip (trading size + payout rules)
+   - Dynamically plots SVG Equity & Safety Cushion Chart from live inputs
+   - Renders Strategy A vs B comparison & Wave 1–4 Flexible Roadmap
    ============================================================================ */
 (function () {
   const curBalIn = document.getElementById("e2tCurBalance");
@@ -10,6 +11,8 @@
   const minBufIn = document.getElementById("e2tMinBuffer");
   const reqInputs = [1, 2, 3, 4].map((i) => document.getElementById("e2tReq" + i));
   const reqLabels = [1, 2, 3, 4].map((i) => document.getElementById("e2tReqLabel" + i));
+  const specStrip = document.getElementById("e2tTierSpecStrip");
+  const svgWrap = document.getElementById("e2tDynamicSvgWrap");
   const compareGrid = document.getElementById("e2tStrategyCompareGrid");
   const outBox = document.getElementById("e2tPlannerOutput");
   if (!curBalIn || !outBox || reqInputs.some((el) => !el)) return;
@@ -21,6 +24,8 @@
       floorLock: 25100,
       minWinDay: 100,
       caps: [1000, 1000, 1250, 1250],
+      riskGuide: "$75–$100/lệnh (2–3 MNQ / 2–3 MGC)",
+      dllGuide: "Không có Hard DLL · Self-DLL -$300/d",
       defaultBal: 25000,
       defaultDaysDone: 0,
       presets: {
@@ -35,6 +40,8 @@
       floorLock: 50100,
       minWinDay: 150,
       caps: [2000, 2000, 2500, 2500],
+      riskGuide: "$150–$200/lệnh (4–6 MNQ / 4–5 MGC)",
+      dllGuide: "Không có Hard DLL · Self-DLL -$600/d",
       defaultBal: 50600,
       defaultDaysDone: 2,
       presets: {
@@ -49,6 +56,8 @@
       floorLock: 100100,
       minWinDay: 200,
       caps: [2500, 2500, 3500, 3500],
+      riskGuide: "$300–$350/lệnh (7–10 MNQ / 8–10 MGC)",
+      dllGuide: "Không có Hard DLL · Self-DLL -$900/d",
       defaultBal: 100000,
       defaultDaysDone: 0,
       presets: {
@@ -63,6 +72,8 @@
       floorLock: 150100,
       minWinDay: 250,
       caps: [3000, 3000, 4500, 4500],
+      riskGuide: "$450/lệnh (10–11 MNQ / 11 MGC · max 12M)",
+      dllGuide: "Không có Hard DLL · Self-DLL -$1,350/d",
       defaultBal: 150000,
       defaultDaysDone: 0,
       presets: {
@@ -125,6 +136,135 @@
     return { rows, totalDaysAdded, totalNet, finalBal: bal, finalCushion: bal - tier.floorLock };
   }
 
+  function renderSpecStrip(tier) {
+    if (!specStrip) return;
+    specStrip.innerHTML = `
+      <div class="meta-tile">
+        <div class="meta-tile-label">Risk &amp; Size gợi ý</div>
+        <div class="meta-tile-val mono" style="color:var(--kz-cyan);font-size:13.5px">${tier.riskGuide}</div>
+      </div>
+      <div class="meta-tile">
+        <div class="meta-tile-label">Giới hạn lỗ ngày</div>
+        <div class="meta-tile-val" style="color:var(--kz-green);font-size:13.5px">${tier.dllGuide}</div>
+      </div>
+      <div class="meta-tile">
+        <div class="meta-tile-label">Sàn khóa (Floor Lock)</div>
+        <div class="meta-tile-val mono" style="color:var(--kz-rose)">${fmt(tier.floorLock)}</div>
+      </div>
+      <div class="meta-tile">
+        <div class="meta-tile-label">Ngày thắng (≥ 5 ngày)</div>
+        <div class="meta-tile-val mono" style="color:var(--kz-gold)">≥ ${fmt(tier.minWinDay)}/ngày</div>
+      </div>
+      <div class="meta-tile">
+        <div class="meta-tile-label">Max Đợt 1–2 (Net 45%)</div>
+        <div class="meta-tile-val mono">${fmt(tier.caps[0])} <span style="color:var(--kz-green)">(${fmt(tier.caps[0] * 0.45)} net)</span></div>
+      </div>
+      <div class="meta-tile">
+        <div class="meta-tile-label">Max Đợt 3+ (Net 45%)</div>
+        <div class="meta-tile-val mono">${fmt(tier.caps[2])} <span style="color:var(--kz-green)">(${fmt(tier.caps[2] * 0.45)} net)</span></div>
+      </div>
+    `;
+  }
+
+  function renderDynamicSvg(tier, startBal, res) {
+    if (!svgWrap) return;
+    const W = 1040;
+    const H = 250;
+    const padL = 78;
+    const padR = 28;
+    const padT = 36;
+    const padB = 34;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const allVals = [tier.floorLock, startBal];
+    res.rows.forEach((r) => {
+      allVals.push(r.balBefore, r.balAfter);
+    });
+    const minVal = Math.min(...allVals) - (tier.startBal * 0.004);
+    const maxVal = Math.max(...allVals) + (tier.startBal * 0.012);
+    const span = Math.max(100, maxVal - minVal);
+
+    const yOf = (v) => Math.round(padT + plotH - ((v - minVal) / span) * plotH);
+    const floorY = yOf(tier.floorLock);
+
+    const points = [{ x: padL, y: yOf(startBal), label: "Start", val: startBal }];
+    const stepW = plotW / 4;
+    res.rows.forEach((r, idx) => {
+      const peakX = Math.round(padL + stepW * (idx + 0.68));
+      const dropX = Math.round(padL + stepW * (idx + 0.96));
+      points.push({
+        x: peakX,
+        y: yOf(r.balBefore),
+        isPeak: true,
+        wave: r.wave,
+        net: r.net,
+        cushion: r.cushion,
+        balBefore: r.balBefore,
+        days: r.cumDays
+      });
+      points.push({
+        x: dropX,
+        y: yOf(r.balAfter),
+        isDrop: true,
+        gross: r.gross,
+        balAfter: r.balAfter
+      });
+    });
+
+    const linePath = points.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ");
+    const areaPath = `${linePath} L ${points[points.length - 1].x} ${floorY} L ${padL} ${floorY} Z`;
+
+    const nodesHtml = points
+      .map((p) => {
+        if (p.isPeak) {
+          const boxW = 152;
+          const boxX = Math.min(W - boxW - 8, Math.max(padL, p.x - boxW / 2));
+          const boxY = Math.max(6, p.y - 54);
+          return `
+            <circle cx="${p.x}" cy="${p.y}" r="5.5" fill="#34D399" stroke="#0B162C" stroke-width="2"/>
+            <rect x="${boxX}" y="${boxY}" width="${boxW}" height="44" rx="8" fill="#0B162C" stroke="#34D399" stroke-opacity="0.65"/>
+            <text x="${boxX + boxW / 2}" y="${boxY + 16}" text-anchor="middle" fill="#F3BE62" font-size="10.5" font-family="JetBrains Mono" font-weight="800">LẦN ${p.wave} (N${p.days}): +${fmt(p.net)} net</text>
+            <text x="${boxX + boxW / 2}" y="${boxY + 32}" text-anchor="middle" fill="#CBD5E1" font-size="10" font-family="JetBrains Mono">${fmt(p.balBefore)} · Đệm ${fmt(p.cushion)}</text>
+          `;
+        }
+        if (p.isDrop) {
+          return `<circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#38D5E7"/>`;
+        }
+        return `
+          <circle cx="${p.x}" cy="${p.y}" r="5" fill="#38D5E7"/>
+          <text x="${p.x}" y="${Math.min(H - 10, p.y + 18)}" text-anchor="middle" fill="#E2E8F0" font-size="10" font-family="JetBrains Mono" font-weight="700">${fmt(p.val)}</text>
+        `;
+      })
+      .join("");
+
+    svgWrap.innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:660px;height:auto;display:block" role="img" aria-label="Biểu đồ lộ trình số dư và sàn khóa ${tier.label}">
+        <defs>
+          <linearGradient id="e2tDynGrad" x1="0" y1="0" x2="${W}" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38D5E7"/>
+            <stop offset="50%" stop-color="#34D399"/>
+            <stop offset="100%" stop-color="#F3BE62"/>
+          </linearGradient>
+          <linearGradient id="e2tDynArea" x1="0" y1="0" x2="0" y2="${H}" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#34D399" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="#34D399" stop-opacity="0.01"/>
+          </linearGradient>
+        </defs>
+        <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4 5"/>
+        <line x1="${padL}" y1="${Math.round(padT + plotH / 2)}" x2="${W - padR}" y2="${Math.round(padT + plotH / 2)}" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4 5"/>
+        <line x1="${padL}" y1="${floorY}" x2="${W - padR}" y2="${floorY}" stroke="#FB7185" stroke-width="2.2" stroke-dasharray="6 4"/>
+        <text x="8" y="${padT + 4}" fill="#94A3B8" font-size="10.5" font-family="JetBrains Mono">${fmt(maxVal)}</text>
+        <text x="8" y="${floorY + 4}" fill="#FB7185" font-size="10.5" font-family="JetBrains Mono" font-weight="700">${fmt(tier.floorLock)}</text>
+        <rect x="${padL + 14}" y="${Math.max(padT, floorY - 12)}" width="215" height="22" rx="6" fill="#0B162C" stroke="#FB7185" stroke-opacity="0.7"/>
+        <text x="${padL + 121}" y="${Math.max(padT + 14, floorY + 2)}" text-anchor="middle" fill="#FDA4AF" font-size="10" font-family="JetBrains Mono" font-weight="700">KHÓA SÀN CỨNG: ${fmt(tier.floorLock)}</text>
+        <path d="${areaPath}" fill="url(#e2tDynArea)"/>
+        <path d="${linePath}" fill="none" stroke="url(#e2tDynGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        ${nodesHtml}
+      </svg>
+    `;
+  }
+
   function renderStrategyCompare(tier) {
     if (!compareGrid) return;
     const fast = computeRoadmap(tier, tier.startBal, 0, tier.presets.fast.daily, tier.presets.fast.minBuf, tier.presets.fast.reqs);
@@ -149,7 +289,7 @@
       <div class="meta-tile" style="padding:14px;border-left:3px solid var(--kz-cyan)">
         <div class="mono" style="font-size:11px;font-weight:800;color:var(--kz-cyan);margin-bottom:4px">CHIẾN LƯỢC A · RÚT NHANH NHẤT (${tier.label.toUpperCase()})</div>
         <div style="font-size:12.5px;color:var(--kz-text2);margin-bottom:10px">
-          Với <strong>+${fmt(tier.presets.fast.daily)}/ngày</strong> (sàn khóa <strong>${fmt(tier.floorLock)}</strong>): ${tier.presets.fast.label} để thu tiền về sớm nhất.
+          Với <strong>+${fmt(tier.presets.fast.daily)}/ngày</strong> (sàn khóa <strong>${fmt(tier.floorLock)}</strong>): ${tier.presets.fast.label}.
         </div>
         <div class="table-wrap">
           <table class="prop-table">
@@ -162,7 +302,7 @@
       <div class="meta-tile" style="padding:14px;border-left:3px solid var(--kz-gold)">
         <div class="mono" style="font-size:11px;font-weight:800;color:var(--kz-gold);margin-bottom:4px">CHIẾN LƯỢC B · KHUYÊN DÙNG (${tier.label.toUpperCase()})</div>
         <div style="font-size:12.5px;color:var(--kz-text2);margin-bottom:10px">
-          Với <strong>+${fmt(tier.presets.balanced.daily)}/ngày</strong>: ${tier.presets.balanced.label} — tối ưu Max Cap &amp; an toàn tâm lý.
+          Với <strong>+${fmt(tier.presets.balanced.daily)}/ngày</strong>: ${tier.presets.balanced.label}.
         </div>
         <div class="table-wrap">
           <table class="prop-table">
@@ -189,7 +329,7 @@
     const warnDaily =
       daily < tier.minWinDay
         ? `<div style="margin-bottom:12px;padding:10px 14px;border-radius:10px;background:rgba(251,113,133,0.12);border:1px solid rgba(251,113,133,0.35);color:var(--kz-rose);font-size:13px">
-            ⚠️ Lưu ý: Gói <strong>${tier.label}</strong> yêu cầu mỗi ngày thắng phải đạt tối thiểu <strong>${fmt(tier.minWinDay)}/ngày</strong> mới được tính vào 5 ngày rút tiền. Với mức <strong>${fmt(daily)}/ngày</strong>, bạn cần tăng target ngày lên ≥ ${fmt(tier.minWinDay)}.
+            Lưu ý: Gói <strong>${tier.label}</strong> yêu cầu mỗi ngày thắng đạt tối thiểu <strong>${fmt(tier.minWinDay)}/ngày</strong> mới tính vào 5 ngày rút tiền. Với mức <strong>${fmt(daily)}/ngày</strong>, bạn cần tăng target ngày lên ≥ ${fmt(tier.minWinDay)}.
           </div>`
         : "";
 
@@ -201,6 +341,8 @@
       minBuf,
       reqInputs.map((el) => el.value)
     );
+
+    renderDynamicSvg(tier, startBal, res);
 
     const lowThresh = Math.round(tier.minWinDay * 3.5);
     const safeThresh = Math.round(tier.minWinDay * 6);
@@ -308,6 +450,7 @@
       }
     });
 
+    renderSpecStrip(tier);
     renderStrategyCompare(tier);
     applyPreset("balanced");
   }
