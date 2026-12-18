@@ -21,7 +21,7 @@
     .st-hero-size-val{font-size:clamp(28px,4vw,40px);font-weight:800;color:var(--kz-strong);line-height:1.1;margin:4px 0}
     .st-preset-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
     .st-preset-btn{padding:5px 11px;border-radius:8px;border:1px solid var(--kz-line2);background:var(--kz-surface2);color:var(--kz-text2);font-size:12px;font-weight:700;cursor:pointer;transition:.16s}
-    .st-preset-btn:hover{border-color:var(--kz-cyan);color:var(--kz-strong)}
+    .st-preset-btn:hover,.st-preset-btn.active{border-color:var(--kz-cyan);color:var(--kz-strong);background:rgba(56,213,231,.12)}
     .st-guard-box{margin-top:12px;padding:12px 14px;border-radius:11px;background:var(--kz-surface2);border:1px solid var(--kz-line2);font-size:13px;color:var(--kz-text2);display:grid;gap:8px}
     .st-check-list{display:grid;gap:10px;margin-top:14px}
     .st-check-item{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:12px;background:var(--kz-surface2);border:1px solid var(--kz-line);font-size:13.5px;color:var(--kz-text2);cursor:pointer;transition:.18s}
@@ -496,59 +496,56 @@
             </table>
           </div>
 
-          <!-- 2 Payout Strategies Comparison (+$300/day) & Flexible Payout Roadmap Planner -->
+          <!-- All-Tier Access (25K / 50K / 100K / 150K) Payout Strategies & Flexible Roadmap Planner -->
           <div id="e2tAccess50kPlannerWrap" style="margin-bottom:22px;padding:18px;border-radius:14px;background:var(--kz-surface2);border:1px solid rgba(56,213,231,0.3)">
             <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px">
               <div>
-                <span class="tag tag-cyan" style="margin-bottom:6px">📅 LỘ TRÌNH RÚT TIỀN ĐỀU +$300/NGÀY &amp; BẢNG TÍNH LINH HOẠT</span>
-                <h4 style="margin:0;font-size:18px;font-weight:800;color:var(--kz-strong)">So Sánh 2 Chiến Lược Rút Tiền &amp; Tùy Chỉnh Mục Tiêu Lần 1 → Lần 4</h4>
+                <span class="tag tag-cyan" style="margin-bottom:6px">📅 LỘ TRÌNH RÚT TIỀN ĐỦ 4 SIZE ACCESS: 25K · 50K · 100K · 150K</span>
+                <h4 style="margin:0;font-size:18px;font-weight:800;color:var(--kz-strong)">Chọn Gói Tài Khoản Live Access Để Xem 2 Chiến Lược &amp; Tùy Chỉnh Lộ Trình</h4>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <button type="button" class="st-preset-btn" data-preset-strategy="fast">⚡ Nạp Chiến lược A ($1,500)</button>
-                <button type="button" class="st-preset-btn active" data-preset-strategy="balanced">🛡️ Nạp Chiến lược B ($2,000 ★)</button>
-                <button type="button" class="st-preset-btn" data-preset-strategy="safe53k">🏦 Nạp Mốc $53K (Đệm $1,900)</button>
+                <button type="button" class="st-preset-btn" data-e2t-tier="25k">Access 25K (Cap $1K–$1.25K)</button>
+                <button type="button" class="st-preset-btn active" data-e2t-tier="50k">Access 50K (Cap $2K–$2.5K)</button>
+                <button type="button" class="st-preset-btn" data-e2t-tier="100k">Access 100K (Cap $2.5K–$3.5K)</button>
+                <button type="button" class="st-preset-btn" data-e2t-tier="150k">Access 150K (Cap $3K–$4.5K)</button>
               </div>
             </div>
 
-            <div class="st-grid-2" style="margin-bottom:16px">
-              <div class="meta-tile" style="padding:14px;border-left:3px solid var(--kz-cyan)">
-                <div class="mono" style="font-size:11px;font-weight:800;color:var(--kz-cyan);margin-bottom:4px">CHIẾN LƯỢC A · RÚT NHANH NHẤT (NGÀY 5 · $51,500)</div>
-                <div style="font-size:12.5px;color:var(--kz-text2);margin-bottom:10px">Rút ngay khi đủ 5 ngày thắng (+$300/d): lấy tiền về sớm nhất tuần 1, đệm còn <strong>$650</strong>.</div>
-                <div class="table-wrap">
-                  <table class="prop-table">
-                    <thead><tr><th>Lần</th><th>Ngày</th><th>Số dư</th><th>Yêu cầu</th><th>Thực nhận</th><th>Đệm</th></tr></thead>
-                    <tbody>
-                      <tr><td class="col-label">Lần 1</td><td class="mono">Ngày 5</td><td class="mono">$51,500</td><td class="mono">$1,500</td><td class="mono" style="color:var(--kz-green);font-weight:700">$675</td><td class="mono" style="color:var(--kz-gold)">$650</td></tr>
-                      <tr><td class="col-label">Lần 2</td><td class="mono">Ngày 10</td><td class="mono">$52,250</td><td class="mono">$2,000</td><td class="mono" style="color:var(--kz-green);font-weight:700">$900</td><td class="mono">$1,150</td></tr>
-                      <tr><td class="col-label">Lần 3</td><td class="mono">Ngày 15</td><td class="mono">$52,750</td><td class="mono">$2,500</td><td class="mono" style="color:var(--kz-green);font-weight:700">$1,125</td><td class="mono">$1,400</td></tr>
-                      <tr><td class="col-label">Lần 4</td><td class="mono">Ngày 20</td><td class="mono">$53,000</td><td class="mono">$2,500</td><td class="mono" style="color:var(--kz-green);font-weight:700">$1,125</td><td class="mono">$1,650</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              <div class="meta-tile" style="padding:14px;border-left:3px solid var(--kz-gold)">
-                <div class="mono" style="font-size:11px;font-weight:800;color:var(--kz-gold);margin-bottom:4px">CHIẾN LƯỢC B · KHUYÊN DÙNG (NGÀY 7 · $52,100)</div>
-                <div style="font-size:12.5px;color:var(--kz-text2);margin-bottom:10px">Thêm 2 ngày lấy trọn Max Cap ($900) &amp; giữ đệm <strong>$1,000</strong>. Mốc <strong>$53,000</strong> đệm <strong>$1,900</strong> nhưng Lần 1 vẫn max $900.</div>
-                <div class="table-wrap">
-                  <table class="prop-table">
-                    <thead><tr><th>Lần</th><th>Ngày</th><th>Số dư</th><th>Yêu cầu</th><th>Thực nhận</th><th>Đệm</th></tr></thead>
-                    <tbody>
-                      <tr><td class="col-label">Lần 1</td><td class="mono">Ngày 7</td><td class="mono">$52,100</td><td class="mono">$2,000</td><td class="mono" style="color:var(--kz-green);font-weight:700">$900</td><td class="mono" style="color:var(--kz-green)">$1,000</td></tr>
-                      <tr><td class="col-label">Lần 2</td><td class="mono">Ngày 12</td><td class="mono">$52,600</td><td class="mono">$2,000</td><td class="mono" style="color:var(--kz-green);font-weight:700">$900</td><td class="mono" style="color:var(--kz-green)">$1,500</td></tr>
-                      <tr><td class="col-label">Lần 3</td><td class="mono">Ngày 17</td><td class="mono">$53,100</td><td class="mono">$2,500</td><td class="mono" style="color:var(--kz-green);font-weight:700">$1,125</td><td class="mono" style="color:var(--kz-green)">$1,750</td></tr>
-                      <tr><td class="col-label">Lần 4</td><td class="mono">Ngày 22</td><td class="mono">$53,350</td><td class="mono">$2,500</td><td class="mono" style="color:var(--kz-green);font-weight:700">$1,125</td><td class="mono" style="color:var(--kz-green)">$2,000</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
+            <!-- All 4 Access Tiers Quick Reference Table -->
+            <div class="table-wrap" style="margin-bottom:16px">
+              <table class="prop-table">
+                <thead>
+                  <tr>
+                    <th>Gói Live Access</th>
+                    <th>Sàn khóa (Floor Lock)</th>
+                    <th>Lãi/ngày thắng (≥5 ngày)</th>
+                    <th>Trần Lần 1–2 (Net 45%)</th>
+                    <th>Trần Lần 3+ (Net 45%)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="col-label">25K Access</td><td class="mono">$25,100</td><td class="mono">≥ $100/ngày</td><td class="mono">$1,000 → <strong style="color:var(--kz-green)">$450 net</strong></td><td class="mono">$1,250 → <strong style="color:var(--kz-green)">$563 net</strong></td></tr>
+                  <tr><td class="col-label">50K Access</td><td class="mono">$50,100</td><td class="mono">≥ $150/ngày</td><td class="mono">$2,000 → <strong style="color:var(--kz-green)">$900 net</strong></td><td class="mono">$2,500 → <strong style="color:var(--kz-green)">$1,125 net</strong></td></tr>
+                  <tr><td class="col-label">100K Access</td><td class="mono">$100,100</td><td class="mono">≥ $200/ngày</td><td class="mono">$2,500 → <strong style="color:var(--kz-green)">$1,125 net</strong></td><td class="mono">$3,500 → <strong style="color:var(--kz-green)">$1,575 net</strong></td></tr>
+                  <tr><td class="col-label">150K Access</td><td class="mono">$150,100</td><td class="mono">≥ $250/ngày</td><td class="mono">$3,000 → <strong style="color:var(--kz-green)">$1,350 net</strong></td><td class="mono">$4,500 → <strong style="color:var(--kz-green)">$2,025 net</strong></td></tr>
+                </tbody>
+              </table>
             </div>
 
-            <div class="mono" style="font-size:11px;font-weight:800;color:var(--kz-cyan);margin-bottom:10px">🎛️ BẢNG TÍNH LỘ TRÌNH RÚT TIỀN LINH HOẠT (TÙY CHỈNH SỐ LIỆU CỦA BẠN)</div>
+            <div id="e2tStrategyCompareGrid" class="st-grid-2" style="margin-bottom:16px"></div>
+
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
+              <div class="mono" style="font-size:11px;font-weight:800;color:var(--kz-cyan)">🎛️ BẢNG TÍNH LỘ TRÌNH RÚT TIỀN LINH HOẠT (TÙY CHỈNH SỐ LIỆU CỦA BẠN)</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="st-preset-btn" data-preset-strategy="fast">⚡ Chiến lược A (Rút nhanh)</button>
+                <button type="button" class="st-preset-btn active" data-preset-strategy="balanced">🛡️ Chiến lược B (Khuyên dùng ★)</button>
+                <button type="button" class="st-preset-btn" data-preset-strategy="safe">🏦 Đệm dày</button>
+              </div>
+            </div>
             <div class="form-row" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
               <div class="field">
                 <label for="e2tCurBalance">Số dư hiện tại ($)</label>
-                <input type="number" id="e2tCurBalance" value="50600" min="50000" step="100" class="mono" />
+                <input type="number" id="e2tCurBalance" value="50600" min="25000" step="100" class="mono" />
               </div>
               <div class="field">
                 <label for="e2tDaysDone">Số ngày thắng đã có (Lần 1)</label>
@@ -565,19 +562,19 @@
             </div>
             <div class="form-row" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:8px">
               <div class="field">
-                <label for="e2tReq1">Yêu cầu rút Lần 1 (Max $2,000)</label>
+                <label id="e2tReqLabel1" for="e2tReq1">Yêu cầu rút Lần 1 (Max $2,000)</label>
                 <input type="number" id="e2tReq1" value="2000" min="500" max="2000" step="100" class="mono" />
               </div>
               <div class="field">
-                <label for="e2tReq2">Yêu cầu rút Lần 2 (Max $2,000)</label>
+                <label id="e2tReqLabel2" for="e2tReq2">Yêu cầu rút Lần 2 (Max $2,000)</label>
                 <input type="number" id="e2tReq2" value="2000" min="500" max="2000" step="100" class="mono" />
               </div>
               <div class="field">
-                <label for="e2tReq3">Yêu cầu rút Lần 3 (Max $2,500)</label>
+                <label id="e2tReqLabel3" for="e2tReq3">Yêu cầu rút Lần 3 (Max $2,500)</label>
                 <input type="number" id="e2tReq3" value="2500" min="500" max="2500" step="100" class="mono" />
               </div>
               <div class="field">
-                <label for="e2tReq4">Yêu cầu rút Lần 4 (Max $2,500)</label>
+                <label id="e2tReqLabel4" for="e2tReq4">Yêu cầu rút Lần 4 (Max $2,500)</label>
                 <input type="number" id="e2tReq4" value="2500" min="500" max="2500" step="100" class="mono" />
               </div>
             </div>
