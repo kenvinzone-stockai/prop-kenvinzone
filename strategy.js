@@ -452,14 +452,15 @@
       target: 3000,
       targetStep2: 0,
       dailyLimit: 1200,
+      isSoftDll: true,
       maxLoss: 2000,
-      ddType: "EOD Drawdown $2,000 (chỉ cập nhật cuối ngày • Master khóa ở $50,100)",
-      ddTypeEn: "$2,000 EOD Drawdown (updates at close • Master locks at $50,100)",
+      ddType: "EOD Drawdown $2,000 (chỉ cập nhật cuối ngày • Master khóa ở $50,100 & KHÔNG đổi sang Intraday)",
+      ddTypeEn: "$2,000 EOD Drawdown (updates at close • Master locks at $50,100 & NEVER switches to Intraday)",
       consistency: 0,
-      consistencyLabel: "Vòng thi: Không giới hạn • Master Payout: 40% Consistency (khuyên khóa +$1,100/d)",
-      consistencyLabelEn: "Eval: None • Master Payout: 40% Consistency (recommended lock +$1,100/d)",
-      newsRule: "Cho phép đánh tin tức bình thường • ĐƯỢC phép Copy Trade nhiều tài khoản (tối đa 5 Master!)",
-      newsRuleEn: "News allowed • Copy Trading ALLOWED across up to 5 Master accounts via Rithmic!",
+      consistencyLabel: "Vòng thi: Không giới hạn • Master Payout: 35% Consistency (khuyên khóa +$1,100/d)",
+      consistencyLabelEn: "Eval: None • Master Payout: 35% Consistency (recommended lock +$1,100/d)",
+      newsRule: "Cho phép đánh tin tức • ĐƯỢC phép Copy Trade tối đa 5 TK Master (Tradovate / Rithmic)",
+      newsRuleEn: "News allowed • Copy Trading ALLOWED across up to 5 Master accounts (Tradovate / Rithmic)!",
       resetClock: "Đóng toàn bộ lệnh & hủy lệnh chờ trước 3:59 PM CT (03:59 sáng VN Hè / 04:59 Đông)",
       resetClockEn: "Flat all positions & cancel orders by 3:59 PM CT (03:59 AM ICT Summer / 04:59 Winter)",
       defaultRiskPct: 0.4,
@@ -482,28 +483,28 @@
         { id: "MCL", label: "MCL — Micro Crude Oil ($100/pt • $1/tick)", ptVal: 100, defaultSl: 0.3, micro: null }
       ],
       roadmap: [
-        { step: "Lợi thế số 1 của Momentum Opt 2 EOD: $0 Phí kích hoạt & Soft DLL!", detail: "Áp mã 5BAAG (-30%) chỉ ~$100/tháng, đỗ lên Master $0 phí kích hoạt (tiết kiệm ngay $148 so với Qualification!). Soft DLL $1,200 chạm chỉ khóa giao dịch hết ngày, KHÔNG cháy tài khoản!" },
-        { step: "Đánh chuẩn 4–6 Micros ($150–$200/lệnh) theo EOD $2,000", detail: "Momentum Opt 2 áp dụng Scaling hợp đồng (tối đa 4 Minis). Khởi đầu chỉ cần đi 4–5 MNQ (SL 20pt = $160–$200) → có trọn vẹn 10 viên đạn trước sàn $2,000." },
-        { step: "Vòng thi không có Consistency, nhưng vẫn nên khóa lãi +$1,100/ngày", detail: "Rèn thói quen chia đều 3 ngày (3 × +$1,000 = $3,000) để khi sang Master Account (có luật 40% Consistency khi rút tiền) bạn không bị sốc tâm lý!" },
-        { step: "Lên Master: Giữ 100% cho $10K đầu tiên & Tận dụng Copy Trade 5 TK", detail: "Bulenox cho phép copy tối đa 5 TK Master cùng lúc (NinjaTrader / Quantower qua Rithmic). Vượt Safety Reserve ($2,100) là mở cổng rút $1,500/lần cho 3 lần đầu, từ lần 4 bỏ trần!" }
+        { step: "Lợi thế số 1 của Momentum Opt 2 EOD: $0 Phí kích hoạt & Soft DLL!", detail: "Áp mã 5BAAG (-30%) chỉ ~$100/tháng, đỗ lên Master $0 phí kích hoạt! Soft DLL $1,200 chạm chỉ tạm khóa giao dịch hết ngày, KHÔNG cháy tài khoản (và được gỡ bỏ sau khi Master khóa sàn $50,100)." },
+        { step: "Đánh chuẩn 4–6 Micros ($150–$200/lệnh) theo EOD $2,000 (Không Scaling)", detail: "Momentum Option 2 dùng EOD cố định suốt vòng đời (vòng thi → Master → Live, KHÔNG đổi sang Intraday Trailing) và không áp Scaling Plan. Đi 4–5 MNQ (SL 20pt = $160–$200) → có 10 viên đạn trước sàn $2,000." },
+        { step: "Vòng thi không có Consistency, nhưng vẫn nên khóa lãi +$1,100/ngày", detail: "Rèn thói quen chia đều 3 ngày (3 × +$1,000 = $3,000) để khi sang Momentum Master (áp dụng Consistency 35% khi rút tiền) bạn luôn đạt điều kiện duyệt ngay!" },
+        { step: "Lên Master: Giữ 100% cho $10K đầu & Copy Trade 5 TK qua Tradovate", detail: "Bulenox cho phép copy tối đa 5 TK Master cùng lúc (ưu tiên chuyển sang Tradovate thay Rithmic để kết nối mượt). Vượt ngưỡng $53,000 là mở cổng rút $1,500 → $2,000 → $2,500 → $3,000!" }
       ],
       roadmapEn: [
-        { step: "Momentum Opt 2 EOD Edge: $0 Activation & Soft-Pause DLL", detail: "With code 5BAAG (-30% ≈ $100/mo), passing incurs $0 Master activation fee! Soft DLL ($1,200) only pauses trading until next session — it does NOT blow the account." },
-        { step: "Trade 4–6 Micros ($150–$200/trade) Inside $2,000 EOD", detail: "Option 2 uses Scaling (up to 4 Minis). Starting with 4–5 MNQ (20pt SL = $160–$200) provides a 10-loss runway." },
-        { step: "No Eval Consistency, Still Lock Daily Profit at +$1,100", detail: "Build the 3-day pass rhythm (3 × +$1,000 = $3,000) so you seamlessly comply with the 40% Master Payout Consistency rule." },
-        { step: "Master Phase: Keep 100% of First $10K & Copy Up to 5 Accounts", detail: "Bulenox permits copying up to 5 Master accounts via Rithmic. Clear Safety Reserve to unlock $1,500 caps on first 3 payouts (uncapped from payout #4)." }
+        { step: "Momentum Opt 2 EOD Edge: $0 Activation & Soft-Pause DLL", detail: "With code 5BAAG (-30% ≈ $100/mo), passing incurs $0 Master activation fee! Soft DLL ($1,200) only pauses trading until next session — it does NOT blow the account (and is removed after locking $50,100)." },
+        { step: "Trade 4–6 Micros ($150–$200/trade) Inside $2,000 EOD (No Scaling)", detail: "Momentum Option 2 keeps EOD permanently (never switches to Intraday Trailing) with no scaling plan. Starting with 4–5 MNQ (20pt SL = $160–$200) gives a 10-loss runway." },
+        { step: "No Eval Consistency, Still Lock Daily Profit at +$1,100", detail: "Build the 3-day pass rhythm (3 × +$1,000 = $3,000) so you seamlessly comply with Momentum Master's 35% Payout Consistency rule." },
+        { step: "Master Phase: Keep 100% of First $10K & Copy Up to 5 Accounts via Tradovate", detail: "Bulenox permits copying up to 5 Master accounts (prefer Tradovate over Rithmic for stability). Cross $53,000 to unlock $1.5K → $2K → $2.5K → $3K payout caps!" }
       ],
       rulesChecklist: [
-        "Đã kiểm tra đúng Scaling Plan Option 2 hiện tại (không mở vượt số hợp đồng được phép ở bậc số dư hiện tại).",
+        "Ưu tiên chọn/chuyển hạ tầng sang Tradovate thay Rithmic để kết nối mượt hơn (đăng nhập trình duyệt lần đầu ký thỏa thuận data).",
         "Đặt Personal Stop -$600/ngày (cách xa Soft DLL -$1,200) và đóng phẳng toàn bộ lệnh trước 3:50 PM CT (hạn chót 3:59 PM CT).",
-        "Nếu đã lên Master Account: giữ ngày lãi lớn nhất ≤ 40% tổng lãi chu kỳ để đủ điều kiện rút tiền ngay.",
-        "Chỉ dùng Copy Trader giữa các tài khoản Bulenox của chính bạn (không copy chéo sang tài khoản Earn2Trade!)."
+        "Nếu đã lên Momentum Master: giữ ngày lãi lớn nhất ≤ 35% tổng lãi chu kỳ để đủ điều kiện rút tiền ngay.",
+        "Chỉ dùng Copy Trader cá nhân giữa các tài khoản Bulenox của chính bạn (không copy chéo sang tài khoản Earn2Trade!)."
       ],
       rulesChecklistEn: [
-        "Verified current Option 2 Scaling tier contract limit before entering.",
+        "Prefer Tradovate over Rithmic for smoother connection (sign data agreements via browser on first login).",
         "Personal Daily Stop -$600 (inside -$1,200 Soft DLL) and flattening all positions by 3:50 PM CT (3:59 PM CT cutoff).",
-        "If on Master Account: keeping best day ≤ 40% of payout cycle profit for smooth withdrawals.",
-        "Using Copy Trader strictly across your own Bulenox accounts (never cross-copy with Earn2Trade!)."
+        "If on Momentum Master: keeping best day ≤ 35% of payout cycle profit for smooth withdrawals.",
+        "Using personal Copy Trader strictly across your own Bulenox accounts (never cross-copy with Earn2Trade!)."
       ]
     },
 
@@ -521,14 +522,15 @@
       target: 6000,
       targetStep2: 0,
       dailyLimit: 2500,
+      isSoftDll: true,
       maxLoss: 3000,
       ddType: "EOD Drawdown $3,000 (chỉ cập nhật cuối ngày • Master khóa ở $100,100)",
       ddTypeEn: "$3,000 EOD Drawdown (updates at close • Master locks at $100,100)",
       consistency: 0,
-      consistencyLabel: "Vòng thi: Không giới hạn • Master Payout: 40% Consistency (khuyên khóa +$2,000/d)",
-      consistencyLabelEn: "Eval: None • Master Payout: 40% Consistency (recommended lock +$2,000/d)",
-      newsRule: "Cho phép đánh tin tức bình thường • ĐƯỢC phép Copy Trade tối đa 5 TK Master",
-      newsRuleEn: "News allowed • Copy Trading ALLOWED across up to 5 Master accounts",
+      consistencyLabel: "Vòng thi: Không giới hạn • Master Payout: 35% Consistency (khuyên khóa +$2,000/d)",
+      consistencyLabelEn: "Eval: None • Master Payout: 35% Consistency (recommended lock +$2,000/d)",
+      newsRule: "Cho phép đánh tin tức • ĐƯỢC phép Copy Trade tối đa 5 TK Master (Tradovate / Rithmic)",
+      newsRuleEn: "News allowed • Copy Trading ALLOWED across up to 5 Master accounts (Tradovate / Rithmic)",
       resetClock: "Đóng toàn bộ lệnh & hủy lệnh chờ trước 3:59 PM CT (03:59 sáng VN Hè / 04:59 Đông)",
       resetClockEn: "Flat all positions & cancel orders by 3:59 PM CT (03:59 AM ICT Summer / 04:59 Winter)",
       defaultRiskPct: 0.3,
@@ -554,24 +556,24 @@
         { step: "Tiết kiệm $248 phí kích hoạt Master nhờ gói Momentum $100K", detail: "Áp mã 5BAAG (-30%) còn ~$173.60/tháng và $0 kích hoạt khi đỗ. Chú ý EOD Drawdown là $3,000 cho Target $6,000 (tỷ lệ 1 : 2) nên phải quản trị risk chặt hơn gói $50K." },
         { step: "Giữ Risk chuẩn 0.3% ($300/lệnh = 7–8 MNQ hoặc 7–8 MGC)", detail: "Với EOD $3,000, risk $300/lệnh cho bạn đúng 10 viên đạn liên tiếp. Cài Personal Stop -$900/ngày (chỉ bằng 36% Soft DLL $2,500) để không bao giờ bị rút máu sâu trong 1 phiên." },
         { step: "Lộ trình 3–4 phiên pass gọn: +$1,800 đến +$2,000/ngày", detail: "Cần 10 lệnh thắng 2R (+$600/lệnh) rải đều 3–4 ngày. Khi đạt +$4,500, hạ risk về $200/lệnh để chốt $1,500 cuối an toàn." },
-        { step: "Lên Master $100K: 100% $10K đầu & Trần rút $1,750 (3 lần đầu)", detail: "Tích lũy vượt Safety Reserve ($3,100), giữ ngày lãi lớn nhất ≤ 40% tổng lãi chu kỳ. Từ lần rút thứ 4 trở đi gỡ hoàn toàn trần rút!" }
+        { step: "Lên Master $100K: 100% $10K đầu & Trần rút $1,750 (3 lần đầu)", detail: "Tích lũy vượt Safety Reserve ($3,100), giữ ngày lãi lớn nhất ≤ 35% tổng lãi chu kỳ. Từ lần rút thứ 4 trở đi gỡ hoàn toàn trần rút!" }
       ],
       roadmapEn: [
         { step: "Save $248 Activation Fee with Momentum $100K", detail: "Code 5BAAG (-30% ≈ $173.60/mo) with $0 Master activation. Note the tighter 2:1 Target-to-EOD ratio ($6,000 / $3,000), requiring strict sizing." },
         { step: "Stick to 0.3% Risk ($300/trade = 7–8 MNQ or 7–8 MGC)", detail: "Gives a clean 10-SL runway inside $3,000 EOD. Personal daily stop -$900 (well inside $2,500 Soft DLL)." },
         { step: "3–4 Session Pass Plan: +$1,800 to +$2,000/day", detail: "Ten 2R wins (+$600 each) spread across 3–4 sessions. Drop risk to $200/trade once at +$4,500." },
-        { step: "Master $100K: 100% First $10K & $1,750 Cap (First 3 Payouts)", detail: "Clear Safety Reserve, keep best day ≤ 40% of cycle profits, and unlock uncapped withdrawals from payout #4." }
+        { step: "Master $100K: 100% First $10K & $1,750 Cap (First 3 Payouts)", detail: "Clear Safety Reserve, keep best day ≤ 35% of cycle profits, and unlock uncapped withdrawals from payout #4." }
       ],
       rulesChecklist: [
-        "Kiểm tra đúng bậc Scaling Option 2 hiện tại (tối đa 8 Minis khi đủ đệm) — ưu tiên đi Micros (7–8 MNQ/MGC).",
+        "Kiểm tra giới hạn 8 Minis / 80 Micros (Option 2) — ưu tiên đi Micros (7–8 MNQ/MGC) và dùng hạ tầng Tradovate.",
         "Cài Personal Stop -$900/ngày (tránh xa Soft DLL -$2,500) và đóng phẳng trước 3:50 PM CT.",
-        "Trên Master: kiểm tra tỷ trọng ngày lãi lớn nhất ≤ 40% trước khi gửi yêu cầu rút tiền.",
+        "Trên Master: kiểm tra tỷ trọng ngày lãi lớn nhất ≤ 35% trước khi gửi yêu cầu rút tiền.",
         "Nếu tổng âm chạm -$1,200 → tự động cắt nửa risk xuống $150/lệnh cho tới khi hồi về dương."
       ],
       rulesChecklistEn: [
-        "Verified Option 2 Scaling contract tier (up to 8 Minis) — sticking to 7–8 Micros.",
+        "Verified 8 Minis / 80 Micros cap (Option 2) — sticking to 7–8 Micros on Tradovate.",
         "Personal Daily Stop -$900 (inside -$2,500 Soft DLL) and flattening before 3:50 PM CT.",
-        "On Master: verified best day ≤ 40% of payout cycle profit.",
+        "On Master: verified best day ≤ 35% of payout cycle profit.",
         "If drawdown reaches -$1,200, auto-halve risk to $150/trade until recovered."
       ]
     },
@@ -590,14 +592,15 @@
       target: 1500,
       targetStep2: 0,
       dailyLimit: 600,
+      isSoftDll: true,
       maxLoss: 1000,
       ddType: "EOD Drawdown $1,000 (chỉ cập nhật cuối ngày • Master khóa ở $25,100)",
       ddTypeEn: "$1,000 EOD Drawdown (updates at close • Master locks at $25,100)",
       consistency: 0,
-      consistencyLabel: "Vòng thi: Không giới hạn • Master Payout: 40% Consistency (khuyên khóa +$550/d)",
-      consistencyLabelEn: "Eval: None • Master Payout: 40% Consistency (recommended lock +$550/d)",
-      newsRule: "Cho phép đánh tin tức • ĐƯỢC phép Copy Trade tối đa 5 TK Master",
-      newsRuleEn: "News allowed • Copy Trading ALLOWED across up to 5 Master accounts",
+      consistencyLabel: "Vòng thi: Không giới hạn • Master Payout: 35% Consistency (khuyên khóa +$550/d)",
+      consistencyLabelEn: "Eval: None • Master Payout: 35% Consistency (recommended lock +$550/d)",
+      newsRule: "Cho phép đánh tin tức • ĐƯỢC phép Copy Trade tối đa 5 TK Master (Tradovate / Rithmic)",
+      newsRuleEn: "News allowed • Copy Trading ALLOWED across up to 5 Master accounts (Tradovate / Rithmic)",
       resetClock: "Đóng toàn bộ lệnh & hủy lệnh chờ trước 3:59 PM CT (03:59 sáng VN Hè / 04:59 Đông)",
       resetClockEn: "Flat all positions & cancel orders by 3:59 PM CT (03:59 AM ICT Summer / 04:59 Winter)",
       defaultRiskPct: 0.4,
@@ -621,25 +624,25 @@
         { step: "Chi phí siêu nhẹ (~$65.80 sau mã 5BAAG -30%) & $0 Kích hoạt", detail: "Lý tưởng để tập đánh EOD hoặc nhân bản 3–5 tài khoản copy trade cùng lúc với số vốn khởi điểm cực thấp, không lo khoản phí kích hoạt $143 khi đỗ." },
         { step: "Chỉ đánh Micros (2–3 MNQ / MES / MGC — Risk $75–$100/lệnh)", detail: "Với EOD $1,000, risk $100/lệnh cho 10 lệnh SL liên tiếp. Soft DLL $600 tự khóa ngày nếu bạn mất kiểm soát — bảo vệ tài khoản khỏi cháy trong 1 phiên." },
         { step: "3 phiên pass gọn: 3 × +$500 = +$1,500", detail: "Chỉ cần 2–3 lệnh thắng 2R (+$200/lệnh) mỗi phiên là khóa máy nghỉ. Khi đạt +$1,150, hạ về 1–2 Micros ($50/lệnh) chốt $350 cuối." },
-        { step: "Lên Master $25K: 100% $10K đầu & Trần rút $1,000 (3 lần đầu)", detail: "Duy trì Consistency 40% trên Master để rút mượt $1,000/lần cho 3 chu kỳ đầu tiên." }
+        { step: "Lên Master $25K: 100% $10K đầu & Trần rút $1,000 (3 lần đầu)", detail: "Duy trì Consistency 35% trên Master để rút mượt $1,000/lần cho 3 chu kỳ đầu tiên." }
       ],
       roadmapEn: [
         { step: "Ultra-Low Entry (~$65.80 w/ 5BAAG -30%) & $0 Activation", detail: "Great for testing EOD discipline or scaling 3–5 copy-traded accounts without paying $143 Master activation." },
         { step: "Micros Only (2–3 MNQ / MES / MGC — $75–$100 Risk/Trade)", detail: "10-SL runway inside $1,000 EOD. Soft DLL $600 pauses the day automatically if hit." },
         { step: "3-Session Pass: 3 × +$500 = +$1,500", detail: "2–3 clean 2R wins (+$200) per session. Drop to 1–2 Micros once at +$1,150." },
-        { step: "Master $25K: 100% First $10K & $1,000 Cap (First 3 Payouts)", detail: "Maintain 40% payout consistency on Master for smooth $1,000 withdrawals." }
+        { step: "Master $25K: 100% First $10K & $1,000 Cap (First 3 Payouts)", detail: "Maintain 35% payout consistency on Master for smooth $1,000 withdrawals." }
       ],
       rulesChecklist: [
         "Chỉ dùng Micros (2–3 MNQ/MES/MGC) — không bật Mini NQ/ES/GC trên tài khoản EOD $1,000.",
         "Đặt Personal Stop -$300/ngày (bằng 50% Soft DLL -$600) và đóng phẳng trước 3:50 PM CT.",
         "Nếu tổng lỗ chạm -$400 → hạ về 1–2 Micros ($50/lệnh) cho đến khi hồi về dương.",
-        "Trên Master: giữ ngày lãi cao nhất ≤ 40% tổng lãi chu kỳ rút."
+        "Trên Master: giữ ngày lãi cao nhất ≤ 35% tổng lãi chu kỳ."
       ],
       rulesChecklistEn: [
         "Trading Micros only (2–3 MNQ/MES/MGC) — zero E-Minis on $1,000 EOD.",
         "Personal Daily Stop -$300 (50% of -$600 Soft DLL) and flat before 3:50 PM CT.",
         "At -$400 drawdown, cut to 1–2 Micros ($50/trade) until back to breakeven.",
-        "On Master: best day ≤ 40% of withdrawal cycle profits."
+        "On Master: best day ≤ 35% of withdrawal cycle profits."
       ]
     },
 
@@ -661,8 +664,8 @@
       ddType: "Intraday Trailing $2,000 (KÉO THEO CẢ LÃI ẢO! • Không Scaling)",
       ddTypeEn: "$2,000 Intraday Trailing (TRAILS UNREALIZED PROFIT! • No Scaling)",
       consistency: 0,
-      consistencyLabel: "Vòng thi: Không giới hạn • Master Payout: 40% Consistency (khuyên khóa +$1,100/d)",
-      consistencyLabelEn: "Eval: None • Master Payout: 40% Consistency (recommended lock +$1,100/d)",
+      consistencyLabel: "Vòng thi: Không giới hạn • Master Payout: 35% Consistency (khuyên khóa +$1,100/d)",
+      consistencyLabelEn: "Eval: None • Master Payout: 35% Consistency (recommended lock +$1,100/d)",
       newsRule: "Cho phép đánh tin, nhưng cẩn thận râu giật mạnh kéo sàn Intraday Trailing lên rồi quét SL!",
       newsRuleEn: "News allowed, but beware spikes dragging your Intraday Trailing floor upward!",
       resetClock: "Đóng toàn bộ lệnh & hủy lệnh chờ trước 3:59 PM CT (03:59 sáng VN Hè / 04:59 Đông)",
@@ -689,23 +692,23 @@
         { step: "Chiến thuật BẮT BUỘC cho Option 1: Chốt TP cứng, CẤM thả gồng thả rông!", detail: "Option 1 kéo sàn Drawdown theo cả LÃI ẢO (unrealized)! Nếu lệnh đang xanh +$800 mà bạn không chốt rồi giá quay về hòa vốn, bạn đã MẤT OAN $800 Drawdown! Luôn đặt TP cứng 1.5R–2R và kéo BE nhanh." },
         { step: "Đánh Scalping dứt khoát (5–6 MNQ / MGC · Risk $150–$175/lệnh)", detail: "Áp mã 5BAAG (-45% ≈ $78.65/tháng, $0 kích hoạt, KHÔNG DLL, KHÔNG Scaling). Dùng phong cách Scalper (BabyBump / Aurora 1st Break) ăn nhanh chốt gọn +$300 đến +$350/lệnh." },
         { step: "Tuyệt đối KHÔNG nhồi thêm lệnh khi đang có lãi ảo chưa chốt", detail: "Nhồi lệnh làm biên độ dao động equity phình to, đẩy sàn Intraday Trailing lên sát giá hiện tại và rất dễ bị râu quét cháy dù cả ngày vẫn đang xanh!" },
-        { step: "Lên Master Opt 1: Khóa sàn ở $50,100 là an toàn tuyệt đối", detail: "Khi tích lũy đủ +$2,100 lãi thực, sàn Trailing dừng vĩnh viễn ở $50,100 — từ lúc này tài khoản trở nên cực kỳ dễ thở. Nhớ giữ Consistency 40% khi rút tiền." }
+        { step: "Lên Master Opt 1: Khóa sàn ở $50,100 là an toàn tuyệt đối", detail: "Khi tích lũy đủ +$2,100 lãi thực, sàn Trailing dừng vĩnh viễn ở $50,100 — từ lúc này tài khoản trở nên cực kỳ dễ thở. Nhớ giữ Consistency 35% khi rút tiền." }
       ],
       roadmapEn: [
         { step: "Mandatory Option 1 Rule: Use Hard TPs — NEVER Let Winners Round-Trip!", detail: "Option 1 trails UNREALIZED profit! Letting a +$800 winner return to breakeven permanently burns $800 of drawdown. Always use hard 1.5R–2R targets." },
         { step: "Crisp Scalping Size (5–6 MNQ / MGC · $150–$175 Risk/Trade)", detail: "Code 5BAAG (-45% ≈ $78.65/mo, $0 activation, No DLL, No Scaling). Take crisp +$300–$350 scalps and bank realized equity." },
         { step: "Never Pyramid Heavily on Floating Profits", detail: "Adding contracts widens unrealized swings and drags your trailing floor right up behind price." },
-        { step: "Master Opt 1: Lock the $50,100 Floor First", detail: "Once realized profit clears +$2,100, the trailing floor locks permanently at $50,100. Keep best day ≤ 40% for payouts." }
+        { step: "Master Opt 1: Lock the $50,100 Floor First", detail: "Once realized profit clears +$2,100, the trailing floor locks permanently at $50,100. Keep best day ≤ 35% for payouts." }
       ],
       rulesChecklist: [
         "Đã đặt sẵn Hard TP cố định (1.5R–2R) trước khi bấm lệnh — TUYỆT ĐỐI không để lệnh xanh mạnh quay về hòa vốn!",
-        "Đã kiểm tra sàn Intraday Trailing thực tế trên Rithmic Trader Pro (không nhìn nhầm Balance!).",
+        "Đã kiểm tra sàn Intraday Trailing thực tế trên nền tảng (không nhìn nhầm Balance!).",
         "Đặt Personal Stop -$500/ngày và đóng phẳng toàn bộ lệnh trước 3:50 PM CT.",
         "Hạn chế đánh đúng giây ra tin CPI/NFP dễ tạo râu kéo sàn Trailing lên rồi sập ngược."
       ],
       rulesChecklistEn: [
         "Hard 1.5R–2R TP placed immediately — NEVER let big unrealized winners round-trip to BE!",
-        "Checked live Intraday Trailing threshold inside Rithmic Trader Pro (not just closed balance).",
+        "Checked live Intraday Trailing threshold inside the platform (not just closed balance).",
         "Personal Daily Stop -$500 and flattening all positions by 3:50 PM CT.",
         "Avoiding exact CPI/NFP spike seconds that drag the trailing floor upward before reversing."
       ]
@@ -861,14 +864,15 @@
       target: 7100,
       targetStep2: 0,
       dailyLimit: 3300,
+      isSoftDll: true,
       maxLoss: 4500,
-      ddType: "EOD $4,500 (Opt 2) / Intraday $4,500 (Opt 1) → Khóa sàn vĩnh viễn ở $150,100 khi vượt Safety Reserve $154,600",
-      ddTypeEn: "$4,500 EOD (Opt 2) / Intraday (Opt 1) → Locks permanently at $150,100 once past $154,600 Safety Reserve",
+      ddType: "EOD $4,500 (Opt 2 giữ EOD vĩnh viễn) / Intraday (Opt 1) → Khóa sàn ở $150,100 khi vượt $154,600",
+      ddTypeEn: "$4,500 EOD (Opt 2 keeps EOD forever) / Intraday (Opt 1) → Locks at $150,100 past $154,600",
       consistency: 0.35,
       consistencyLabel: "Momentum Master: 35% Consistency (ngày lãi lớn nhất ≤ 35% tổng lãi chu kỳ) • Tối thiểu 5 ngày lãi chuẩn",
       consistencyLabelEn: "Momentum Master: 35% Consistency (best day ≤ 35% of cycle profit) • Min 5 qualifying winning days",
-      newsRule: "Được đánh tin tức bình thường • ĐƯỢC phép Copy Trade tối đa 5 TK Master $150K (Rithmic)",
-      newsRuleEn: "News allowed • Copy Trading ALLOWED across up to 5 Master $150K accounts (Rithmic)",
+      newsRule: "Được đánh tin tức bình thường • ĐƯỢC phép Copy Trade tối đa 5 TK Master $150K (Tradovate / Rithmic)",
+      newsRuleEn: "News allowed • Copy Trading ALLOWED across up to 5 Master $150K accounts (Tradovate / Rithmic)",
       resetClock: "Xử lý rút Same-Day • 100% cho $10K đầu (sau đó 90/10) • Đóng phẳng trước 3:59 PM CT",
       resetClockEn: "Same-Day payout processing • 100% of first $10K (90/10 after) • Flat by 3:59 PM CT",
       defaultRiskPct: 0.25,
@@ -894,13 +898,13 @@
         { step: "Pha 1 (Xây Safety Reserve $4,600 & Khóa sàn $150,100): Rải 3 phiên × +$1,600", detail: "Momentum Master áp dụng Consistency 35% cực chặt! Không đánh 1 phiên ăn +$3,000 kẻo bị đẩy trần rút. Đi $375/lệnh (9–10 MNQ / MGC), khóa lãi cứng ở +$1,600 đến +$1,800/ngày để cán mốc $154,600 an toàn." },
         { step: "Pha 2 (Hoàn tất 5 ngày lãi chuẩn & Đạt +$7,100 để rút trọn trần $2,500)", detail: "Tối thiểu rút là $1,000, trần 3 lần rút đầu là $2,500/lần và sau rút số dư BẮT BUỘC ≥ $154,600 (Safety Reserve). Gom đủ +$7,100 qua 5 phiên đều tay → rút trọn $2,500 (100% trong $10K đầu!) mà vẫn còn nguyên đệm $4,600." },
         { step: "Pha 3 (Từ lần rút thứ 4 trở đi): GỠ TRẦN RÚT & Giữ nhịp đều 90/10", detail: "Sau 3 đợt rút đầu (3 × $2,500 = $7,500 — vẫn trong hạn mức 100% của $10K đầu!), từ lần rút thứ 4 được gỡ trần $2,500. Duy trì risk $375/lệnh và Self-DLL -$1,125/ngày." },
-        { step: "Pha 4 (Nhân bản dòng tiền Copy Trade 3–5 TK Master $150K)", detail: "Bulenox cho phép Copy Trade tối đa 5 TK Master cùng lúc trên Rithmic. Chỉ cần 3 TK Master $150K chạy đồng bộ: mỗi đợt rút = 3 × $2,500 = $7,500 (xử lý Same-Day) mà không phải gồng size lớn trên 1 tài khoản!" }
+        { step: "Pha 4 (Nhân bản dòng tiền Copy Trade 3–5 TK Master $150K qua Tradovate)", detail: "Bulenox cho phép Copy Trade tối đa 5 TK Master cùng lúc (ưu tiên dùng Tradovate thay Rithmic). Chỉ cần 3 TK Master $150K chạy đồng bộ: mỗi đợt rút = 3 × $2,500 = $7,500 (xử lý Same-Day) mà không phải gồng size lớn trên 1 tài khoản!" }
       ],
       roadmapEn: [
         { step: "Phase 1 (Build $4,600 Safety Reserve & Lock $150,100 Floor): 3 Sessions × +$1,600", detail: "Momentum Master enforces a strict 35% Consistency rule! Never overshoot in one day. Risk $375/trade (9–10 MNQ/MGC) and hard-lock daily profit at +$1,600–$1,800 to cross $154,600 cleanly." },
         { step: "Phase 2 (Log 5 Qualifying Days & Reach +$7,100 for Full $2,500 Cap)", detail: "Minimum withdrawal is $1,000, first 3 payouts cap at $2,500, and $154,600 Safety Reserve must remain after payout. Reaching +$7,100 lets you withdraw the full $2,500 (100% of first $10K!) with the $4,600 buffer intact." },
         { step: "Phase 3 (Payout #4+): Caps Lifted & Steady 90/10 Cashflow", detail: "After 3 capped payouts ($7,500 total, still inside your 100% first-$10K tier!), payout #4+ lifts the $2,500 cap. Keep $375/trade risk and -$1,125 personal daily stop." },
-        { step: "Phase 4 (Scale via Rithmic Copy Trading up to 5 Master $150K Accounts)", detail: "Sync 3–5 Master $150K accounts on Rithmic: 3 accounts × $2,500 = $7,500 per Same-Day payout wave without over-leveraging any single account." }
+        { step: "Phase 4 (Scale via Tradovate Copy Trading up to 5 Master $150K Accounts)", detail: "Sync 3–5 Master $150K accounts (prefer Tradovate over Rithmic): 3 accounts × $2,500 = $7,500 per Same-Day payout wave without over-leveraging any single account." }
       ],
       rulesChecklist: [
         "Đã kiểm tra ngày lãi lớn nhất trong chu kỳ ≤ 35% tổng lãi (khuyên khóa cứng +$1,800/ngày để không bao giờ vỡ 35%)!",
@@ -930,14 +934,15 @@
       target: 9000,
       targetStep2: 0,
       dailyLimit: 3300,
+      isSoftDll: true,
       maxLoss: 4500,
-      ddType: "EOD Drawdown $4,500 (cập nhật cuối ngày • Master khóa ở $150,100)",
-      ddTypeEn: "$4,500 EOD Drawdown (updates at close • Master locks at $150,100)",
+      ddType: "EOD Drawdown $4,500 (cập nhật cuối ngày • Master khóa ở $150,100 & giữ EOD vĩnh viễn)",
+      ddTypeEn: "$4,500 EOD Drawdown (updates at close • Master locks at $150,100 & keeps EOD)",
       consistency: 0,
       consistencyLabel: "Vòng thi: Không giới hạn (hạn 30 ngày lịch) • Master Payout: 35% Consistency",
       consistencyLabelEn: "Eval: None (30 calendar days) • Master Payout: 35% Consistency",
-      newsRule: "Cho phép đánh tin tức bình thường • ĐƯỢC phép Copy Trade tối đa 5 TK Master (Rithmic)",
-      newsRuleEn: "News allowed • Copy Trading ALLOWED across up to 5 Master accounts (Rithmic)",
+      newsRule: "Cho phép đánh tin tức bình thường • ĐƯỢC phép Copy Trade tối đa 5 TK Master (Tradovate / Rithmic)",
+      newsRuleEn: "News allowed • Copy Trading ALLOWED across up to 5 Master accounts (Tradovate / Rithmic)",
       resetClock: "Đóng toàn bộ lệnh & hủy lệnh chờ trước 3:59 PM CT (03:59 sáng VN Hè / 04:59 Đông)",
       resetClockEn: "Flat all positions & cancel orders by 3:59 PM CT (03:59 AM ICT Summer / 04:59 Winter)",
       defaultRiskPct: 0.3,
@@ -972,13 +977,13 @@
         { step: "Funded Master $150K ($0 Activation): Switch to Live 150K Master Playbook", detail: "Once funded, follow '💰 Live 150K Master ★' for 35% Consistency, $4,600 Safety Reserve, and $2,500 Same-Day payouts." }
       ],
       rulesChecklist: [
-        "Kiểm tra hạn mức 12 Minis / 120 Micros (Option 2) — ưu tiên đánh 10–12 Micros (MNQ/MGC) để cắt lệnh mượt.",
+        "Kiểm tra hạn mức 12 Minis / 120 Micros (Option 2) — ưu tiên đánh 10–12 Micros (MNQ/MGC) qua Tradovate.",
         "Cài Personal Stop -$1,350/ngày (tránh xa Soft DLL -$3,300) và đóng phẳng mọi lệnh trước 3:50 PM CT.",
         "Theo dõi đồng hồ 30 ngày lịch của gói Momentum (không để sát ngày 28–30 mới vội vã overtrade!).",
         "Nếu tổng âm chạm -$1,800 → cắt nửa risk xuống $225/lệnh cho đến khi hồi về hòa vốn."
       ],
       rulesChecklistEn: [
-        "Verified 12 Minis / 120 Micros cap (Option 2) — sticking to 10–12 Micros for smooth scaling.",
+        "Verified 12 Minis / 120 Micros cap (Option 2) — sticking to 10–12 Micros on Tradovate.",
         "Personal Daily Stop -$1,350 armed (well inside -$3,300 Soft DLL) and flattening before 3:50 PM CT.",
         "Tracking the 30-calendar-day Momentum window — never rushing trades in the final 3 days.",
         "If drawdown reaches -$1,800, auto-halve risk to $225/trade until back to breakeven."
@@ -1404,10 +1409,22 @@
     el("stRuleTarget").textContent = acc.targetStep2
       ? `${fmtUsd(acc.target)} (S1) / ${fmtUsd(acc.targetStep2)} (S2)`
       : fmtUsd(acc.target);
-    el("stRuleDaily").textContent = acc.dailyLimit > 0
-      ? fmtUsd(acc.dailyLimit)
-      : (en ? "NO DAILY LOSS LIMIT" : "KHÔNG CÓ DLL");
-    el("stRuleDaily").style.color = acc.dailyLimit > 0 ? "var(--kz-rose)" : "var(--kz-green)";
+
+    const dllLabelEl = el("stRuleDailyLabel");
+    if (acc.isSoftDll && acc.dailyLimit > 0) {
+      if (dllLabelEl) dllLabelEl.textContent = en ? "Soft Daily Loss Limit (Pause)" : "Soft Daily Loss Limit (Khóa ngày)";
+      el("stRuleDaily").textContent = fmtUsd(acc.dailyLimit) + (en ? " (Pause only · No breach)" : " (Chỉ khóa ngày · Không cháy)");
+      el("stRuleDaily").style.color = "var(--kz-gold)";
+    } else if (acc.dailyLimit > 0) {
+      if (dllLabelEl) dllLabelEl.textContent = en ? "Hard Daily Loss Limit" : "Hard Daily Loss Limit (Cháy TK)";
+      el("stRuleDaily").textContent = fmtUsd(acc.dailyLimit);
+      el("stRuleDaily").style.color = "var(--kz-rose)";
+    } else {
+      if (dllLabelEl) dllLabelEl.textContent = "Daily Loss Limit (DLL)";
+      el("stRuleDaily").textContent = en ? "NO DAILY LOSS LIMIT" : "KHÔNG CÓ DLL";
+      el("stRuleDaily").style.color = "var(--kz-green)";
+    }
+
     el("stRuleMax").textContent = fmtUsd(acc.maxLoss) + " · " + (en ? acc.ddTypeEn : acc.ddType);
     el("stRuleCons").textContent = en ? acc.consistencyLabelEn : acc.consistencyLabel;
     el("stRuleNews").textContent = en ? acc.newsRuleEn : acc.newsRule;
@@ -1566,8 +1583,11 @@
       ? (en ? "TARGET HIT! 🎉" : "ĐẠT TARGET! 🎉")
       : `${winsNeeded} ${en ? "net wins" : "lệnh thắng ròng"} (${fmtUsd(remTarget)})`;
 
+    const dllLabel = acc.isSoftDll
+      ? (en ? "Soft DLL left (pause):" : "Cách Soft DLL (khóa ngày):")
+      : (en ? "Hard DLL left:" : "Cách Hard DLL:");
     const secondGuard = hasHardDll
-      ? `${en ? "Hard DLL left:" : "Cách Hard DLL:"} <strong class="mono" style="color:var(--kz-cyan)">${fmtUsd(remHardDaily)}</strong>`
+      ? `${dllLabel} <strong class="mono" style="color:${acc.isSoftDll ? "var(--kz-gold)" : "var(--kz-cyan)"}">${fmtUsd(remHardDaily)}</strong>`
       : `${en ? "No Hard DLL • EOD Floor left:" : "Không Hard DLL • Cách sàn EOD:"} <strong class="mono" style="color:var(--kz-green)">${fmtUsd(remMaxLoss)}</strong>`;
 
     el("stGuardDaily").innerHTML = stopToday
