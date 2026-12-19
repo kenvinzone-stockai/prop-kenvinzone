@@ -255,11 +255,11 @@
           <div class="table-wrap">
             <table class="prop-table">
               <thead>
-                <tr><th>Đợt rút</th><th>Mục tiêu số dư</th><th>Yêu cầu rút</th><th>Tỷ lệ chia</th><th>Thực nhận về ví</th><th>Bước tiếp theo</th></tr>
+                <tr><th>Đợt rút</th><th>Cần trade thêm</th><th>Mục tiêu số dư</th><th>Yêu cầu rút</th><th>Thực nhận về ví</th><th>Balance sau rút</th></tr>
               </thead>
               <tbody>
-                <tr><td class="col-label">Lần 1 (Tuần 1–2)</td><td class="mono">$104,500 (+$4,500)</td><td class="mono">$3,000</td><td class="mono">80/20 (-$139 phí)</td><td class="mono" style="color:var(--kz-green);font-weight:800">+$2,261 net</td><td>Còn $101,500 → giữ đệm $1,400 trên LiveSim EOD</td></tr>
-                <tr><td class="col-label">Lần 2 (Hoàn tất LiveSim)</td><td class="mono">$104,500 (+$3,000 mới)</td><td class="mono">$3,000</td><td class="mono">80/20 ($0 phí)</td><td class="mono" style="color:var(--kz-green);font-weight:800">+$2,400 net</td><td>Tổng thu <strong>$4,661 net</strong> → Tự động nâng bậc lên <strong>Live $150K</strong> (bỏ trần rút!)</td></tr>
+                <tr><td class="col-label">Lần 1 (Tuần 1–2)</td><td class="mono" style="color:var(--kz-cyan);font-weight:700">+$4,500</td><td class="mono">$104,500</td><td class="mono">$3,000</td><td class="mono" style="color:var(--kz-green);font-weight:800">+$2,261 net <span style="color:var(--kz-muted);font-size:11px">(80/20, -$139)</span></td><td class="mono"><strong>$101,500</strong> <span style="color:var(--kz-muted);font-size:11px">(Đệm $1,400)</span></td></tr>
+                <tr><td class="col-label">Lần 2 (Hoàn tất LiveSim)</td><td class="mono" style="color:var(--kz-cyan);font-weight:700">+$3,000</td><td class="mono">$104,500</td><td class="mono">$3,000</td><td class="mono" style="color:var(--kz-green);font-weight:800">+$2,400 net <span style="color:var(--kz-muted);font-size:11px">(80/20, $0 phí)</span></td><td class="mono"><strong>$101,500</strong> → Nâng bậc <strong>Live $150K</strong></td></tr>
               </tbody>
             </table>
           </div>
@@ -302,18 +302,21 @@
       const gross = req * 0.5;
       const net = gross * 0.9;
 
+      const prevBal = bal;
       const minBalForReq = tier.startBal + req;
       const minBalForBuf = tier.floorLock + minBuf + gross;
       const targetBalBefore = Math.max(minBalForReq, minBalForBuf);
 
-      const profitNeeded = Math.max(0, targetBalBefore - bal);
+      const profitNeeded = Math.max(0, targetBalBefore - prevBal);
+      const minExtraForMaxCap = Math.max(0, tier.startBal + cap - prevBal);
       const daysForProfit = Math.ceil(profitNeeded / daily);
       const minWinDaysNeeded = i === 0 ? Math.max(0, 5 - initialDaysDone) : 5;
       const daysAdded = Math.max(minWinDaysNeeded, daysForProfit);
 
       totalDaysAdded += daysAdded;
       const cumDays = initialDaysDone + totalDaysAdded;
-      const balBefore = bal + daysAdded * daily;
+      const profitAdded = daysAdded * daily;
+      const balBefore = prevBal + profitAdded;
       const balAfter = balBefore - gross;
       const cushion = balAfter - tier.floorLock;
       totalNet += net;
@@ -321,8 +324,11 @@
 
       rows.push({
         wave: i + 1,
+        prevBal,
         daysAdded,
         cumDays,
+        profitAdded,
+        minExtraForMaxCap,
         balBefore,
         req,
         cap,
@@ -448,9 +454,11 @@
         <tr>
           <td class="col-label">Lần ${r.wave}</td>
           <td class="mono">Ngày ${r.cumDays}</td>
+          <td class="mono" style="color:var(--kz-cyan);font-weight:700">+${fmt(r.profitAdded)}</td>
           <td class="mono">${fmt(r.balBefore)}</td>
           <td class="mono">${fmt(r.req)}</td>
           <td class="mono" style="color:var(--kz-green);font-weight:700">${fmt(r.net)}</td>
+          <td class="mono">${fmt(r.balAfter)}</td>
           <td class="mono">${fmt(r.cushion)}</td>
         </tr>`
         )
@@ -464,7 +472,7 @@
         </div>
         <div class="table-wrap">
           <table class="prop-table">
-            <thead><tr><th>Lần</th><th>Ngày</th><th>Số dư</th><th>Yêu cầu</th><th>Thực nhận</th><th>Đệm</th></tr></thead>
+            <thead><tr><th>Lần</th><th>Ngày</th><th>Trade thêm</th><th>Mục tiêu</th><th>Yêu cầu</th><th>Thực nhận</th><th>Sau rút</th><th>Đệm</th></tr></thead>
             <tbody>${renderMiniRows(fast)}</tbody>
           </table>
         </div>
@@ -477,7 +485,7 @@
         </div>
         <div class="table-wrap">
           <table class="prop-table">
-            <thead><tr><th>Lần</th><th>Ngày</th><th>Số dư</th><th>Yêu cầu</th><th>Thực nhận</th><th>Đệm</th></tr></thead>
+            <thead><tr><th>Lần</th><th>Ngày</th><th>Trade thêm</th><th>Mục tiêu</th><th>Yêu cầu</th><th>Thực nhận</th><th>Sau rút</th><th>Đệm</th></tr></thead>
             <tbody>${renderMiniRows(bal)}</tbody>
           </table>
         </div>
@@ -531,15 +539,20 @@
           badgeClass = "tag-gold";
           badgeText = "Trung bình";
         }
+        const capSubNote =
+          r.minExtraForMaxCap > 0
+            ? `<div style="font-size:11px;color:var(--kz-muted)">Min Max Cap: +${fmt(r.minExtraForMaxCap)}</div>`
+            : `<div style="font-size:11px;color:var(--kz-green)">Đủ ngưỡng Max Cap</div>`;
         return `
           <tr>
             <td class="col-label">Lần ${r.wave}</td>
             <td class="mono">+${r.daysAdded} ngày <span style="color:var(--kz-muted);font-size:11.5px">(Tổng ${r.cumDays}d)</span></td>
+            <td class="mono" style="color:var(--kz-cyan);font-weight:700">+${fmt(r.profitAdded)}${capSubNote}</td>
             <td class="mono">${fmt(r.balBefore)}</td>
             <td class="mono">${fmt(r.req)}${r.wasCapped ? ` <span style="color:var(--kz-gold);font-size:11px">(Cap ${fmt(r.cap)})</span>` : ""}</td>
             <td class="mono">${fmt(r.gross)}</td>
             <td class="mono" style="color:var(--kz-green);font-weight:700">${fmt(r.net)}</td>
-            <td class="mono">${fmt(r.balAfter)}</td>
+            <td class="mono"><strong>${fmt(r.balAfter)}</strong></td>
             <td class="mono"><span class="tag ${badgeClass}">${fmt(r.cushion)} · ${badgeText}</span></td>
           </tr>`;
       })
@@ -559,7 +572,7 @@
           <div style="font-size:11.5px;color:var(--kz-muted);margin-top:2px">Chưa trừ phí cổng Rise / Deel</div>
         </div>
         <div class="meta-tile">
-          <div class="meta-tile-label">Số dư TK sau Lần 4</div>
+          <div class="meta-tile-label">Balance sau Lần 4</div>
           <div class="meta-tile-val mono" style="color:var(--kz-strong)">${fmt(res.finalBal)}</div>
           <div style="font-size:11.5px;color:var(--kz-muted);margin-top:2px">Khóa sàn tại ${fmt(tier.floorLock)}</div>
         </div>
@@ -575,11 +588,12 @@
             <tr>
               <th>Chu kỳ</th>
               <th>Thời gian</th>
+              <th>Cần trade thêm</th>
               <th>Số dư mục tiêu</th>
               <th>Yêu cầu rút</th>
               <th>Gross (50%)</th>
               <th>Thực nhận (90%)</th>
-              <th>Số dư còn lại</th>
+              <th>Balance sau rút</th>
               <th>Đệm an toàn</th>
             </tr>
           </thead>
