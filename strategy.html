@@ -597,7 +597,7 @@
           <div>
             <div class="section-kicker" style="color:var(--kz-cyan)">⚡ Bảng Chiến Lược Riêng Cho Bulenox Momentum Qualification ($0 Phí Kích Hoạt)</div>
             <h2 class="section-title">Tập Trung 100% Vào Dòng Momentum — Tối Ưu Tổng Chi Phí &amp; Copy 5 TK Master</h2>
-            <p class="section-sub">Dòng <strong>Bulenox Momentum</strong> gộp luôn phí kích hoạt ($0 khi đỗ) nên cực lợi cho trader pass nhanh. <strong>Ưu tiên Option 2 (EOD + Soft DLL chỉ khóa ngày)</strong>; nếu chọn Option 1 (Intraday Trailing) phải chốt TP cứng, tuyệt đối không để lệnh xanh quay về hòa vốn!</p>
+            <p class="section-sub">Dòng <strong>Bulenox Momentum</strong> gộp luôn phí kích hoạt ($0 khi đỗ) nên cực lợi cho trader pass nhanh. <strong>Ưu tiên tuyệt đối Option 2 (EOD)</strong> vì giữ nguyên EOD suốt vòng đời (từ vòng thi → Master → Live, <strong>KHÔNG bao giờ bị chuyển sang Intraday Trailing</strong>; chạm <code>Start + $100</code> trên Master sẽ khóa sàn tĩnh và gỡ luôn DLL). Ngoài ra, <strong>Bulenox đã cho chọn/chuyển đổi từ Rithmic sang Tradovate — nên dùng Tradovate</strong> thay Rithmic để kết nối mượt và ổn định hơn.</p>
           </div>
         </div>
 
@@ -620,7 +620,7 @@
               <tr><td class="col-label">Daily Loss Limit</td><td class="mono">$3,300 (Soft khóa ngày)</td><td style="color:var(--kz-green)">Không có DLL (15M)</td><td class="mono">$2,500 (Soft khóa ngày)</td><td class="mono">$1,200 (Soft khóa ngày)</td><td class="mono">$600 (Soft khóa ngày)</td><td style="color:var(--kz-green)">Không có DLL</td></tr>
               <tr><td class="col-label">Risk chuẩn &amp; Size Micros</td><td class="mono">$450 (10–11 MNQ/MGC · 12M)</td><td class="mono">$375 (TP cứng 1.5–2R)</td><td class="mono">$250–$300 (7–8 MNQ/MGC)</td><td class="mono">$150–$200 (4–6 MNQ/MGC)</td><td class="mono">$75–$100 (2–3 MNQ/MGC)</td><td class="mono">$150–$175 (TP cứng 1.5–2R)</td></tr>
               <tr><td class="col-label">Self-DLL &amp; Khóa lãi ngày</td><td class="mono">-$1,350 / +$3,000 (Live +$1.8K)</td><td class="mono">-$1,125 / +$2,500</td><td class="mono">-$900 / +$2,000</td><td class="mono">-$600 / +$1,100</td><td class="mono">-$300 / +$550</td><td class="mono">-$500 / +$1,100</td></tr>
-              <tr><td class="col-label">Master Payout &amp; Copy</td><td colspan="6"><strong>100% cho $10K đầu</strong> (sau đó 90/10) • <strong>Momentum Master Consistency 35%</strong> • <strong>$150K Master:</strong> Safety Reserve <strong>$4,600</strong> (khóa $150,100), rút tối thiểu $1,000, trần 3 lần đầu <strong>$2,500</strong> (từ lần 4 gỡ trần), xử lý <strong>Same-Day</strong> • <strong>Được Copy Trade tối đa 5 TK Master</strong> (Rithmic) • Đóng phẳng trước <strong>3:59 PM CT</strong>.</td></tr>
+              <tr><td class="col-label">Master Payout &amp; Copy</td><td colspan="6"><strong>100% cho $10K đầu</strong> (sau đó 90/10) • <strong>Momentum Master Consistency 35%</strong> • <strong>Option 2 giữ EOD vĩnh viễn</strong> (khóa <code>Start + $100</code> rồi gỡ luôn DLL) • <strong>$150K Master:</strong> Safety Reserve <strong>$4,600</strong>, rút min $1,000, trần 3 lần đầu <strong>$2,500</strong> (lần 4 gỡ trần), xử lý <strong>Same-Day</strong> • <strong>Được Copy Trade tối đa 5 TK Master</strong> (<strong>Tradovate</strong> / Rithmic — <strong>khuyên dùng Tradovate</strong>) • Đóng phẳng trước <strong>3:59 PM CT</strong>.</td></tr>
             </tbody>
           </table>
         </div>
@@ -768,25 +768,34 @@
           </div>
 
           <!-- Head-to-Head Comparison: Earn2Trade 50K Access vs Bulenox Momentum 50K -->
-          <h4 style="margin:0 0 10px;font-size:15.5px;color:var(--kz-strong)">⚔️ So Sánh Quyết Định: Earn2Trade 50K Access vs Bulenox Momentum 50K (Quỹ Nào Làm Trụ Cột — Quỹ Nào Mở Rộng?)</h4>
-          <div class="table-wrap" style="margin-bottom:20px">
+          <h4 style="margin:0 0 10px;font-size:15.5px;color:var(--kz-strong)">⚔️ So Sánh Quyết Định: Earn2Trade 50K Access vs Bulenox Momentum 50K Opt 2 (Quỹ Nào Làm Trụ Cột — Quỹ Nào Mở Rộng?)</h4>
+          <div class="table-wrap" style="margin-bottom:14px">
             <table class="prop-table">
               <thead>
                 <tr>
                   <th style="width:24%">Tiêu chí so sánh</th>
-                  <th style="width:38%;color:var(--kz-green)">Earn2Trade 50K Access (Trụ cột #1)</th>
-                  <th style="width:38%;color:var(--kz-cyan)">Bulenox Momentum 50K Opt 2 (Mở rộng #2)</th>
+                  <th style="width:38%;color:var(--kz-green)">Earn2Trade 50K Access (Trụ cột đơn lẻ #1)</th>
+                  <th style="width:38%;color:var(--kz-cyan)">Bulenox Momentum 50K Opt 2 (Scale Copy #2)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr><td class="col-label">Chi phí thi &amp; Kích hoạt</td><td class="mono">$165 (1 lần <strong>60 ngày</strong>) • <strong>$0 kích hoạt</strong></td><td class="mono">~$100 (mã 5BAAG -30% · <strong>30 ngày</strong>) • <strong>$0 kích hoạt</strong></td></tr>
-                <tr><td class="col-label">Daily Loss Limit</td><td><strong style="color:var(--kz-green)">KHÔNG CÓ DLL</strong> (dễ thở nhất)</td><td><strong>$1,200 Soft DLL</strong> (chạm chỉ khóa hết ngày, KHÔNG cháy)</td></tr>
-                <tr><td class="col-label">Consistency Rule</td><td>Vòng thi <strong>40%</strong> • Funded: <strong style="color:var(--kz-green)">GỠ BỎ 100%</strong></td><td>Vòng thi: <strong style="color:var(--kz-green)">Không có</strong> • Master: <strong>35%</strong> (không cháy nếu vượt)</td></tr>
-                <tr><td class="col-label">Copy Trade &amp; Số TK tối đa</td><td><strong style="color:var(--kz-rose)">CẤM Trade Copier</strong> • Max <strong>3 TK Funded</strong></td><td><strong style="color:var(--kz-green)">ĐƯỢC PHÉP COPY TRADE</strong> • Max <strong>5 TK Master</strong>!</td></tr>
+                <tr><td class="col-label">Loại Drawdown &amp; Rủi ro lên Live</td><td>LiveSim giữ <strong>EOD</strong> (khóa $50,100). Sau <strong>≥3 lần rút</strong> có thể bị gọi lên <strong>Live thật</strong> → có nguy cơ đổi sang <strong style="color:var(--kz-rose)">Intraday Trailing + phí data CME</strong> <em>(lãi mô phỏng chưa rút không chuyển sang Live)</em>.</td><td><strong style="color:var(--kz-green)">KHÓA CỨNG EOD SUỐT VÒNG ĐỜI</strong> (vòng thi → Master → Live), <strong>KHÔNG đổi sang Intraday Trailing</strong>! Lên Master chạm <code>+$100</code> ($50,100) khóa sàn tĩnh &amp; <strong>gỡ luôn DLL</strong>.</td></tr>
+                <tr><td class="col-label">Daily Loss Limit</td><td><strong style="color:var(--kz-green)">KHÔNG CÓ DLL</strong> (dễ thở nhất)</td><td><strong>$1,200 Soft DLL</strong> (chạm chỉ khóa hết ngày, KHÔNG cháy; gỡ bỏ sau khi khóa sàn <code>+$100</code>)</td></tr>
+                <tr><td class="col-label">Consistency Rule</td><td>Vòng thi <strong>40%</strong> • LiveSim: <strong style="color:var(--kz-green)">GỠ BỎ 100%</strong></td><td>Vòng thi: <strong style="color:var(--kz-green)">Không có</strong> • Master: <strong>35%</strong> (không cháy nếu vượt)</td></tr>
+                <tr><td class="col-label">Copy Trade &amp; Số TK tối đa</td><td><strong style="color:var(--kz-rose)">CẤM Trade Copier</strong> • Max <strong>3 LiveSim®</strong>, nhưng chỉ <strong style="color:var(--kz-rose)">1 TK Live thật</strong> tại 1 thời điểm (phải tách mã/tách giờ)</td><td><strong style="color:var(--kz-green)">ĐƯỢC PHÉP COPY TRADE cá nhân</strong> • Max <strong>5 TK Master</strong> cùng lúc (1 lệnh nhân 5 lần dòng tiền!)</td></tr>
+                <tr><td class="col-label">Hạ tầng kết nối</td><td>NinjaTrader, Tradovate, ATAS, Rithmic...</td><td>Hỗ trợ <strong>Tradovate &amp; Rithmic</strong> — <strong style="color:var(--kz-cyan)">KHUYÊN DÙNG Tradovate</strong> (đã cho chuyển từ Rithmic sang Tradovate)</td></tr>
                 <tr><td class="col-label">Tỷ lệ chia &amp; Trần rút / 1 TK</td><td>90/10 trên 50% rút gộp → <strong>$900 (Đợt 1–2) → $1,125 (Đợt 3+)</strong></td><td><strong style="color:var(--kz-green)">100% cho $10K đầu</strong> (sau đó 90/10) → <strong>$1.5K → $2K → $2.5K → $3K</strong></td></tr>
                 <tr><td class="col-label">Tốc độ xử lý &amp; Ngày rút</td><td>5 ngày lãi ≥$150 • Gửi Thứ 6 → trả <strong>Thứ 4</strong></td><td>Ngưỡng $53K + đủ ngày • Momentum hỗ trợ <strong>xử lý Same-Day (T2–T6)</strong></td></tr>
               </tbody>
             </table>
+          </div>
+
+          <div class="st-guard-box" style="margin-bottom:20px;border-left:3px solid var(--kz-cyan)">
+            <div><strong>🎯 Chiến lược phối hợp 2 quỹ (Né tuyệt đối Intraday Trailing &amp; Tối đa dòng tiền):</strong></div>
+            <div>• <strong>Earn2Trade Access (Trụ cột đơn lẻ):</strong> Đánh 1–2 TK tách mã để ăn dòng tiền đều ($0 phí kích hoạt, không Hard DLL). Trước khi chạm mốc <strong>≥3 lần rút</strong> (có khả năng bị xét/gọi lên Live thật), nên tính toán rút tối đa lợi nhuận vì lãi dư trên LiveSim không mang sang Live.</div>
+            <div>• <strong>Bulenox Momentum Option 2 (Đội hình nhân bản 3–5 TK Copy):</strong> Giữ nguyên <strong>EOD</strong> suốt vòng đời (né hoàn toàn Intraday Trailing), được phép <strong>Trade Copier 5 TK Master</strong> cùng lúc nên tổng tiền rút vượt trội khi nhân bản quy mô.</div>
+            <div>• <strong>Lưu ý hạ tầng Tradovate trên Bulenox:</strong> Bulenox đã mở tùy chọn chuyển từ <strong>Rithmic sang Tradovate</strong> — <strong>nên ưu tiên chọn/chuyển sang Tradovate</strong> thay Rithmic để kết nối ổn định hơn (lần đầu đăng nhập qua trình duyệt để ký thỏa thuận data; nếu đang dùng Trade Copier trên NinjaTrader, nhớ cập nhật lại tên/prefix tài khoản sau khi chuyển).</div>
           </div>
 
           <!-- Complete A-Z Withdrawal Procedure & 5 Payout Gateways for Vietnam Traders -->
