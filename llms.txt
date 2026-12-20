@@ -1,0 +1,20 @@
+# KenvinZone Prop Firm Hub (prop.kenvinzone.com)
+
+> Comprehensive Vietnamese & English Futures Prop Firm rule dashboard, live coupon hub, and execution strategy desk for Bulenox, Earn2Trade, Topstep, FTMO CFD, and The5ers — curated by KenvinZone.
+
+Last Updated: 2026-12-20
+
+## Core Pages
+- [Prop Firm Rules Dashboard](https://prop.kenvinzone.com/): Side-by-side comparison of Bulenox, Earn2Trade (Access, TCP, Gauntlet Mini), and Topstep (EOD vs Intraday Trailing Drawdown, Daily Loss Limit, Consistency Rules, VN mandatory flat hours, Consistency & Position Size calculators).
+- [Live Coupons & Pricing Simulator](https://prop.kenvinzone.com/coupons.html): Verified active promo codes for Dec 2026 including Bulenox (`5BAAG` up to 89% OFF, `LTRRR` 89% Opt 1, `UREHV` 75% Opt 2 — valid thru Dec 31, 2026), Earn2Trade Access ($109–$369 one-time 60d, $0 activation), and Topstep (`KENVINZONE` 50% OFF first Combine).
+- [Execution Strategy Desk & Payout Playbooks](https://prop.kenvinzone.com/strategy.html): Interactive position sizing calculator, Live 50K Access & Live 100K TCP 5-day payout blueprints, Bulenox Momentum 50K ($0 activation, 35% Master consistency, 1–5 account copy-trade simulator), FTMO CFD ($10K–$200K), The5ers ($100K Summer), reinvestment plan to max 3 funded Earn2Trade accounts, and Vietnam withdrawal gateways (Wise, RiseWorks, SWIFT Wire, USDT, PayPal).
+- [Futures Prop Firm 101 Guide & FAQ](https://prop.kenvinzone.com/guide.html): Beginner guide transitioning from Forex/CFD to CME Futures, Earn2Trade 3-track comparison (Access vs TCP vs Gauntlet Mini), Bulenox 3-track comparison, LiveSim vs True Live comparison, and Vietnam eligibility FAQ.
+
+## Full Machine-Readable Reference
+- [Full Prop Firm Rules, Coupons & Playbooks (llms-full.txt)](https://prop.kenvinzone.com/llms-full.txt)
+
+## KenvinZone Ecosystem
+- [KenvinZone Main Hub & Trading Library (119 guides VI/EN)](https://kenvinzone.com/)
+- [AURORA Standard & Pro TradingView Indicator](https://aurora.kenvinzone.com/)
+- [BABYBUMP 1234 Cloud Scalper Indicator](https://babybump.kenvinzone.com/)
+- [KZ AURORA PRO x BABYBUMP ULTIMATE V1.0 Flagship](https://ultimate.kenvinzone.com/)

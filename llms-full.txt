@@ -1,0 +1,81 @@
+# KenvinZone Prop Firm Hub — Complete Reference (llms-full.txt)
+Canonical URL: https://prop.kenvinzone.com/
+Last Verified: 2026-12-20
+Publisher: KenvinZone (https://kenvinzone.com/)
+
+---
+
+## 1. Supported Futures Prop Firms for Vietnam Traders
+
+### A. Earn2Trade (TCP · Gauntlet Mini · NEW Access)
+- **Referral Link:** https://www.earn2trade.com/?a_pid=KENVINZONE
+- **Mandatory Flat Time:** 3:50 PM CT (03:50 AM VN Summer CDT / 04:50 AM VN Winter CST)
+- **Max Accounts:** Up to 5 concurrent evaluations; up to 3 funded accounts (3 LiveSim or 2 LiveSim + 1 Live).
+- **Copy Trading:** STRICTLY PROHIBITED (no Trade Copiers, no cross-account hedging).
+- **Progression Ladder:** Retired as of Nov 2, 2026 — replaced by system-enforced fixed contract caps.
+
+#### Earn2Trade Access (NEW — One-Time 60-Day Evaluation)
+- **Billing:** One-time payment valid for 60 calendar days (no monthly recurring subscription; Reset = $100 for fresh 60 days).
+- **Activation Fee:** $0 upon passing to Access LiveSim®.
+- **Daily Loss Limit (DLL):** NONE during evaluation.
+- **Consistency Rule:** 40% during evaluation (min 3 profitable days) — REMOVED completely once funded.
+- **Activity Rule:** Minimum 1 trade per week.
+- **Sizes & Specs:**
+  - $25K: $109 one-time | Target $1,500 | EOD Drawdown $1,000 | 2 Minis (20 Micros) | Min winning day $100
+  - $50K: $165 one-time | Target $3,000 | EOD Drawdown $2,000 | 4 Minis (40 Micros) | Min winning day $150
+  - $100K: $265 one-time | Target $6,000 | EOD Drawdown $3,000 | 8 Minis (80 Micros) | Min winning day $200
+  - $150K: $369 one-time | Target $9,000 | EOD Drawdown $4,500 | 12 Minis (120 Micros) | Min winning day $250
+- **Access LiveSim® Payout Rules (50K Example):**
+  - 5 winning days (≥$150 net/day for 50K) + net-positive cycle. Request by Friday 2:00 PM CT → paid Wednesday.
+  - Per-request cap: $2,000 (Payouts 1–2 → $1,000 gross → $900 net at 90/10 split); $2,500 (Payout 3+ → $1,250 gross → $1,125 net).
+  - 50% of approved request becomes gross withdrawal (90% trader / 10% firm); 50% remains in account.
+  - Floor locks permanently at Starting Balance + $100 ($50,100) upon hitting $52,100 or requesting 1st payout.
+  - Eligible for Live account review after 3 approved LiveSim® payouts (note: remaining LiveSim® simulated profits do not transfer if moving to Live).
+
+#### Earn2Trade Trader Career Path® (TCP) & Gauntlet Mini™ (GAU)
+- TCP scales from $25K/$50K/$100K up to $400K; GAU offers fixed funded sizes ($50K–$200K).
+- Eval Consistency: 30% (min 4 days) — removed when funded. Hard DLL applies.
+- Activation Fee: $139 deducted from 1st LiveSim withdrawal.
+- Profit Split: 50/50 below threshold, 80/20 at/above threshold (TCP100 threshold = $3,000; LiveSim cap = $6,000).
+
+---
+
+### B. Bulenox (Qualification · Momentum · Fast-Track)
+- **Referral Link:** https://bulenox.com/member/aff/go/kenvinzone
+- **Mandatory Flat Time:** 3:59 PM CT (03:59 AM VN Summer / 04:59 AM VN Winter)
+- **Max Funded Accounts:** Up to 5 Master accounts; Copy Trading ALLOWED via Rithmic (NinjaTrader / Quantower).
+- **Active December 2026 Coupons (Valid thru Dec 31, 2026):**
+  - `5BAAG` (All-in-One): Qualification Opt 1 (89% OFF), Qualification Opt 2 EOD (75% OFF), Fast-Track (40% OFF), Momentum Opt 1 (35–61% OFF), Momentum Opt 2 EOD (30% OFF).
+  - `LTRRR`: 89% OFF Qualification Option 1 ($25K–$150K).
+  - `UREHV`: 75% OFF Qualification Option 2 EOD ($25K–$150K).
+- **Bulenox Momentum 50K (Option 2 EOD — $0 Activation):**
+  - Price: ~$100/mo with `5BAAG` (-30%) | Activation: $0 | Target: $3,000 | EOD Drawdown: $2,000 | Soft DLL: $1,200 (pauses day only, no breach).
+  - Momentum Master Payout Rules: Min balance $53,000 | 35% Consistency Rule | Payout caps: $1,500 (1st) → $2,000 (2nd) → $2,500 (3rd) → $3,000 (4th+) | Same-day processing (Mon–Fri).
+  - Profit Split: 100% of first $10,000 withdrawn, then 90% Trader / 10% Firm.
+
+---
+
+### C. Topstep (Vietnam Eligibility Verified Dec 2026)
+- **Referral Link:** https://www.topstep.com/?ref=KENVINZONE | Promo Code: `KENVINZONE` (50% OFF first Trading Combine).
+- **Mandatory Flat Time:** 3:10 PM CT (auto-flatten starts 3:08 PM CT).
+- **Vietnam Eligibility Notice:** Vietnam was NOT part of Topstep's Nov 17, 2026 13-country ban (which included Cambodia & Laos), but Vietnam is on an **XFA-Only tier** (eligible for Trading Combines, up to 5 Express Funded Accounts, and up to $200,000 total XFA payouts; no transition to Live Funded Account). Authentic KYC without VPN is strictly enforced.
+
+---
+
+## 2. Withdrawal Gateways for Vietnam Traders
+1. **Wise (USD ACH / Wire):** Recommended #1 for Bulenox & Earn2Trade — ~0.4–0.6% fee, fast VND conversion to VN bank.
+2. **RiseWorks (Rise):** Official Earn2Trade payout rail — withdraw to VN bank or USDC/USDT.
+3. **International Bank Wire (SWIFT):** Best for large payouts (≥$2,000–$3,000), ~$25–$45 fee, 2–5 business days.
+4. **Crypto (USDT / USDC):** Fast settlement (verify enabled network on current payout form).
+5. **PayPal:** Available on Bulenox, lower VND conversion rate (~3–4% spread).
+- All Vietnam traders submit KYC (National ID/Passport + address proof) and **Form W-8BEN** to claim 0% US tax withholding.
+
+---
+
+## 3. KenvinZone Ecosystem Links
+- Main Hub & 119-Guide Trading Library: https://kenvinzone.com/
+- Prop Firm Hub: https://prop.kenvinzone.com/
+- Execution Strategy Desk: https://prop.kenvinzone.com/strategy.html
+- AURORA Standard & Pro Indicator: https://aurora.kenvinzone.com/
+- BABYBUMP 1234 Cloud Indicator: https://babybump.kenvinzone.com/
+- KZ AURORA PRO x BABYBUMP ULTIMATE V1.0: https://ultimate.kenvinzone.com/
