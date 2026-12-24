@@ -170,11 +170,11 @@
           <div class="meta-tile"><div class="meta-tile-label">Daily Loss Limit</div><div class="meta-tile-val" style="color:${isTcp ? "var(--kz-rose)" : "var(--kz-green)"};font-size:13.5px">${t.dll}</div></div>
           <div class="meta-tile"><div class="meta-tile-label">Consistency Vòng Thi</div><div class="meta-tile-val" style="color:var(--kz-gold);font-size:13px">${t.consistencyEval}</div></div>
           <div class="meta-tile"><div class="meta-tile-label">Risk &amp; Size gợi ý</div><div class="meta-tile-val mono" style="color:var(--kz-cyan);font-size:13.5px">${t.riskGuide}</div></div>
-          <div class="meta-tile"><div class="meta-tile-label">Kỷ luật phiên Mỹ</div><div class="meta-tile-val" style="font-size:13px">Đóng phẳng trước 3:50 PM CT · Cấm Trade Copier</div></div>
+          <div class="meta-tile"><div class="meta-tile-label">Giờ đóng phiên (Cutoff)</div><div class="meta-tile-val" style="font-size:12.5px">${isTcp ? "5:00 PM – 3:50 PM CT (Hard Breach nếu quên!)" : "5:00 PM – 3:50 PM CT (Access tự Auto-Flatten)"}</div></div>
         </div>
         <div class="st-guard-box" style="margin-top:0">
           <div><strong>Cách đi lệnh tối ưu ở Bước 1:</strong> Chia đều target thành ${isTcp ? "4 phiên (+$1,500/phiên)" : "3–5 phiên đều đặn"} để không bao giờ vượt trần Consistency (${isTcp ? "30%" : "40%"}). Đạt trần lãi ngày là <strong>khóa máy nghỉ ngay</strong>.</div>
-          <div><strong>Lưu ý quan trọng:</strong> Đặt tối thiểu 1 lệnh/tuần để tránh lỗi Inactivity. Nếu muốn chạy nhiều tài khoản Earn2Trade cùng lúc, bắt buộc <strong>tách mã hoặc tách giờ vào lệnh</strong> (ví dụ TK #1 đánh MNQ, TK #2 đánh MGC).</div>
+          <div><strong>Lưu ý quan trọng:</strong> Đặt tối thiểu 1 lệnh/tuần để tránh lỗi Inactivity. Nếu muốn chạy nhiều tài khoản Earn2Trade cùng lúc, bắt buộc <strong>tách mã hoặc tách giờ vào lệnh</strong> (ví dụ TK #1 đánh MNQ, TK #2 đánh MGC). Giờ đóng phiên chuẩn đã nới lên <strong>3:50 PM CT</strong> (03:50 sáng VN Hè / 04:50 sáng Đông; riêng Access có Auto-Flatten không cháy nếu lỡ quên).</div>
         </div>
       `;
     } else if (activeStep === 2) {
